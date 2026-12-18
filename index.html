@@ -41,6 +41,7 @@ main{padding:10px clamp(16px,4vw,48px) 80px;max-width:900px}
 <div class="wrap">
 <nav aria-label="Lessons">
 <a href="#home">Start here: exam plan</a>
+<a href="#glossary">Symbols &amp; glossary</a>
 <h4>Part 1: analysis</h4>
 <a href="#complexity">1. Growth &amp; complexity</a>
 <a href="#correctness">2. Invariants &amp; proofs</a>
@@ -164,6 +165,60 @@ p.big{font-size:20px}
 .walk .fin{display:none;font-weight:700;color:var(--ok);margin:8px 0 0}.walk.complete .fin{display:block}
 .walk .hint{font-size:14px;color:var(--mute)}
 .goals{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 16px}.goals b{display:block}.goals ul{margin:4px 0}
+svg.tree .red.hl circle{stroke:var(--acc);stroke-width:3.5}
+/* ---- step engine ---- */
+.sv{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+@media(min-width:1180px){.sv{grid-template-columns:minmax(0,1fr) 290px}}
+.stage{min-height:60px;min-width:0}
+.codep{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 10px;align-self:start}
+.lbl{font-size:12.5px;color:var(--mute);font-weight:600;margin:6px 0 4px}
+ol.code{margin:0;padding-left:26px;font:13px/1.5 "JetBrains Mono",ui-monospace,monospace;white-space:pre-wrap}
+ol.code li{padding:1px 6px;border-radius:4px;color:var(--mute)}ol.code li.on{background:#ffd84d;color:#000;font-weight:600}
+.vars{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0}
+.chip{border:1.5px solid var(--ink);border-radius:20px;padding:2px 10px;font:600 14px "JetBrains Mono",ui-monospace,monospace;background:var(--bg)}.chip i{font-style:normal;color:var(--acc);margin-right:2px}
+.expl{background:var(--bg);border-radius:8px;padding:10px 12px;margin:10px 0 0}
+.expl p{margin:2px 0}.expl .why{color:var(--ink)}.expl .invp{color:var(--ok);font-size:15px}
+[data-viz].fin .expl,.fin>.expl{background:var(--okbg)}
+.askbox{border:2px solid var(--blue);background:var(--bluebg);border-radius:10px;padding:10px 12px;margin:10px 0 0}
+.askbox p{margin:2px 0 8px}.aopts{display:flex;flex-wrap:wrap;gap:6px}
+.askbox button{min-height:44px;padding:0 16px;border-radius:7px;border:1.5px solid var(--blue);background:var(--bg);color:var(--ink);font-weight:600;cursor:pointer}
+.askbox .skip{border:0;background:none;color:var(--blue);text-decoration:underline;font-weight:500;padding:0 4px;margin-top:4px}
+.askbox .good{color:var(--ok);font-weight:600}.askbox .bad{color:var(--acc);font-weight:600}
+.pm{display:flex;align-items:center;gap:6px;font-size:14px;min-height:44px;margin-left:6px}.pm input{width:20px;height:20px}
+.ctl button:disabled{opacity:.4;cursor:default}
+.hint2{margin-top:-4px}
+.cell{position:relative;margin-bottom:16px}.cell em{position:absolute;left:-6px;right:-6px;top:100%;font:700 11.5px "JetBrains Mono",monospace;color:var(--acc);font-style:normal;white-space:nowrap;text-align:center;margin-top:2px}
+.bar{position:relative;padding-bottom:16px}.bar em{position:absolute;bottom:0;font:700 11.5px "JetBrains Mono",monospace;color:var(--acc);font-style:normal;white-space:nowrap}
+.k.pvk,.cell.piv{background:var(--ink);color:var(--bg)}.k.un{background:var(--bg)}
+svg.tree .ix{font:500 11px "JetBrains Mono",monospace;fill:var(--mute)}
+.mg{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:8px;border-top:1px dashed var(--line);padding-top:6px}
+.run.act{background:#ffd84d;color:#000}
+.gwrap{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-start}.gwrap>.scroll{flex:1 1 300px}.gside{flex:1 1 200px;min-width:0}
+.dsb{border:1.5px solid var(--ink);border-radius:8px;padding:6px 8px;background:var(--bg);margin-bottom:8px}
+.dsi{display:flex;flex-wrap:wrap;gap:4px}.dsi span{border:1.5px solid var(--blue);background:var(--bluebg);border-radius:5px;padding:2px 8px;font-weight:700}.dsi i{color:var(--mute)}
+table.dt td.fin{background:var(--okbg);font-weight:700}
+svg.graph line.cur{stroke:#ffb800!important;stroke-width:7;stroke-dasharray:none}
+.legend .k{margin:2px 2px}.k.cur{background:#ffd84d;color:#000}.k.fr{background:var(--bluebg)}.k.dn{background:var(--ink);color:var(--bg)}.k.tr{border-color:var(--acc);color:var(--acc)}.k.bk{border-color:#7a5cff;color:#7a5cff}
+.dyn{display:flex;flex-wrap:wrap;gap:3px}.dc{width:34px;height:34px;border:1.5px dashed var(--line);border-radius:5px;display:grid;place-items:center;font-weight:700;font-size:13px}
+.dc.full{border:1.5px solid var(--ink);background:var(--bg)}.dc.cp{background:#ffcc80;color:#000}.dc.nw{background:#ffd84d;color:#000}
+.k.cpk{background:#ffcc80;color:#000}.k.nwk{background:#ffd84d;color:#000}
+/* growth explorer */
+.gf input[type=range]{width:220px;min-height:30px}
+.fchk{display:flex;flex-wrap:wrap;gap:2px 14px;margin:2px 0 8px}.fchk .ck{display:flex;align-items:center;gap:6px;font-size:15px;min-height:36px}.fchk input{width:20px;height:20px}
+.sw{display:inline-block;width:14px;height:4px;border-radius:2px}
+svg.growth path{fill:none;stroke-width:2.6}svg.growth .gl{stroke:var(--line);stroke-width:1}svg.growth .ax{stroke:var(--ink)}
+svg.growth .ytk{font:12px "JetBrains Mono",monospace;fill:var(--mute);text-anchor:end}svg.growth .xtk{font:12px "JetBrains Mono",monospace;fill:var(--mute);text-anchor:middle}
+svg.growth .fl{font:700 13px "Schibsted Grotesk",system-ui,sans-serif}
+.cmp{border-top:1px dashed var(--line);margin-top:10px;padding-top:6px}
+.verdict{font-weight:600;background:var(--bg);border-radius:8px;padding:8px 12px}
+/* glossary */
+.term{border-bottom:2px dotted var(--blue);cursor:help;border-radius:2px}.term:focus-visible{outline:2px solid var(--blue)}
+.tip-pop{position:fixed;z-index:50;background:var(--ink);color:var(--bg);padding:10px 12px;border-radius:8px;font-size:14.5px;line-height:1.45;box-shadow:0 6px 24px #0005}
+.tip-pop b{display:block;margin-bottom:2px}
+.gl-list{display:grid;gap:0}.gl{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr);gap:12px;border-bottom:1px solid var(--line);padding:8px 0}
+.gl dt{font-weight:700}.gl dd{margin:0}
+@media(max-width:600px){.gl{grid-template-columns:minmax(0,1fr);gap:2px}}
+.sym td:first-child{font-size:20px;text-align:center;white-space:nowrap}
 </style>
 <section id="home">
 <h1>Ace the 2C03 final.</h1>
@@ -211,9 +266,10 @@ p.big{font-size:20px}
 <div class="cols">
 <div class="panel"><b>1. Read one idea</b><br>Short explanation in plain words, with a worked example using real numbers.</div>
 <div class="panel"><b>2. Answer the "Your turn" questions</b><br>Blue boxes ask you one question at a time. Write your answer on paper, then press the button to check it, then go to the next question. Don't skip ahead: getting a step wrong is where the learning happens.</div>
-<div class="panel"><b>3. Play with the visualizer</b><br>Type your own numbers, press Next, and predict each step before it happens. Arrow keys work too.</div>
+<div class="panel"><b>3. Step through the visualizer</b><br>Each one shows the pseudocode with the current line lit up, the variables, what happened, <i>why</i>, and what is true right now. With "Predict before each step" on, it quizzes you before every decision (swap or not? left or right? which node next?).</div>
 <div class="panel"><b>4. Check yourself, then mark it done</b><br>Quick quiz at the end of each lesson. When you get them all, mark the lesson understood and the sidebar ticks it off.</div>
 </div>
+<p>Stuck on a symbol or a word? The <a href="#glossary">Symbols &amp; glossary</a> page says how to read every symbol out loud, and dotted-underlined words in the lessons show their definition when tapped.</p>
 <p>Then do the practice bank (original problems in each exam style) and the three mock exams under the timer.</p>
 </section>
 <section id="complexity" hidden>
@@ -221,6 +277,7 @@ p.big{font-size:20px}
 <p class="lead">Complexity answers one question: <b>when the input gets bigger, how fast does the work grow?</b> We throw away constants and small terms because they depend on the machine, and keep only the shape of the growth.</p>
 <div class="goals"><b>By the end you can:</b><ul><li>count the work of a loop and turn it into a Θ bound</li><li>decide whether $f=O(g)$, $\Omega(g)$ or $\Theta(g)$</li><li>rewrite messy functions (logs, sums, products) into simple ones and order them, which is a full exam question</li><li>state memory complexity, including recursion</li></ul></div>
 
+<div class="key"><b>New to the notation?</b> Read the <a href="#glossary">symbols table</a> first: it says how to read every symbol out loud (Θ, Ω, log, Σ, $L[a,b)$, <code>:=</code>, <code>div</code>…). Throughout the lessons, <span class="term" tabindex="0" data-t="Tap-to-define" data-d="Words underlined like this have a definition. Tap or hover to see it.">dotted-underlined words</span> show a definition when you tap them.</div>
 <h2>Step 1: counting work</h2>
 <p>Look at this algorithm. It returns how many times $v$ appears in $L$:</p>
 <pre class="algo">Algorithm Count(L, v):
@@ -241,8 +298,15 @@ p.big{font-size:20px}
 </div>
 
 <h2>Step 2: O, Ω and Θ</h2>
-<p>Think of them as <b>≤, ≥ and =</b> for growth rates:</p>
-<ul><li>$f=O(g)$: $f$ grows no faster than $g$ ("at most").</li><li>$f=\Omega(g)$: $f$ grows at least as fast as $g$ ("at least").</li><li>$f=\Theta(g)$: both, so they grow at the same rate.</li></ul>
+<p>These three symbols compare how fast two functions grow. Read them out loud like this:</p>
+<table>
+<tr><th>Write</th><th>Say</th><th>Means</th><th>Like</th></tr>
+<tr><td>$f=O(g)$</td><td>"f is <b>big-O</b> of g" (the letter O)</td><td>$f$ grows <b>at most</b> as fast as $g$: $g$ is an upper bound</td><td>≤</td></tr>
+<tr><td>$f=\Omega(g)$</td><td>"f is <b>big-Omega</b> of g" (Ω, Greek capital omega)</td><td>$f$ grows <b>at least</b> as fast as $g$: a lower bound</td><td>≥</td></tr>
+<tr><td>$f=\Theta(g)$</td><td>"f is <b>big-Theta</b> of g" (Θ, Greek capital theta)</td><td>$f$ grows at the <b>same rate</b> as $g$: both O and Ω</td><td>=</td></tr>
+</table>
+<p>"Grows as fast as" always means <b>for large $n$, ignoring constant factors</b>. So $3n^2$ and $n^2$ count as the same, and so do $n^2+5n$ and $n^2$: the small extra term stops mattering once $n$ is big.</p>
+<p>Example: MergeSort is $\Theta(N\log N)$. That's the exact growth rate. It's also <i>true</i> (but less informative) that it's $O(N^2)$: at most quadratic. On exams, give Θ when you can: it's the tightest statement.</p>
 <p>The quickest test is the limit of the ratio $f(n)/g(n)$ as $n$ gets huge:</p>
 <table>
 <tr><th>$\lim_{n\to\infty} f(n)/g(n)$</th><th>Meaning</th><th>Write</th></tr>
@@ -269,8 +333,8 @@ p.big{font-size:20px}
 <li><b>Any exponential beats any polynomial:</b> $n^{100} = O(1.1^n)$.</li>
 <li><b>Exponentials with different bases are different:</b> $2^n=O(3^n)$ but NOT $\Theta$. And $2^{n/2}$ is not $\Theta(2^n)$.</li>
 </ul>
-<div data-viz="growth" data-title="Visualizer: drag the slider and watch the curves pull apart"></div>
-<p>Slide $n$ up to 20: $2^n$ is already over a million while $n^2$ is 400. That gap is why an exponential algorithm is useless past tiny inputs.</p>
+<div data-viz="growth" data-title="Growth explorer: pick functions, drag n, compare any two"></div>
+<p>Things to try: (1) with the log scale, slide $n$ from 2 to 60 and watch $2^n$ overtake $n^3$ around $n=10$. (2) Switch to the normal scale: $n\log n$ and $n$ look flat next to $2^n$. (3) In "Compare", pick $f = n\log_2 n$ and $g = n^2$: the ratio shrinks towards 0, so $n\log n = O(n^2)$ but not $\Theta(n^2)$. (4) Look at the time table: $n^2$ at a million is 17 minutes; $2^n$ at 100 is longer than the universe has existed.</p>
 
 <h2>Step 4: the simplification toolbox</h2>
 <p>The exam question: "group these functions by growth rate and order the groups." They're deliberately disguised. Your job is to <b>rewrite each one into a plain ladder form</b> first. The tools:</p>
@@ -1689,10 +1753,58 @@ Algorithm Median(A, B):
 </table>
 <p>Also on the sheet: max-heap gives max in Θ(1), add and remove-max in Θ(log N). MergeSort uses Merge (variants do set operations). QuickSort uses Partition (also used by Select).</p>
 </section>
+<section id="glossary" hidden>
+<h1>Symbols &amp; glossary</h1>
+<p class="lead">Every symbol and word used on this site, in plain English. In the lessons, any underlined word can be tapped (or hovered) for its definition.</p>
+
+<h2>How to read the symbols</h2>
+<div class="scroll"><table class="sym">
+<tr><th>Symbol</th><th>Say it as</th><th>Meaning</th></tr>
+<tr><td>$O(g)$</td><td>"big-O of g"</td><td>grows <b>at most</b> as fast as $g$ (an upper bound). Like ≤ for growth.</td></tr>
+<tr><td>$\Omega(g)$</td><td>"big-Omega of g" (Ω is the Greek capital letter omega)</td><td>grows <b>at least</b> as fast as $g$ (a lower bound). Like ≥.</td></tr>
+<tr><td>$\Theta(g)$</td><td>"big-Theta of g" (Θ is the Greek capital letter theta)</td><td>grows at <b>exactly the same rate</b> as $g$, ignoring constant factors. Like =.</td></tr>
+<tr><td>$f = \Theta(n^2)$</td><td>"f is Theta of n squared"</td><td>for big $n$, $f(n)$ is between two constant multiples of $n^2$. The "=" really means "is in the class".</td></tr>
+<tr><td>$\sim f$</td><td>"tilde f" / "about f"</td><td>used on the exams like Θ: "in $\sim N+C$" means in time proportional to $N+C$.</td></tr>
+<tr><td>$\log_2 n$</td><td>"log base 2 of n"</td><td>how many times you can halve $n$ before reaching 1. $\log_2 8=3$, $\log_2 1024=10$.</td></tr>
+<tr><td>$\ln n$</td><td>"natural log of n"</td><td>log base $e\approx2.718$. Same growth as $\log_2 n$.</td></tr>
+<tr><td>$\log^k n$</td><td>"log n to the k"</td><td>$(\log n)^k$: the log, raised to a power. Not "log of log".</td></tr>
+<tr><td>$n!$</td><td>"n factorial"</td><td>$1\cdot2\cdot3\cdots n$. $4!=24$. The number of orderings of $n$ things.</td></tr>
+<tr><td>$\lfloor x\rfloor$, $\lceil x\rceil$</td><td>"floor of x", "ceiling of x"</td><td>round down, round up. $\lfloor 3.7\rfloor=3$, $\lceil 3.2\rceil=4$.</td></tr>
+<tr><td>$\sum_{i=0}^{n} f(i)$</td><td>"sum from i equals 0 to n of f of i"</td><td>$f(0)+f(1)+\dots+f(n)$. Σ is the Greek capital sigma (for "sum").</td></tr>
+<tr><td>$\prod_{i=1}^{n} f(i)$</td><td>"product from i equals 1 to n"</td><td>$f(1)\cdot f(2)\cdots f(n)$. Π is the Greek capital pi (for "product").</td></tr>
+<tr><td>$\lim_{n\to\infty} f(n)$</td><td>"the limit as n goes to infinity"</td><td>the value $f(n)$ gets closer and closer to as $n$ grows without end.</td></tr>
+<tr><td>$\infty$</td><td>"infinity"</td><td>bigger than any number. In Dijkstra, "not reached yet".</td></tr>
+<tr><td>$|L|$</td><td>"the length of L"</td><td>how many values $L$ holds.</td></tr>
+<tr><td>$L[i]$</td><td>"L at i"</td><td>the value at position $i$. Positions start at <b>0</b>.</td></tr>
+<tr><td>$L[a,b)$</td><td>"L from a up to, not including, b"</td><td>positions $a,a+1,\dots,b-1$. The square bracket includes, the round one excludes. $L[0,3)$ is the first three values; $L[i,i)$ is empty.</td></tr>
+<tr><td>$L[a..b]$</td><td>"L from a through b"</td><td>positions $a$ to $b$, both included.</td></tr>
+<tr><td><code>x := e</code></td><td>"x becomes e"</td><td>assignment in pseudocode (in maths, "=" means "is equal").</td></tr>
+<tr><td><code>a, b := x, y</code></td><td>"a and b become x and y"</td><td>both assignments happen at once.</td></tr>
+<tr><td><code>div</code>, <code>mod</code></td><td>"divided by (whole number)", "modulo"</td><td>$7\,\text{div}\,2=3$ (round down). $23\bmod10=3$ (the remainder).</td></tr>
+<tr><td>≤ ≥ ≠</td><td>"at most", "at least", "not equal"</td><td></td></tr>
+<tr><td>$x\in S$</td><td>"x is in S"</td><td>$x$ is one of the members of set $S$.</td></tr>
+<tr><td>$\mathbb{N}$</td><td>"the natural numbers"</td><td>$0,1,2,3,\dots$ (bound functions must be in $\mathbb N$).</td></tr>
+<tr><td>∧ ∨ ¬</td><td>"and", "or", "not"</td><td></td></tr>
+<tr><td>⇒</td><td>"implies"</td><td>if the left side is true, so is the right side.</td></tr>
+<tr><td>$\epsilon$</td><td>"epsilon"</td><td>some small positive number (in the Master Theorem: "polynomially smaller by some $\epsilon&gt;0$").</td></tr>
+<tr><td>$\alpha$</td><td>"alpha"</td><td>the load factor of a hash table: $N/M$.</td></tr>
+<tr><td>∎</td><td>"end of proof"</td><td></td></tr>
+<tr><td>$T(n)$</td><td>"T of n"</td><td>the running time on an input of size $n$.</td></tr>
+<tr><td>$G=(N,E)$</td><td>"graph with nodes N and edges E"</td><td>$|N|$ = number of nodes, $|E|$ = number of edges.</td></tr>
+<tr><td>$u\to v$, $\{u,v\}$</td><td>"edge from u to v", "edge between u and v"</td><td>directed edge, undirected edge.</td></tr>
+<tr><td><code>3 (1 *)</code></td><td>course tree notation</td><td>node 3 with left child 1 and no right child (<code>*</code> = missing child).</td></tr>
+<tr><td><code>6ʳ</code></td><td>"6, red"</td><td>on this site: a red node in a red-black tree (its link from its parent is red).</td></tr>
+</table></div>
+
+<h2>Glossary</h2>
+<label style="display:block;margin:8px 0 12px">Search <input id="glossFind" type="search" placeholder="e.g. amortized" style="min-height:44px;padding:6px 10px;border:1px solid var(--line);border-radius:7px;background:var(--panel);width:min(100%,320px)"></label>
+<dl id="glossList" class="gl-list"></dl>
+</section>
 </main>
 </div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script src="glossary.js"></script>
 <script src="algos.js"></script>
 <script src="app.js"></script>
 </body>
