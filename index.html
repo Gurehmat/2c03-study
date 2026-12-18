@@ -20,11 +20,12 @@ button,input,select{font:inherit;font-size:16px;color:inherit}
 :focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
+<script>try{var t=localStorage.getItem("2c03:theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
 <body>
 <style>
 .top{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:12px;padding:10px 16px;background:var(--ink);color:var(--bg)}
-.top b{font-size:18px}.top span{opacity:.75;font-size:14px}.top button{margin-left:auto;background:none;border:1px solid currentColor;color:inherit;border-radius:6px;min-height:40px;padding:0 14px}
+.top b{font-size:18px}.top .thm{margin-left:auto;background:var(--bg);color:var(--ink);border:0;border-radius:6px;min-height:40px;padding:0 14px;font-weight:600;cursor:pointer;display:block}.top .thm+button{margin-left:0}.top span{opacity:.75;font-size:14px}.top button{margin-left:auto;background:none;border:1px solid currentColor;color:inherit;border-radius:6px;min-height:40px;padding:0 14px}
 .wrap{display:grid;grid-template-columns:250px minmax(0,1fr);max-width:1240px;margin:0 auto}
 nav{padding:18px 14px 60px;border-right:1px solid var(--line);font-size:15px}
 nav h4{margin:18px 0 6px;font-size:13px;color:var(--mute);font-weight:600}
@@ -36,7 +37,7 @@ main{padding:10px clamp(16px,4vw,48px) 80px;max-width:900px}
 @media(max-width:520px){.top span{display:none}}
 @media(max-width:900px){.wrap{grid-template-columns:minmax(0,1fr)}nav{display:none;border:0;border-bottom:1px solid var(--line)}body.menu nav{display:block}}
 </style>
-<header class="top"><b>2C03 Final</b><span>Data Structures &amp; Algorithms · Fall 2026 final</span><button id="menuBtn" aria-label="Open lesson menu">Lessons</button></header>
+<header class="top"><b>2C03 Final</b><span>Data Structures &amp; Algorithms · Fall 2026 final</span><button class="thm" id="themeBtn" type="button">Light mode</button><button id="menuBtn" aria-label="Open lesson menu">Lessons</button></header>
 <div class="wrap">
 <nav aria-label="Lessons">
 <a href="#home">Start here: exam plan</a>

@@ -23,6 +23,12 @@
   };
   addEventListener('hashchange', show);
   $('#menuBtn').addEventListener('click', () => document.body.classList.toggle('menu'));
+  // ---------------- light / dark toggle ----------------
+  const tb = $('#themeBtn');
+  const isDark = () => { const t = document.documentElement.dataset.theme; return t ? t === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches; };
+  const paintTheme = () => { tb.textContent = isDark() ? 'Light mode' : 'Dark mode'; };
+  tb.addEventListener('click', () => { const t = isDark() ? 'light' : 'dark'; document.documentElement.dataset.theme = t; try { localStorage.setItem('2c03:theme', t); } catch (e) {} paintTheme(); });
+  paintTheme();
 
   // ---------------- math ----------------
   const done = new WeakSet();
