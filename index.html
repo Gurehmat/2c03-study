@@ -1,0 +1,1698 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2C03 final exam study guide</title>
+<meta name="claude:search" content="A free study guide for a data structures and algorithms final exam. It teaches complexity, loop invariants, recurrences, searching, sorting, heaps, search trees, hashing and graph algorithms with step-through visualizers, practice questions and worked solutions to three try-out exams. Looks like a ruled study handbook with a sidebar of lessons.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#e7e4df,#171513);--panel:light-dark(#fff,#211e1b);--ink:light-dark(#141414,#ece8e2);--mute:light-dark(#5d5852,#a59f97);--line:light-dark(#cfc9c0,#3a3530);--acc:light-dark(#c8371e,#ff6a4d);--acc2:light-dark(#fbe4dd,#3b1f18);--ok:light-dark(#1d7a3e,#5fd38a);--okbg:light-dark(#e1f3e7,#16301f);--blue:light-dark(#2457c5,#7aa5ff);--bluebg:light-dark(#e3ebfb,#1b2640)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.12;margin:1.6em 0 .5em}h1{font-size:clamp(32px,5vw,48px);margin-top:.3em}h2{font-size:27px;padding-top:.6em;border-top:2px solid var(--ink)}h3{font-size:20px}
+a{color:var(--acc)}code,pre,.mono{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:.88em}code{background:var(--acc2);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
+pre,.scroll{overflow-x:auto}html{scroll-padding-top:72px}
+button,input,select{font:inherit;font-size:16px;color:inherit}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:12px;padding:10px 16px;background:var(--ink);color:var(--bg)}
+.top b{font-size:18px}.top span{opacity:.75;font-size:14px}.top button{margin-left:auto;background:none;border:1px solid currentColor;color:inherit;border-radius:6px;min-height:40px;padding:0 14px}
+.wrap{display:grid;grid-template-columns:250px minmax(0,1fr);max-width:1240px;margin:0 auto}
+nav{padding:18px 14px 60px;border-right:1px solid var(--line);font-size:15px}
+nav h4{margin:18px 0 6px;font-size:13px;color:var(--mute);font-weight:600}
+nav a{display:block;padding:7px 10px;border-radius:6px;color:var(--ink);text-decoration:none;line-height:1.3}
+nav a:hover{background:var(--panel)}nav a.on{background:var(--ink);color:var(--bg)}
+nav a.ok::after{content:" ✓";color:var(--ok)}nav a.on.ok::after{color:inherit}
+main{padding:10px clamp(16px,4vw,48px) 80px;max-width:900px}
+@media(min-width:901px){nav{position:sticky;top:60px;height:calc(100vh - 60px);overflow:auto}.top button{display:none}}
+@media(max-width:520px){.top span{display:none}}
+@media(max-width:900px){.wrap{grid-template-columns:minmax(0,1fr)}nav{display:none;border:0;border-bottom:1px solid var(--line)}body.menu nav{display:block}}
+</style>
+<header class="top"><b>2C03 Final</b><span>Data Structures &amp; Algorithms · Fall 2026 final</span><button id="menuBtn" aria-label="Open lesson menu">Lessons</button></header>
+<div class="wrap">
+<nav aria-label="Lessons">
+<a href="#home">Start here: exam plan</a>
+<h4>Part 1: analysis</h4>
+<a href="#complexity">1. Growth &amp; complexity</a>
+<a href="#correctness">2. Invariants &amp; proofs</a>
+<a href="#recursion">3. Recurrences &amp; Master Theorem</a>
+<h4>Part 2: searching &amp; sorting</h4>
+<a href="#searching">4. Searching</a>
+<a href="#sorting">5. Sorting</a>
+<h4>Part 3: data structures</h4>
+<a href="#linear">6. Stacks, queues, lists, arrays</a>
+<a href="#heaps">7. Heaps &amp; priority queues</a>
+<a href="#trees">8. Search trees &amp; red-black</a>
+<a href="#hashing">9. Hashing</a>
+<h4>Part 4: graphs</h4>
+<a href="#graphs1">10. Graphs, BFS, DFS</a>
+<a href="#graphs2">11. MST &amp; shortest paths</a>
+<a href="#modelling">12. Answer templates</a>
+<h4>Test yourself</h4>
+<a href="#exam1">Mock exam 1</a>
+<a href="#exam2">Mock exam 2</a>
+<a href="#exam3">Mock exam 3</a>
+<a href="#practice">Practice bank</a>
+<a href="#refsheet">The reference sheet</a>
+</nav>
+<main>
+<style>
+section>p:first-of-type.lead{font-size:19px}
+.lead{font-size:18.5px;color:var(--ink)}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin:18px 0}
+.key{background:var(--panel);border-left:5px solid var(--acc);padding:12px 16px;margin:18px 0;border-radius:0 8px 8px 0}
+.key b:first-child{color:var(--acc)}
+.tip{background:var(--bluebg);border-left:5px solid var(--blue);padding:12px 16px;margin:18px 0;border-radius:0 8px 8px 0}
+.trap{background:var(--acc2);border-left:5px solid var(--acc);padding:12px 16px;margin:18px 0;border-radius:0 8px 8px 0}
+.trap::before{content:"Trap: ";font-weight:700;color:var(--acc)}
+pre.algo{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:12px 14px;line-height:1.5;counter-reset:ln}
+table{border-collapse:collapse;width:100%;margin:14px 0;font-size:15px;background:var(--panel)}
+th,td{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}th{background:var(--ink);color:var(--bg);font-weight:600}
+details.sol{background:var(--panel);border:1px solid var(--line);border-radius:10px;margin:12px 0}
+details.sol>summary{cursor:pointer;padding:12px 16px;font-weight:600;min-height:44px;list-style:none}
+details.sol>summary::before{content:"▸ ";color:var(--acc)}details.sol[open]>summary::before{content:"▾ "}
+details.sol>div{padding:2px 18px 14px;border-top:1px solid var(--line)}
+.prob{border:2px solid var(--ink);border-radius:10px;padding:14px 18px;margin:22px 0 10px;background:var(--panel)}
+.prob h3{margin:.2em 0 .5em}
+.done-btn{display:block;margin:40px 0 0;min-height:48px;width:100%;border:2px solid var(--ink);background:none;border-radius:10px;font-weight:700;cursor:pointer}
+.done-btn.on{background:var(--ok);border-color:var(--ok);color:#fff}
+.steps{counter-reset:s;list-style:none;padding:0}.steps>li{counter-increment:s;position:relative;padding:6px 0 6px 44px;border-bottom:1px solid var(--line)}
+.steps>li::before{content:counter(s);position:absolute;left:0;top:6px;width:30px;height:30px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-weight:700;font-size:14px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.mark{float:right;font-size:13px;color:var(--mute);font-weight:500}
+</style>
+<style>
+[data-viz]{background:var(--panel);border:2px solid var(--ink);border-radius:12px;padding:14px;margin:20px 0}
+[data-viz]::before{content:attr(data-title);display:block;font-weight:700;margin-bottom:8px}
+.vf{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin-bottom:10px}
+.vf label{display:flex;flex-direction:column;font-size:13px;color:var(--mute);gap:3px}
+.vf label.ck{flex-direction:row;align-items:center;gap:6px;font-size:15px;color:var(--ink);min-height:44px}
+.vf input:not([type=checkbox]):not([type=range]),.vf select{min-height:44px;padding:6px 9px;border:1px solid var(--line);border-radius:7px;background:var(--bg);max-width:100%}
+.vf input[type=checkbox]{width:22px;height:22px}
+button.pri,.ctl button{min-height:44px;padding:0 14px;border-radius:7px;border:1px solid var(--ink);background:var(--bg);cursor:pointer}
+button.pri{background:var(--ink);color:var(--bg);font-weight:600}
+.ctl{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:8px}.cnt{font-size:13px;color:var(--mute);margin-left:4px}
+.note{background:var(--bg);border-radius:7px;padding:10px 12px;min-height:3.2em;margin:8px 0 0}.note.fin{background:var(--okbg)}
+.ds{font-size:14px;color:var(--mute);margin:6px 0}
+.stage{min-height:60px}
+svg.tree line{stroke:var(--ink);stroke-width:1.6}svg.tree line.redl{stroke:var(--acc);stroke-width:4.5}
+svg.tree circle{fill:var(--bg);stroke:var(--ink);stroke-width:1.6}svg.tree .red circle{stroke:var(--acc);stroke-width:3}
+svg.tree .hl circle{fill:#ffd84d;stroke:#7a5c00}svg.tree text{text-anchor:middle;font:600 13px "Schibsted Grotesk",system-ui,sans-serif;fill:var(--ink)}svg.tree .hl text{fill:#000}
+.tt{font-size:14px;margin:4px 0}
+.arr{display:flex;flex-wrap:wrap;gap:3px;margin:8px 0}
+.cell{width:44px;text-align:center;border:1.5px solid var(--ink);border-radius:5px;padding:5px 0 1px;background:var(--bg)}
+.cell span{display:block;font-weight:700}.cell small{font-size:11px;color:var(--mute)}
+.cell.piv{background:var(--ink);color:var(--bg)}.cell.le{background:var(--okbg)}.cell.gt{background:var(--acc2)}
+.cell.pi{box-shadow:inset 0 -4px 0 var(--blue)}.cell.pj{box-shadow:inset 0 -4px 0 var(--acc)}.cell.out{opacity:.3}.cell.live{background:var(--bluebg)}.cell.hl.hl{background:#ffd84d;color:#000;opacity:1}
+.k{display:inline-block;padding:0 6px;border-radius:4px;font-size:13px;border:1px solid var(--line)}.k.le{background:var(--okbg)}.k.gt{background:var(--acc2)}.k.live{background:var(--bluebg)}.k.hlk{background:#ffd84d;color:#000}
+.bars{display:flex;align-items:flex-end;gap:5px;height:190px;padding-top:10px}
+.bar{flex:1;max-width:52px;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center}
+.bar i{display:block;width:100%;background:var(--line);border-radius:4px 4px 0 0}.bar.ta i{background:var(--blue)}.bar.tb i{background:var(--acc)}.bar.tc i{background:var(--ok)}
+.bar.hl i{outline:3px solid #ffb800;outline-offset:1px}.bar.fx{opacity:.55}
+.bar span{font-weight:700;font-size:14px}.bar small{font-size:11px;color:var(--mute)}
+.badge{display:inline-block;padding:4px 12px;border-radius:20px;font-weight:700;margin:8px 0 0}.badge.ok{background:var(--okbg);color:var(--ok)}.badge.bad{background:var(--acc2);color:var(--acc)}
+.htab{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:4px}
+.hs{display:flex;gap:8px;border:1.5px solid var(--ink);border-radius:5px;padding:5px 8px;background:var(--bg)}.hs small{color:var(--mute);width:1.8em}.hs.hl{background:#ffd84d;color:#000}.hs.pr{background:var(--acc2)}
+.runs{display:flex;flex-wrap:wrap;gap:8px}.run{border:1.5px solid var(--ink);border-radius:6px;padding:4px 10px;font-weight:600;background:var(--bg)}
+svg.graph{max-width:100%;height:auto}svg.graph line.e{stroke:var(--line);stroke-width:2.5;color:var(--mute)}svg.graph line.tree{stroke:var(--acc);stroke-width:5;color:var(--acc)}svg.graph line.seen{stroke:var(--mute);stroke-dasharray:5 4}svg.graph line.back{stroke:#7a5cff;stroke-width:4;stroke-dasharray:8 4}
+svg.graph circle{fill:var(--bg);stroke:var(--ink);stroke-width:2}svg.graph text{text-anchor:middle;font:700 14px "Schibsted Grotesk",system-ui,sans-serif;fill:var(--ink)}
+svg.graph .w{font-size:12px;fill:var(--blue);paint-order:stroke;stroke:var(--panel);stroke-width:4px}
+svg.graph .lab{font-size:11.5px;font-weight:600;fill:var(--acc);paint-order:stroke;stroke:var(--panel);stroke-width:4px}
+svg.graph .frontier circle{fill:var(--bluebg);stroke:var(--blue)}svg.graph .current circle{fill:#ffd84d}svg.graph .current text{fill:#000}svg.graph .done circle{fill:var(--ink)}svg.graph .done>text:nth-of-type(1){fill:var(--bg)}
+svg.graph .teamA circle{fill:var(--bluebg);stroke:var(--blue);stroke-width:3}svg.graph .teamB circle{fill:var(--acc2);stroke:var(--acc);stroke-width:3}
+.spark{display:flex;align-items:flex-end;gap:2px;height:120px}.spark i{flex:1;background:var(--line);border-radius:2px 2px 0 0}.spark i.big{background:var(--acc)}
+svg.growth path{fill:none;stroke-width:2.5}svg.growth text{font-size:13px;font-weight:600}svg.growth .ax{stroke:var(--line)}
+.c0{stroke:#2a9d8f;fill:#2a9d8f}.c1{stroke:#2457c5;fill:#2457c5}.c2{stroke:#7a5cff;fill:#7a5cff}.c3{stroke:#e09f00;fill:#e09f00}.c4{stroke:#d1495b;fill:#d1495b}.c5{stroke:var(--ink);fill:var(--ink)}
+svg.growth text{stroke:none}
+table.mini{font-size:13px}
+.lvls div{display:flex;align-items:center;gap:8px;font-size:13px}.lvls span{width:4.5em;color:var(--mute)}.lvls i{display:block;height:14px;background:var(--acc);border-radius:3px}
+p.big{font-size:20px}
+.empty{color:var(--mute)}
+/* quiz */
+.q{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin:14px 0}
+.q>p:first-child{font-weight:600;margin-top:4px}
+.opts{display:grid;gap:6px}
+.opts button{text-align:left;min-height:44px;padding:8px 12px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);cursor:pointer;line-height:1.4}
+.opts button:hover{border-color:var(--ink)}
+.opts button.right{background:var(--okbg);border-color:var(--ok)}.opts button.wrong{background:var(--acc2);border-color:var(--acc)}.opts button.dim{opacity:.55}
+.q .ex{display:none;margin-top:10px;padding:10px 12px;border-radius:8px;background:var(--bg)}
+.q.answered .ex{display:block}.q.got .ex::before{content:"Correct. ";font-weight:700;color:var(--ok)}.q.miss .ex::before{content:"Not quite. ";font-weight:700;color:var(--acc)}
+.retry{display:inline-block;margin-left:8px;font-size:14px}
+.timer{display:flex;flex-wrap:wrap;align-items:center;gap:10px;background:var(--ink);color:var(--bg);padding:10px 14px;border-radius:10px;position:sticky;top:64px;z-index:3}
+.timer b{font-size:26px;font-variant-numeric:tabular-nums;margin-right:auto}.timer button{min-height:44px;border-radius:7px;border:1px solid var(--bg);background:none;color:inherit;padding:0 14px;cursor:pointer}
+.timer.over{background:var(--acc)}
+.katex-display{overflow-x:auto;overflow-y:hidden;padding:2px 0}
+@media(max-width:700px){main table{display:block;overflow-x:auto;max-width:100%;position:relative}}
+.scroll{position:relative}
+.walk{border:2px solid var(--blue);border-radius:12px;padding:12px 16px;margin:22px 0;background:var(--panel)}
+.walk>h4{margin:2px 0 8px;font-size:17px;color:var(--blue)}.walk>h4::before{content:"Your turn: "}
+.walk .st{border-top:1px solid var(--line);padding:8px 0}.walk .st:first-of-type{border-top:0}
+.walk .st>p:first-child{font-weight:600;margin:4px 0}
+.walk .st>p:first-child::before{content:attr(data-n);display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--blue);color:#fff;font-size:13px;margin-right:8px}
+.walk .an{display:none;background:var(--bluebg);border-radius:8px;padding:8px 12px;margin:6px 0}.walk .st.shown .an{display:block}
+.walk .st[hidden]{display:none}
+.walk button{min-height:44px;padding:0 14px;border-radius:7px;border:1px solid var(--blue);background:var(--bg);color:var(--blue);font-weight:600;cursor:pointer;margin:4px 6px 0 0}
+.walk .fin{display:none;font-weight:700;color:var(--ok);margin:8px 0 0}.walk.complete .fin{display:block}
+.walk .hint{font-size:14px;color:var(--mute)}
+.goals{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 16px}.goals b{display:block}.goals ul{margin:4px 0}
+</style>
+<section id="home">
+<h1>Ace the 2C03 final.</h1>
+<p class="lead">Every try-out exam has the <b>same four problems</b> with different numbers. Learn the four answer shapes below, run the visualizers until the steps feel boring, then do the three mock exams on a timer.</p>
+
+<div class="panel">
+<b id="progtxt">0 lessons marked understood</b>
+<div style="height:10px;background:var(--bg);border-radius:6px;margin-top:8px;overflow:hidden"><div id="progbar" style="height:100%;width:0;background:var(--ok)"></div></div>
+</div>
+
+<h2>The exam, decoded</h2>
+<p>2.5 hours, 4 problems, closed book, the reference sheet is stapled to the back, and you bring <b>two single-sided pages</b> of notes. The instructors said the final has the <b>identical structure</b> to the try-outs. Here is that structure, from all three try-outs side by side:</p>
+<div class="scroll">
+<table>
+<tr><th>Problem</th><th>What it always asks</th><th>Try-out 1</th><th>Try-out 2</th><th>Try-out 3</th></tr>
+<tr><td><b>P1</b><br>sort analysis</td><td>Given a sort: (1) correct? invariants for both loops + bound function (or fix it), (2) stable? (or fix it), (3) worst-case runtime + optimal?, (4) memory</td><td>Selection sort with <code>≤</code></td><td>Bubble sort with <code>&lt;</code>, then reverse</td><td>Bubble sort with <code>≥</code></td></tr>
+<tr><td><b>P2</b><br>data structures</td><td>Draw the structure after inserting a list, state its defining property, one "argue why" question</td><td>BST + heap, PQ via red-black tree</td><td>Heap, BST, LLRB examples on 1..10, BST lower bound</td><td>Hash table (chaining + probing), hash design</td></tr>
+<tr><td><b>P3</b><br>design an algorithm</td><td>Clever use of binary search / sorting / a data structure, then argue correct + complexity</td><td>Median of two sorted arrays in log</td><td>Search in Θ(log p) (galloping)</td><td>"Next gap" over intervals</td></tr>
+<tr><td><b>P4</b><br>graph modelling</td><td>(1) nodes, edges, weights, which problem, (2) algorithm + why correct + complexity, (3) which representation, cost with the other one</td><td>Spanning tree (remove redundant links)</td><td>Two-coloring (wrestler teams)</td><td>All-pairs Dijkstra (most central person)</td></tr>
+</table>
+</div>
+<div class="key"><b>Biggest takeaway:</b> P1 and P4 are almost free marks if you memorize the answer <i>shape</i>. That is roughly half the exam. Lesson 12 has fill-in-the-blank templates for both.</div>
+
+<h2>What the graders want</h2>
+<p>From the instructors' final-exam announcement on Avenue:</p>
+<ul>
+<li>Graded like the assignments. The model solutions show the level of detail for full marks.</li>
+<li><b>Don't re-explain standard algorithms</b> that are on the reference sheet (binary search, MergeSort, Dijkstra…). Instead explain <b>why that technique fits this problem</b>.</li>
+<li>If you <b>modify</b> a standard algorithm, say exactly what you changed and how it affects the running time.</li>
+<li>Pseudocode is optional. Clear text is fine as long as it says why it works and how fast it is.</li>
+</ul>
+
+<h2>A two-day plan</h2>
+<ol class="steps">
+<li><b>Day 1, evening:</b> Lessons 1, 2, 3. Then do Problem 1 from all three mock exams. P1 is the same skill every time (invariants, stability, Θ(N²), memory). Run the sort visualizer on each exam's algorithm.</li>
+<li><b>Day 2, morning:</b> Lessons 4 and 5 (searching and sorting). Do Problem 3 of mocks 1 and 2.</li>
+<li><b>Day 2, afternoon:</b> Lessons 6 to 9 (data structures). Draw every heap/BST/LLRB/hash example by hand, then check with the visualizers. Do Problem 2 of all three mocks.</li>
+<li><b>Day 2, evening:</b> Lessons 10, 11, 12 (graphs). Do Problem 4 of all three mocks with the template.</li>
+<li><b>Exam day, morning:</b> One full timed mock (start the 2:30 timer). Mark it against the solutions honestly.</li>
+<li><b>Exam day, afternoon:</b> Practice bank for whatever felt weak. Finish your two pages of notes (lesson 12 is a good skeleton). Eat. Get to your exam room early.</li>
+</ol>
+
+<h2>How to use this site</h2>
+<p>This is built to teach the whole course from zero, not just to review it. Each lesson works the same way:</p>
+<div class="cols">
+<div class="panel"><b>1. Read one idea</b><br>Short explanation in plain words, with a worked example using real numbers.</div>
+<div class="panel"><b>2. Answer the "Your turn" questions</b><br>Blue boxes ask you one question at a time. Write your answer on paper, then press the button to check it, then go to the next question. Don't skip ahead: getting a step wrong is where the learning happens.</div>
+<div class="panel"><b>3. Play with the visualizer</b><br>Type your own numbers, press Next, and predict each step before it happens. Arrow keys work too.</div>
+<div class="panel"><b>4. Check yourself, then mark it done</b><br>Quick quiz at the end of each lesson. When you get them all, mark the lesson understood and the sidebar ticks it off.</div>
+</div>
+<p>Then do the practice bank (original problems in each exam style) and the three mock exams under the timer.</p>
+</section>
+<section id="complexity" hidden>
+<h1>1. Growth &amp; complexity</h1>
+<p class="lead">Complexity answers one question: <b>when the input gets bigger, how fast does the work grow?</b> We throw away constants and small terms because they depend on the machine, and keep only the shape of the growth.</p>
+<div class="goals"><b>By the end you can:</b><ul><li>count the work of a loop and turn it into a Θ bound</li><li>decide whether $f=O(g)$, $\Omega(g)$ or $\Theta(g)$</li><li>rewrite messy functions (logs, sums, products) into simple ones and order them, which is a full exam question</li><li>state memory complexity, including recursion</li></ul></div>
+
+<h2>Step 1: counting work</h2>
+<p>Look at this algorithm. It returns how many times $v$ appears in $L$:</p>
+<pre class="algo">Algorithm Count(L, v):
+1: i, c := 0, 0.
+2: while i ≠ |L| do
+3:   if L[i] = v then c := c + 1.
+6:   i := i + 1.
+7: end while
+8: return c.</pre>
+<p>Say $|L|=N$. The loop body runs once per value, so $N$ times. Each run does a comparison, maybe an addition, and an increment: some constant number of instructions, call it $a$. Plus a few instructions before and after, call it $b$. Total: $aN+b$.</p>
+<p>On your laptop maybe $a=3$; on mine $a=5$. We don't care. Both are "a straight line in $N$": double the list, double the work. That shape is written $\Theta(N)$. And Count only stores $i$ and $c$ no matter how long $L$ is, so its memory is $\Theta(1)$.</p>
+
+<div class="walk"><h4>count the work</h4>
+<div class="st"><p>A loop runs <code>for i := 0 to N</code> and inside it another loop <code>for j := 0 to N</code> does constant work. How many times does the inner body run?</p><div class="an">$N$ times for each of the $N$ values of $i$: $N\cdot N=N^2$. So $\Theta(N^2)$.</div></div>
+<div class="st"><p>Now the inner loop is <code>for j := i to N</code> instead. Count it for $N=4$ first: how many runs when $i=0,1,2,3$?</p><div class="an">$4+3+2+1=10$. In general $N+(N-1)+\dots+1=\frac{N(N+1)}{2}$.</div></div>
+<div class="st"><p>Is $\frac{N(N+1)}{2}$ "better" than $N^2$ in Θ terms?</p><div class="an">No. $\frac{N(N+1)}{2}=\frac12N^2+\frac12N$, still $\Theta(N^2)$. Halving the work is a constant factor. This is why "skip the part already sorted" in bubble sort doesn't change its Θ.</div></div>
+<div class="st"><p>A loop does <code>i := 1; while i &lt; N do i := 2·i</code>. How many rounds for $N=64$? For general $N$?</p><div class="an">$i=1,2,4,8,16,32$ then 64 stops it: 6 rounds $=\log_2 64$. In general $\Theta(\log N)$. Whenever something doubles (or halves) each round, think log.</div></div>
+</div>
+
+<h2>Step 2: O, Ω and Θ</h2>
+<p>Think of them as <b>≤, ≥ and =</b> for growth rates:</p>
+<ul><li>$f=O(g)$: $f$ grows no faster than $g$ ("at most").</li><li>$f=\Omega(g)$: $f$ grows at least as fast as $g$ ("at least").</li><li>$f=\Theta(g)$: both, so they grow at the same rate.</li></ul>
+<p>The quickest test is the limit of the ratio $f(n)/g(n)$ as $n$ gets huge:</p>
+<table>
+<tr><th>$\lim_{n\to\infty} f(n)/g(n)$</th><th>Meaning</th><th>Write</th></tr>
+<tr><td>a constant $c$ with $0&lt;c&lt;\infty$</td><td>same growth</td><td>$f=\Theta(g)$ (so also $O$ and $\Omega$)</td></tr>
+<tr><td>$0$</td><td>$f$ grows strictly slower</td><td>$f=O(g)$ but not $\Omega(g)$</td></tr>
+<tr><td>$\infty$</td><td>$f$ grows strictly faster</td><td>$f=\Omega(g)$ but not $O(g)$</td></tr>
+</table>
+<p>Example with numbers: $f(n)=5n^2+3n$ and $g(n)=n^2$. Ratio $=5+\frac3n$. At $n=10$ it's 5.3, at $n=1000$ it's 5.003: it goes to 5, a constant. So $5n^2+3n=\Theta(n^2)$.</p>
+
+<div class="walk"><h4>use the ratio test</h4>
+<div class="st"><p>$f(n)=n\log_2 n$, $g(n)=n^2$. Compute $f/g$ and say what it tends to.</p><div class="an">$\frac{n\log n}{n^2}=\frac{\log n}{n}\to0$ (logs grow slower than $n$). So $n\log n=O(n^2)$ but not $\Omega(n^2)$.</div></div>
+<div class="st"><p>$f(n)=2^{n+1}$, $g(n)=2^n$. Same rate?</p><div class="an">$\frac{2^{n+1}}{2^n}=2$, a constant. Yes: $2^{n+1}=\Theta(2^n)$. Adding to the exponent multiplies by a constant.</div></div>
+<div class="st"><p>$f(n)=2^{2n}$, $g(n)=2^n$. Same rate?</p><div class="an">$\frac{2^{2n}}{2^n}=2^n\to\infty$. No! $2^{2n}=4^n$ grows strictly faster. <b>Multiplying</b> the exponent is NOT a constant factor.</div></div>
+</div>
+
+<h2>Step 3: the ladder (memorize this order)</h2>
+<p>$$1 \;&lt;\; \log n \;&lt;\; \sqrt n \;&lt;\; n \;&lt;\; n\log n \;&lt;\; n^{1.5} \;&lt;\; n^2 \;&lt;\; n^3 \;&lt;\; 2^n \;&lt;\; 3^n \;&lt;\; n! \;&lt;\; n^n$$</p>
+<p>The rules of thumb (Example 3.16 in the course notes) that justify every rung:</p>
+<ul>
+<li><b>Constants vanish:</b> $c\cdot f(n)=\Theta(f(n))$.</li>
+<li><b>Log base doesn't matter:</b> $\log_a n = \frac{\log_b n}{\log_b a}$, a constant times $\log_b n$. So $\log_2 n=\Theta(\ln n)$.</li>
+<li><b>Bigger power wins:</b> $n^c = O(n^{c+d})$ for $d&gt;0$.</li>
+<li><b>Any power beats any log power:</b> $(\log n)^{100} = O(n^{0.001})$.</li>
+<li><b>Any exponential beats any polynomial:</b> $n^{100} = O(1.1^n)$.</li>
+<li><b>Exponentials with different bases are different:</b> $2^n=O(3^n)$ but NOT $\Theta$. And $2^{n/2}$ is not $\Theta(2^n)$.</li>
+</ul>
+<div data-viz="growth" data-title="Visualizer: drag the slider and watch the curves pull apart"></div>
+<p>Slide $n$ up to 20: $2^n$ is already over a million while $n^2$ is 400. That gap is why an exponential algorithm is useless past tiny inputs.</p>
+
+<h2>Step 4: the simplification toolbox</h2>
+<p>The exam question: "group these functions by growth rate and order the groups." They're deliberately disguised. Your job is to <b>rewrite each one into a plain ladder form</b> first. The tools:</p>
+<div class="cols">
+<div class="panel"><b>Logs</b><br>
+$a^{\log_a n}=n$<br>
+$\log(nm)=\log n+\log m$<br>
+$\log(n^b)=b\log n$<br>
+$a^{\log_b n}=n^{\log_b a}$<br>
+e.g. $8^{\log_2 n}=(2^{\log_2 n})^3=n^3$<br>
+e.g. $n^{\log_n 7}=7$</div>
+<div class="panel"><b>Sums</b><br>
+Gauss: $\sum_{i=0}^{n} i=\frac{n(n+1)}{2}=\Theta(n^2)$<br>
+Geometric: $\sum_{i=0}^{n} c^i=\frac{c^{n+1}-1}{c-1}$<br>
+$c&lt;1$: $\sum_{i\ge0} c^i=\frac{1}{1-c}$ (a constant)<br>
+A fixed number of terms: just add them<br>
+Unknown sum? Bound it (see below)</div>
+<div class="panel"><b>Products</b><br>
+$\prod_{i=1}^{n}c = c^n$<br>
+$\prod_{i=1}^{9} i = 9!$, a constant<br>
+$\log\prod = \sum\log$<br>
+$\log(n!)=\Theta(n\log n)$</div>
+</div>
+<div class="tip"><b>Bounding a sum you don't know</b>, e.g. $\sum_{i=1}^n i^2$: every term is at most $n^2$ and there are $n$ terms, so it's $\le n^3$. The top half of the terms ($i\ge n/2$) are each at least $n^2/4$, and there are $n/2$ of them, so it's $\ge n^3/8$. Squeezed between two multiples of $n^3$: $\Theta(n^3)$. Same trick proves $\log(n!)=\Theta(n\log n)$.</div>
+
+<div class="walk"><h4>order 12 disguised functions (exam style)</h4>
+<p class="hint">The functions: $3n^2+100n$ · $n\log_2(n^3)$ · $4^{\log_2 n}$ · $\sum_{i=1}^n i^2$ · $2^{n+1}$ · $\log_2(n!)$ · $n^{\log_n 5}$ · $(\log_2 n)^3$ · $\sqrt{n^3}$ · $2^{\log_4 n}$ · $\sum_{i=0}^n 3^i$ · $1000$. Do each step on paper first.</p>
+<div class="st"><p>Simplify $n\log_2(n^3)$ and $4^{\log_2 n}$.</p><div class="an">$n\log_2(n^3)=3n\log_2 n=\Theta(n\log n)$. And $4^{\log_2 n}=(2^2)^{\log_2 n}=(2^{\log_2 n})^2=n^2$.</div></div>
+<div class="st"><p>Simplify $n^{\log_n 5}$ and $2^{\log_4 n}$. (Hint: $\log_4 n=\frac{\log_2 n}{2}$.)</p><div class="an">$n^{\log_n 5}=5$, a constant. $2^{\log_4 n}=2^{(\log_2 n)/2}=(2^{\log_2 n})^{1/2}=\sqrt n$.</div></div>
+<div class="st"><p>Simplify $\sqrt{n^3}$, $2^{n+1}$ and $\sum_{i=0}^n3^i$.</p><div class="an">$\sqrt{n^3}=n^{1.5}$. $2^{n+1}=2\cdot2^n=\Theta(2^n)$. Geometric: $\frac{3^{n+1}-1}{2}=\Theta(3^n)$.</div></div>
+<div class="st"><p>$\sum_{i=1}^n i^2$ and $\log_2(n!)$?</p><div class="an">Bounding trick from the tip: $\Theta(n^3)$ and $\Theta(n\log n)$.</div></div>
+<div class="st"><p>Where does $(\log_2 n)^3$ go?</p><div class="an">Any power of a log is $O(n^d)$ for every $d&gt;0$, so it's below $\sqrt n=n^{0.5}$, and above constants.</div></div>
+<div class="st"><p>Now write the final ordered groups.</p><div class="an">$\Theta(1)$: $1000$, $n^{\log_n 5}$ &lt; $\Theta(\log^3 n)$: $(\log_2 n)^3$ &lt; $\Theta(\sqrt n)$: $2^{\log_4 n}$ &lt; $\Theta(n\log n)$: $n\log_2(n^3)$, $\log_2(n!)$ &lt; $\Theta(n^{1.5})$: $\sqrt{n^3}$ &lt; $\Theta(n^2)$: $3n^2+100n$, $4^{\log_2 n}$ &lt; $\Theta(n^3)$: $\sum i^2$ &lt; $\Theta(2^n)$: $2^{n+1}$ &lt; $\Theta(3^n)$: $\sum 3^i$.<br>On the exam add one line per function naming the identity you used.</div></div>
+</div>
+<div class="trap">$\sqrt{n^4}$ is $n^2$, not $n^{1.5}$. $-\ln(1/n)=\ln n$ (the minus cancels the reciprocal). $\frac{n}{\log_n 12}=\frac{n\log_2 n}{\log_2 12}$ (flip the log base), which is $\Theta(n\log n)$, not $\Theta(n)$. Read every sign and exponent twice.</div>
+
+<h2>Step 5: best, worst, expected, and memory</h2>
+<p>A complexity is always <b>about a case</b>. LinearSearch for $v$: best case $\Theta(1)$ ($v$ is first), worst case $\Theta(N)$ ($v$ absent). QuickSort: worst $\Theta(N^2)$, expected $\Theta(N\log N)$. On the exam, if asked for "worst-case", give the bound for the worst input and say what that input looks like.</p>
+<p><b>Memory complexity</b> counts extra memory: local variables, new arrays, and <b>recursion depth</b> (each call that hasn't returned yet keeps its variables on the call stack). A loop with a few counters is $\Theta(1)$. A recursion $N$ levels deep is $\Theta(N)$ even if each call uses constant memory.</p>
+<div class="walk"><h4>memory</h4>
+<div class="st"><p>MergeSort makes a new result array in each Merge. Memory?</p><div class="an">$\Theta(N)$: the merge buffer. (The recursion is only $\log N$ deep, which is smaller.)</div></div>
+<div class="st"><p>A recursive function calls itself once on a list one shorter. Memory?</p><div class="an">$\Theta(N)$: $N$ nested calls are waiting at the deepest point.</div></div>
+<div class="st"><p>Binary search written with a while loop. Memory?</p><div class="an">$\Theta(1)$: just begin, end, mid. (The recursive version would be $\Theta(\log N)$.)</div></div>
+</div>
+
+<h2>Check yourself</h2>
+<div class="q"><p>Which is true?</p><button data-c>$2^{n/2}=O(2^n)$ but not $\Theta(2^n)$</button><button>$2^{n/2}=\Theta(2^n)$ because constants don't matter</button><button>$2^{n/2}=\Omega(2^n)$</button><div class="ex">$2^{n/2}/2^n=2^{-n/2}\to0$. The $1/2$ sits in the exponent, so it is not a constant factor.</div></div>
+<div class="q"><p>What is $\sum_{i=0}^{\log_2 n}2^i$?</p><button data-c>$\Theta(n)$</button><button>$\Theta(n\log n)$</button><button>$\Theta(2^n)$</button><button>$\Theta(\log n)$</button><div class="ex">Geometric series: $2^{\log_2 n+1}-1=2n-1$.</div></div>
+<div class="q"><p>Order these: $n\log_2 n$, $7^{\ln n}$, $n^{1.5}$</p><button data-c>$n\log n &lt; n^{1.5} &lt; 7^{\ln n}$</button><button>$7^{\ln n} &lt; n\log n &lt; n^{1.5}$</button><button>$n^{1.5} &lt; n\log n &lt; 7^{\ln n}$</button><div class="ex">$7^{\ln n}=n^{\ln 7}\approx n^{1.95}$. And $n\log n=O(n^{1.5})$ because $\log n=O(n^{0.5})$.</div></div>
+<div class="q"><p>$\log_{3}(n)$ vs $\log_{10}(n)$?</p><button data-c>Same growth: $\Theta$ of each other</button><button>$\log_3 n$ grows strictly faster</button><button>Different, because the bases differ</button><div class="ex">Change of base: $\log_3 n=\log_{10}n/\log_{10}3$. Constant factor only.</div></div>
+<div class="q"><p>$\sum_{i=n}^{2n} 5$ is…</p><button data-c>$\Theta(n)$</button><button>$\Theta(1)$</button><button>$\Theta(n^2)$</button><div class="ex">That's $n+1$ terms of 5, so $5(n+1)$. Careful: "a fixed number of terms" only gives a constant when the count doesn't depend on $n$.</div></div>
+<div class="q"><p>$\log_2(n^n)$?</p><button data-c>$\Theta(n\log n)$</button><button>$\Theta(n^n)$</button><button>$\Theta(\log n)$</button><div class="ex">$\log(n^n)=n\log n$.</div></div>
+<button class="done-btn" data-done="complexity"></button>
+</section>
+<section id="correctness" hidden>
+<style>
+.inv{display:flex;border:2px solid var(--ink);border-radius:6px;overflow:hidden;margin:10px 0 2px;font-size:14px;text-align:center}
+.inv div{padding:8px 6px;border-right:2px solid var(--ink)}.inv div:last-child{border:0}
+.inv .s{background:var(--okbg)}.inv .u{background:var(--bg)}.inv .m{background:#ffd84d;color:#000}
+.invl{display:flex;font-size:12px;color:var(--mute);justify-content:space-between}
+</style>
+<h1>2. Invariants &amp; correctness proofs</h1>
+<p class="lead">Testing shows a bug exists. A proof shows none can. For loops, the proof always has the same four parts, and Problem 1 of every exam asks for its two key ingredients: the <b>invariant</b> and the <b>bound function</b>.</p>
+
+<div class="goals"><b>By the end you can:</b><ul><li>find a loop invariant and a bound function for any loop</li><li>write the four-part correctness proof</li><li>write both invariants for a nested-loop sort, with the picture (exam P1.1)</li><li>prove a recursive algorithm correct by induction</li></ul></div>
+<h2>The four proof obligations</h2>
+<p>A <b>loop invariant</b> $I$ is a statement that is true before the loop starts and stays true after every round. A <b>bound function</b> $b$ is a natural number that goes down every round, proving the loop ends.</p>
+<ol class="steps">
+<li><b>Initialization.</b> The code before the loop makes $I$ true.</li>
+<li><b>Maintenance.</b> If $I$ and the guard hold at the start of a round, $I$ holds again at the end of it.</li>
+<li><b>Termination.</b> $b$ starts as a natural number, strictly decreases every round, and when $b$ hits 0 the guard is false.</li>
+<li><b>Exit.</b> $I$ plus "guard is false" gives you the post-condition.</li>
+</ol>
+<div class="key"><b>How to find an invariant:</b> take the post-condition and replace the "whole list" with "the part done so far". Post: "$c$ = number of copies of $v$ in $L$". Invariant: "$c$ = number of copies of $v$ in $L[0,i)$", plus the range of the loop variable: $0\le i\le |L|$. When the loop stops, $i=|L|$ and the invariant becomes the post-condition. That's obligation 4 for free.</div>
+
+<div class="walk"><h4>build an invariant from scratch</h4>
+<pre class="algo">Algorithm Max(L):
+Pre: L is a non-empty array.
+1: m, i := L[0], 1.
+2: while i ≠ |L| do
+3:   if L[i] &gt; m then m := L[i].
+5:   i := i + 1.
+6: end while
+7: return m.
+Post: m is the largest value in L.</pre>
+<div class="st"><p>Run it on $L=[4,9,2,7]$. Write $(i,m)$ at the start of each round and at the end.</p><div class="an">$(1,4)\to(2,9)\to(3,9)\to(4,9)$. Stops at $i=4=|L|$, returns 9.</div></div>
+<div class="st"><p>At $(3,9)$, what is $m$ in terms of the part of $L$ already looked at?</p><div class="an">$m=9$ is the max of $L[0,3)=[4,9,2]$. At every row, $m$ is the max of $L[0,i)$.</div></div>
+<div class="st"><p>So what's the invariant? Don't forget the range of $i$.</p><div class="an">$I$: $1\le i\le|L|$ and $m$ = the largest value in $L[0,i)$. (It's the post-condition with $L$ replaced by "the part done so far".)</div></div>
+<div class="st"><p>Initialization: why is $I$ true after line 1? Why does it need the pre-condition?</p><div class="an">$i=1$, $m=L[0]$, and the max of the one-value list $L[0,1)$ is $L[0]$ ✓. $1\le|L|$ needs $L$ non-empty: that's what the pre-condition is for.</div></div>
+<div class="st"><p>Maintenance: assume $I$ and $i
+e|L|$ at the start of a round. Split on line 3.</p><div class="an">If $L[i]&gt;m$: new $m=L[i]$, which beats the old max of $L[0,i)$, so it's the max of $L[0,i+1)$. Otherwise $m\ge L[i]$, so the old $m$ is still the max of $L[0,i+1)$. Either way $i$ becomes $i+1\le|L|$ (since $i&lt;|L|$). $I$ holds again ✓.</div></div>
+<div class="st"><p>Bound function, and why it works?</p><div class="an">$|L|-i$: starts at $|L|-1\ge0$, line 5 drops it by 1, and it's 0 exactly when the guard $i
+e|L|$ fails.</div></div>
+<div class="st"><p>Exit: finish the proof.</p><div class="an">$I$ and $i=|L|$ give: $m$ is the max of $L[0,|L|)=L$. Line 7 returns it. ∎</div></div>
+</div>
+
+<h2>Full worked proof: Count</h2>
+<pre class="algo">Algorithm Count(L, v):
+Pre: L is an array, v a value.
+1: i, c := 0, 0.
+2: while i ≠ |L| do
+3:   if L[i] = v then
+4:     c := c + 1.
+5:   end if
+6:   i := i + 1.
+7: end while
+8: return c.
+Post: return the number of copies of v in L.</pre>
+<p><b>Invariant</b> $I$: $0\le i\le|L|$ and $c$ = "number of copies of $v$ in $L[0,i)$". <b>Bound function</b>: $|L|-i$.</p>
+<ol class="steps">
+<li><b>Init.</b> After line 1, $i=0,c=0$. $0\le0\le|L|$ holds, and $L[0,0)$ is empty, which has 0 copies of $v$. ✓</li>
+<li><b>Maintenance.</b> Write $i_{old},c_{old}$ for the values at the start of the round, $i_{new},c_{new}$ at the end. We know $I_{old}$ and $i_{old}\ne|L|$. Case split on line 3:
+<br>• If $L[i_{old}]=v$: $c_{new}=c_{old}+1$, $i_{new}=i_{old}+1$. The slice grew by exactly one value, which is a copy of $v$, so the count grew by one. ✓
+<br>• If $L[i_{old}]\ne v$: $c_{new}=c_{old}$, slice grew by a non-copy, count unchanged. ✓
+<br>In both cases $i_{old}&lt;|L|$ so $i_{new}\le|L|$. ✓</li>
+<li><b>Termination.</b> $|L|-i$ starts at $|L|\ge0$, line 6 lowers it by 1 every round, and when it is 0 we have $i=|L|$, so the guard fails. ✓</li>
+<li><b>Exit.</b> $I$ and $\neg(i\ne|L|)$ give $i=|L|$, so $c$ counts copies in $L[0,|L|)=L$. Line 8 returns it. ✓</li>
+</ol>
+
+<h2>When the invariant isn't obvious: work top-down</h2>
+<pre class="algo">Algorithm FastPower(x, y):
+Pre: y ∈ ℕ, X = x, Y = y.
+1: r, t, n := 1, x, y.
+2: while n ≠ 0 do
+3:   if n is even then  t, n := t·t, n/2.
+5:   else               r, n := r·t, n − 1.
+7: end while
+9: return r.
+Post: returns X^Y.</pre>
+<p>Why $X$ and $Y$ in the pre-condition? They freeze the <i>original</i> inputs. Without them, a program that sets $x,y:=1,0$ and returns 1 would "satisfy" $r=x^y$. Ghost names stop that cheat.</p>
+<p>Plug in numbers to spot what stays fixed. $x=3,y=5$, so $X^Y=243$:</p>
+<table class="mini"><tr><th>round</th><th>r</th><th>t</th><th>n</th><th>$r\cdot t^n$</th></tr>
+<tr><td>start</td><td>1</td><td>3</td><td>5</td><td>243</td></tr><tr><td>1 (odd)</td><td>3</td><td>3</td><td>4</td><td>3·81 = 243</td></tr><tr><td>2 (even)</td><td>3</td><td>9</td><td>2</td><td>3·81 = 243</td></tr><tr><td>3 (even)</td><td>3</td><td>81</td><td>1</td><td>243</td></tr><tr><td>4 (odd)</td><td>243</td><td>81</td><td>0</td><td>243</td></tr></table>
+<p>The quantity $r\cdot t^n$ never changes. So the invariant is $r\cdot t^n = X^Y$. At exit $n=0$ so $r\cdot t^0=r=X^Y$. Maintenance: even case $(t\cdot t)^{n/2}=t^n$; odd case $(r t)\,t^{n-1}=r\,t^n$. Bound function: $n$ (halving or subtracting 1 from a positive natural always gives a smaller natural).</p>
+
+<h2>Sort algorithms: two loops, two invariants</h2>
+<p>This is exactly Problem 1. For a nested loop you give <b>one invariant per loop</b>, and the inner one <b>includes the outer one</b> plus what the inner loop is building. Always also say "$L$ holds the same values as the original" (we only swap, never lose values). Draw the picture: graders like the visual invariant.</p>
+
+<h3>Selection-style (smallest values collect at the front)</h3>
+<p><b>Outer</b> (over $i$): $L$ is a permutation of the input; $L[0,i)$ is sorted and holds the $i$ smallest values; every value in $L[i,N)$ is ≥ every value in $L[0,i)$.</p>
+<div class="inv"><div class="s" style="flex:3">sorted, the $i$ smallest</div><div class="u" style="flex:5">all ≥ the left part, any order</div></div><div class="invl"><span>0</span><span>i</span><span>N</span></div>
+<p><b>Inner</b> (over $j$, scanning for the minimum): outer invariant, $i&lt;j\le N$, $i\le p&lt;j$, and $L[p]$ is a minimum of $L[i,j)$.</p>
+<div class="inv"><div class="s" style="flex:3">sorted, $i$ smallest</div><div class="m" style="flex:3">scanned: $L[p]$ = min of $L[i,j)$</div><div class="u" style="flex:2">not scanned</div></div><div class="invl"><span>0</span><span>i</span><span>j</span><span>N</span></div>
+<p>Bounds: outer $N-1-i$ (it runs $i=0..N-2$), inner $N-j$.</p>
+
+<h3>Bubble-style (largest values collect at the back)</h3>
+<p><b>Outer</b>: permutation; $L[N-i,N)$ is sorted and holds the $i$ largest values; everything in $L[0,N-i)$ is ≤ them.</p>
+<div class="inv"><div class="u" style="flex:5">all ≤ the right part</div><div class="s" style="flex:3">sorted, the $i$ largest</div></div><div class="invl"><span>0</span><span>N−i</span><span>N</span></div>
+<p><b>Inner</b> (bubbling with $j$): outer invariant, $0\le j\le N-1-i$, and $L[j]$ is a maximum of $L[0,j]$ (the big value is being carried right).</p>
+<div class="inv"><div class="u" style="flex:3">all ≤ $L[j]$</div><div class="m" style="flex:1">$L[j]$ max</div><div class="u" style="flex:2">untouched</div><div class="s" style="flex:2">$i$ largest</div></div><div class="invl"><span>0</span><span>j</span><span>N−i</span><span>N</span></div>
+<p>When the inner loop ends, $j=N-1-i$, so $L[N-1-i]$ is the max of $L[0,N-i)$: the sorted tail grows by one. Bounds: outer $N-1-i$, inner $N-1-i-j$.</p>
+
+<h3>Insertion-style</h3>
+<p><b>Outer</b>: $L[0,i)$ is sorted (but NOT necessarily the smallest values: that's the difference from selection). <b>Inner</b> (moving the new value left with $j$): $L[0,j]$ sorted, $L[j+1,i]$ sorted, and everything in $L[j+2,i]$ is ≥ everything in $L[0,j]$. Bound: $j+1$.</p>
+
+<div class="tip"><b>Exit argument for sorts.</b> Always finish with one sentence: "When the outer loop ends, $i=N-1$, so the first $N-1$ positions are sorted and hold the $N-1$ smallest values; the last value is ≥ all of them; hence $L$ is sorted." This is obligation 4 and it's easy marks.</div>
+
+<div class="walk"><h4>invariants for a sort you've never seen</h4>
+<pre class="algo">Algorithm Sort(L[0...N)):
+1: for i := N − 1 downto 1 do
+2:   for j := 0 upto i (excluding i) do
+3:     if L[j] &gt; L[i] then Exchange L[j] and L[i].</pre>
+<div class="st"><p>Trace it on $[3,1,2]$. What's the list after the inner loop for $i=2$?</p><div class="an">$j=0$: $3&gt;2$ swap → $[2,1,3]$. $j=1$: $1&gt;3$? no. Result $[2,1,3]$: the max (3) landed at position 2.</div></div>
+<div class="st"><p>What does round $i$ achieve? Is the big value collecting at the front or the back?</p><div class="an">After round $i$, $L[i]$ is the largest value of $L[0,i]$: the back. Each round fixes one more position from the right, like bubble sort, but it swaps the champion directly into position $i$ instead of walking it.</div></div>
+<div class="st"><p>Write the outer invariant (with the picture).</p><div class="an">$L$ holds the original values; $L[i+1,N)$ is sorted and holds the $N-1-i$ largest values; every value in $L[0,i+1)$ is ≤ every value in $L[i+1,N)$. Picture: <code>[ all ≤ tail | sorted, largest ]</code> split at $i+1$. Bound: $i$ (it counts down to 0).</div></div>
+<div class="st"><p>Write the inner invariant.</p><div class="an">Outer invariant, $0\le j\le i$, and $L[i]$ is the largest value of $L[0,j)\cup\{L[i]\}$ (i.e. $L[i]\ge$ everything in $L[0,j)$). Bound: $i-j$.</div></div>
+<div class="st"><p>Stable? Test $[2_a,2_b,1]$.</p><div class="an">$i=2$: $j=0$: $2_a&gt;1$ swap → $[1,2_b,2_a]$; $j=1$: $2_b&gt;2_a$? no. $i=1$: $1&gt;2_b$? no. Result $[1,2_b,2_a]$: <b>not stable</b>, because the exchange jumps $2_a$ over $2_b$ (it swaps non-neighbours).</div></div>
+<div class="st"><p>Runtime and memory?</p><div class="an">Inner loop runs $i$ times for $i=N-1,\dots,1$: $\frac{N(N-1)}{2}=\Theta(N^2)$, not optimal. Memory $\Theta(1)$.</div></div>
+</div>
+
+<h2>Recursive algorithms: induction instead of invariants</h2>
+<p>For a recursive sort, the <b>induction hypothesis</b> plays the role of the invariant: "the call sorts every list shorter than $n$." Then: (1) prove the base cases ($n\le1$, already sorted), (2) assume the hypothesis, show the call on $n$ values sorts, using it on each recursive call (they are on fewer values).</p>
+<p>Typical shape: <code>Sort(L[0,i))</code> first calls <code>Sort(L[0,i−1))</code>, which sorts by the hypothesis (it's on fewer values), then a while loop slides $L[i-1]$ left into place, which is insertion sort written recursively. So you give the <b>IH</b> for the recursion and an <b>invariant + bound</b> for the while loop, using the insertion-style invariant above.</p>
+
+<h2>When the answer is "not correct"</h2>
+<p>Two ways an algorithm can fail: it returns something wrong, or <b>it doesn't terminate</b>. Bogosort ("shuffle until sorted") is partially correct (if it stops, $L$ is sorted) but has no bound function: it can pick unsorted permutations forever. If asked to fix, give a <b>minimal change</b> and show the failing input, e.g. <code>IsSorted</code> crashes on the empty list → add <code>if |L| = 0 then return true</code>.</p>
+
+<h2>Check yourself</h2>
+<div class="q"><p>Loop: <code>i := 1; while i ≠ |L| do … i := i+1</code>. Bound function?</p><button data-c>$|L|-i$</button><button>$i$</button><button>$|L|$</button><button>$i-1$</button><div class="ex">It starts at $|L|-1\ge0$ (non-empty list), drops by one each round, and the loop stops exactly when it is 0.</div></div>
+<div class="q"><p>Which part of a selection-sort outer invariant is NOT true for insertion sort?</p><button data-c>"$L[0,i)$ holds the $i$ smallest values"</button><button>"$L[0,i)$ is sorted"</button><button>"$L$ is a permutation of the input"</button><div class="ex">Insertion sort's prefix is sorted, but a later tiny value can still slide in front of it.</div></div>
+<div class="q"><p>Which proof obligation uses "invariant AND NOT guard"?</p><button data-c>Showing the post-condition after the loop</button><button>Initialization</button><button>Maintenance</button><div class="ex">Maintenance uses invariant AND guard (we're inside the loop). Exit uses invariant AND not-guard.</div></div>
+<div class="q"><p>A bound function must…</p><button data-c>be a natural number, strictly decrease each round, and stop the loop when it reaches 0</button><button>increase each round</button><button>equal the number of rounds already done</button><div class="ex">These three facts together prove the loop can only run finitely many times.</div></div>
+<button class="done-btn" data-done="correctness"></button>
+</section>
+<section id="recursion" hidden>
+<h1>3. Recurrences &amp; the Master Theorem</h1>
+<p class="lead">For a recursive algorithm, the running time is defined in terms of itself: $T(n)$ = (cost of the recursive calls) + (local work). You turn that into a closed form with one of three tools: induction, a recursion tree, or the Master Theorem.</p>
+
+<div class="goals"><b>By the end you can:</b><ul><li>turn recursive code into a recurrence</li><li>prove a closed form by induction</li><li>solve a recurrence with a recursion tree</li><li>apply the Master Theorem, and recognize when it doesn't apply</li></ul></div>
+<h2>Step 1: write the recurrence</h2>
+<p>Ask three questions about the code: <b>how many</b> recursive calls, <b>on what size</b>, and <b>how much work</b> outside them?</p>
+<table>
+<tr><th>Algorithm</th><th>Calls × size</th><th>Local work</th><th>Recurrence</th><th>Answer</th></tr>
+<tr><td>Binary search</td><td>1 × $n/2$</td><td>$\Theta(1)$</td><td>$T(n)=T(n/2)+1$</td><td>$\Theta(\log n)$</td></tr>
+<tr><td>MergeSort</td><td>2 × $n/2$</td><td>Merge: $\Theta(n)$</td><td>$T(n)=2T(n/2)+n$</td><td>$\Theta(n\log n)$</td></tr>
+<tr><td>MergeSort with infinitely many cores</td><td>2 × $n/2$, at the same time → count 1</td><td>$\Theta(n)$</td><td>$T(n)=T(n/2)+n$</td><td>$\Theta(n)$</td></tr>
+<tr><td>WeirdSort (tutorial 6)</td><td>3 × $2n/3$</td><td>$\Theta(1)$</td><td>$T(n)=3T(2n/3)+1$</td><td>$\Theta(n^{\log_{3/2}3})\approx\Theta(n^{2.71})$</td></tr>
+<tr><td>Recursive insertion sort</td><td>1 × $(n-1)$</td><td>$\Theta(n)$ worst</td><td>$T(n)=T(n-1)+n$</td><td>$\Theta(n^2)$</td></tr>
+<tr><td>QuickSort, all values equal</td><td>1 × $(n-1)$ (+ one empty)</td><td>Partition $\Theta(n)$</td><td>$T(n)=T(n-1)+n$</td><td>$\Theta(n^2)$</td></tr>
+</table>
+<div class="trap">"$n-1$" recurrences are NOT Master Theorem shaped (it needs $n/b$). Use a recursion tree: it's a sum $n+(n-1)+\dots+1=\Theta(n^2)$.</div>
+
+<h2>Tool 1: prove a closed form by induction</h2>
+<p>Exam/assignment wording: "Use induction to prove $T(n)=f(n)$." Three blocks, always the same:</p>
+<div class="panel">
+<p><b>Example (tutorial 1):</b> $T(n)=7$ if $n\le1$, else $3T(n-2)$. Prove $T(n)=7\cdot3^{\lfloor n/2\rfloor}$.</p>
+<p><b>Base cases.</b> The recursion jumps by 2, so we need <i>two</i> bases: $T(0)=7=7\cdot3^0=f(0)$ and $T(1)=7=7\cdot3^{\lfloor 1/2\rfloor}=f(1)$.</p>
+<p><b>Induction hypothesis.</b> $T(n)=f(n)$ for all $0\le n&lt;i$.</p>
+<p><b>Step</b> ($i&gt;1$). $T(i)=3T(i-2)$. Since $i-2&lt;i$, the IH gives $T(i-2)=7\cdot3^{\lfloor (i-2)/2\rfloor}$. So $T(i)=7\cdot3^{\lfloor (i-2)/2\rfloor+1}=7\cdot3^{\lfloor i/2\rfloor}=f(i)$. ∎</p>
+</div>
+<div class="panel">
+<p><b>Your turn first:</b> $T(0)=2$, $T(n)=T(n-1)+2n$. Prove $T(n)=n(n+1)+2$. Use the walkthrough below.</p>
+</div>
+<div class="walk"><h4>induction proof</h4>
+<div class="st"><p>Sanity check: compute $T(1)$, $T(2)$, $T(3)$ from the recurrence and from the formula.</p><div class="an">Recurrence: $T(1)=2+2=4$, $T(2)=4+4=8$, $T(3)=8+6=14$. Formula: $1\cdot2+2=4$, $2\cdot3+2=8$, $3\cdot4+2=14$ ✓. Worth doing: if they disagree, you misread something.</div></div>
+<div class="st"><p>Base case?</p><div class="an">$T(0)=2$ by definition, and $f(0)=0\cdot1+2=2$. Equal ✓. (One base case is enough: the recursion only steps back by 1.)</div></div>
+<div class="st"><p>Induction hypothesis?</p><div class="an">Assume $T(k)=f(k)$ for all $0\le k&lt;n$.</div></div>
+<div class="st"><p>Step: show $T(n)=f(n)$ for $n\ge1$.</p><div class="an">$T(n)=T(n-1)+2n$ (definition). $n-1&lt;n$, so by the IH $T(n-1)=(n-1)n+2$. So $T(n)=n^2-n+2+2n=n^2+n+2=n(n+1)+2=f(n)$. ∎</div></div>
+</div>
+<div class="tip">Plug in small numbers first to check the formula: $T(2)=3\cdot7=21$ and $f(2)=7\cdot3^1=21$. If they disagree, the question is a trap (or you misread it).</div>
+
+<h2>Tool 2: the recursion tree</h2>
+<p>Draw the calls as a tree, then fill in this table (it's the format the course solutions use):</p>
+<table>
+<tr><th>Level</th><th>Nodes</th><th>Size each</th><th>Work each</th><th>Level total</th></tr>
+<tr><td>0</td><td>1</td><td>$n$</td><td>$n$</td><td>$n$</td></tr>
+<tr><td>1</td><td>2</td><td>$n/2$</td><td>$n/2$</td><td>$n$</td></tr>
+<tr><td>2</td><td>4</td><td>$n/4$</td><td>$n/4$</td><td>$n$</td></tr>
+<tr><td>$i$</td><td>$2^i$</td><td>$n/2^i$</td><td>$n/2^i$</td><td>$n$</td></tr>
+<tr><td>$\log_2 n$</td><td>$n$</td><td>1</td><td>1</td><td>$n$</td></tr>
+</table>
+<p>That's MergeSort: $\log_2 n+1$ levels, each doing $n$ work, total $\Theta(n\log n)$. Then say it in one sentence: "there are $\log_2 n$ levels and each level does $\Theta(n)$ work in total".</p>
+<p><b>Three shapes to recognize:</b></p>
+<ul>
+<li><b>Level totals equal</b> (MergeSort): answer = level total × number of levels.</li>
+<li><b>Level totals shrink geometrically</b> ($T(n)=T(n/2)+n$: $n, n/2, n/4,\dots$): the root dominates, sum $&lt;2n$, so $\Theta(n)$.</li>
+<li><b>Level totals grow geometrically</b> (WeirdSort: $1,3,9,\dots,3^{\log_{3/2}n}$): the leaves dominate, answer = number of leaves $=3^{\log_{3/2}n}=n^{\log_{3/2}3}$.</li>
+</ul>
+<p>The identity that converts "count of leaves" into a power of $n$: $a^{\log_b n}=n^{\log_b a}$. (Proof: take $\log_b$ of both sides; both are $\log_b n\cdot\log_b a$.)</p>
+
+<div class="walk"><h4>recursion tree for $T(n)=3T(n/3)+n$</h4>
+<div class="st"><p>Level 0 is one call of size $n$ doing $n$ work. What's on level 1?</p><div class="an">3 calls of size $n/3$, each doing $n/3$ work: level total $3\cdot\frac n3=n$.</div></div>
+<div class="st"><p>Level $i$: how many calls, what size, level total?</p><div class="an">$3^i$ calls of size $n/3^i$, total $3^i\cdot\frac{n}{3^i}=n$. Every level does $n$.</div></div>
+<div class="st"><p>How many levels until the size hits 1?</p><div class="an">$n/3^i=1$ when $i=\log_3 n$. So $\log_3 n+1$ levels.</div></div>
+<div class="st"><p>Total?</p><div class="an">$n\cdot(\log_3 n+1)=\Theta(n\log n)$. Same shape as MergeSort: splitting into 3 instead of 2 only changes the log's base.</div></div>
+</div>
+
+<h2>Tool 3: the Master Theorem</h2>
+<p>For $T(n)=a\,T(n/b)+f(n)$ with $a\ge1$, $b&gt;1$. Compute the <b>critical exponent</b> $c=\log_b a$ and compare $f(n)$ with $n^c$:</p>
+<table>
+<tr><th>Case</th><th>Condition</th><th>Answer</th><th>Tree picture</th></tr>
+<tr><td>1</td><td>$f(n)=O(n^{c-\epsilon})$: polynomially smaller</td><td>$\Theta(n^c)$</td><td>leaves dominate</td></tr>
+<tr><td>2</td><td>$f(n)=\Theta(n^c\log^k n)$, $k\ge0$</td><td>$\Theta(n^c\log^{k+1} n)$</td><td>every level equal</td></tr>
+<tr><td>3</td><td>$f(n)=\Omega(n^{c+\epsilon})$ <b>and</b> $a f(n/b)\le c' f(n)$ for some $c'&lt;1$</td><td>$\Theta(f(n))$</td><td>root dominates</td></tr>
+</table>
+<p><b>How to write it on the exam</b> (WeirdSort): "We have $a=3$, $b=3/2$, $f(n)=1$. $\log_b a=\log_{3/2}3\approx2.71$. $f(n)=1=n^0=O(n^{2.71-\epsilon})$ with $\epsilon=2.71&gt;0$. Case 1 applies, so $T(n)=\Theta(n^{\log_{3/2}3})$."</p>
+<p><b>Case 3 example</b> (parallel MergeSort): $a=1,b=2,f(n)=n$. $\log_2 1=0$, $f(n)=n=\Omega(n^{0+1})$. Regularity: $1\cdot f(n/2)=n/2\le\frac34 n$, so $c'=3/4&lt;1$ works. $T(n)=\Theta(n)$.</p>
+<div data-viz="master" data-title="Visualizer: Master Theorem + recursion tree level work"></div>
+<p>Try: $a=2,b=2,k=1$ (MergeSort, case 2) · $a=1,b=2,k=0$ (binary search, case 2 with $c=0$: $\Theta(\log n)$) · $a=8,b=2,k=2$ (case 1: $n^3$) · $a=2,b=2,k=2$ (case 3) · $a=3,b=1.5,k=0$ (WeirdSort).</p>
+
+<div class="walk"><h4>Master Theorem drill</h4>
+<div class="st"><p>$T(n)=2T(n/4)+\sqrt n$. Find $a$, $b$, $f$, $\log_b a$, the case, the answer.</p><div class="an">$a=2$, $b=4$, $f=n^{1/2}$. $\log_4 2=\frac12$. $f=\Theta(n^{1/2}\log^0n)$ matches: case 2, $\Theta(\sqrt n\log n)$.</div></div>
+<div class="st"><p>$T(n)=7T(n/2)+n^2$.</p><div class="an">$\log_2 7\approx2.81&gt;2$. $f=n^2=O(n^{2.81-\epsilon})$: case 1, $\Theta(n^{\log_2 7})\approx\Theta(n^{2.81})$. (That's Strassen's matrix multiplication.)</div></div>
+<div class="st"><p>$T(n)=T(n/3)+n$.</p><div class="an">$\log_3 1=0$. $f=n=\Omega(n^{0+1})$: case 3 candidate. Regularity: $1\cdot\frac n3\le\frac12n$, $c=\frac12&lt;1$ ✓. $\Theta(n)$.</div></div>
+<div class="st"><p>$T(n)=2T(n-1)+1$.</p><div class="an">Not Master shaped ($n-1$, not $n/b$). Tree: level $i$ has $2^i$ calls, $n$ levels, total $\sum_{i=0}^{n}2^i=\Theta(2^n)$.</div></div>
+</div>
+
+<h2>Check yourself</h2>
+<div class="q"><p>$T(n)=4T(n/2)+n^2$. Answer?</p><button data-c>$\Theta(n^2\log n)$</button><button>$\Theta(n^2)$</button><button>$\Theta(n^4)$</button><button>$\Theta(n\log n)$</button><div class="ex">$\log_2 4=2$ and $f(n)=n^2=\Theta(n^2\log^0 n)$: case 2 adds one log.</div></div>
+<div class="q"><p>$T(n)=T(n/2)+1$?</p><button data-c>$\Theta(\log n)$</button><button>$\Theta(1)$</button><button>$\Theta(n)$</button><div class="ex">$\log_2 1=0$, so $n^0=1=f(n)$. Case 2 with $k=0$: $\Theta(\log n)$. This is binary search.</div></div>
+<div class="q"><p>$T(n)=T(n-1)+1$. Which tool?</p><button data-c>Recursion tree (it's a chain of $n$ nodes): $\Theta(n)$</button><button>Master Theorem with $b=1$</button><button>Master Theorem case 3</button><div class="ex">Master needs $b&gt;1$ and division. A chain of $n$ calls with constant work each sums to $\Theta(n)$.</div></div>
+<div class="q"><p>Why does a parallel MergeSort with infinitely many cores in $\Theta(n)$ time NOT break the $\Omega(n\log n)$ sorting lower bound?</p><button data-c>The lower bound is on the number of comparisons, and it still does $\Theta(n\log n)$ of them</button><button>Because the Master Theorem doesn't apply</button><button>It does break it</button><div class="ex">Running time ≠ comparison count when work happens in parallel.</div></div>
+<button class="done-btn" data-done="recursion"></button>
+</section>
+<section id="searching" hidden>
+<h1>4. Searching</h1>
+<p class="lead">If the list is ordered, every comparison lets you throw away half of what's left. That one idea solves most Problem 3s: you binary search on something, and the trick is choosing <i>what</i>.</p>
+
+<div class="goals"><b>By the end you can:</b><ul><li>trace LowerBound by hand and state its invariant</li><li>adapt binary search to any yes/no question that flips once</li><li>design galloping search and the two-list median search (both past exam P3s)</li></ul></div>
+<h2>LinearSearch vs LowerBound</h2>
+<p>LinearSearch checks values one by one: $\Theta(N)$ worst case, works on anything. <b>LowerBound</b> is the course's binary search. It returns the <b>first position $r$ with $v\le L[r]$</b> (or $|L|$ if there is none). That's more useful than "found / not found": it also tells you where $v$ <i>would</i> go.</p>
+<pre class="algo">Algorithm LowerBound(L, v, begin, end):
+Pre: L is ordered, 0 ≤ begin ≤ end ≤ |L|.
+1: while begin ≠ end do
+2:   mid := (begin + end) div 2.
+3:   if L[mid] &lt; v then begin := mid + 1.
+5:   else end := mid.
+8: end while
+9: return begin.</pre>
+<p><b>Invariant:</b> every value in $L[\text{start},\text{begin})$ is $&lt;v$ and every value in $L[\text{end},\text{stop})$ is $\ge v$ (where start/stop are the original bounds). <b>Bound:</b> $\text{end}-\text{begin}$, which at least halves each round, so $\Theta(\log_2 N)$ rounds. At exit begin = end, so the invariant says position begin is exactly the boundary.</p>
+<div data-viz="binsearch" data-title="Visualizer: LowerBound and galloping search"></div>
+
+<div class="walk"><h4>trace LowerBound by hand</h4>
+<p class="hint">$L=[3,8,8,8,12,15,20]$ (indices 0 to 6), $v=8$.</p>
+<div class="st"><p>Start: begin = 0, end = 7. What's mid, and which half survives?</p><div class="an">mid = 3, $L[3]=8$. Is $8&lt;8$? No → end := 3. We keep $[0,3)$: the answer is at 3 or earlier.</div></div>
+<div class="st"><p>Next round?</p><div class="an">mid = 1, $L[1]=8$, not $&lt;8$ → end := 1.</div></div>
+<div class="st"><p>Next round?</p><div class="an">mid = 0, $L[0]=3&lt;8$ → begin := 1. Now begin = end = 1: return 1, the first 8.</div></div>
+<div class="st"><p>How many 8s are there, using two binary searches?</p><div class="an">LowerBound for 9 (= the first value &gt; 8) returns 4. Count $=4-1=3$. Two searches, $\Theta(\log N)$, no scanning.</div></div>
+<div class="st"><p>Why does the invariant "everything left of begin is $&lt;v$, everything from end on is $\ge v$" survive "begin := mid+1"?</p><div class="an">We only do it when $L[\text{mid}]&lt;v$. The list is sorted, so everything up to mid is also $&lt;v$. Same idea for end := mid when $L[\text{mid}]\ge v$.</div></div>
+</div>
+
+<h3>Variations you should be able to produce on the spot</h3>
+<ul>
+<li><b>UpperBound</b>(L, v): first position with $L[r]&gt;v$. Same code with <code>L[mid] ≤ v</code>. For integers, UpperBound(v) = LowerBound(v+1).</li>
+<li><b>Count copies of $v$</b> in $\Theta(\log N)$: UpperBound − LowerBound (tutorial 3, FastCount).</li>
+<li><b>Searching with an oracle</b>: if <code>Oracle(L[mid, end))</code> says "something interesting is in the right half", go right, else go left. Same skeleton, any yes/no question that is <i>monotone</i> works.</li>
+<li><b>Find all $k$ interesting values</b>: recurse into both halves but only if the oracle says the half has something. Each found value costs one root-to-leaf path: $O(k\log N)$, and never more than the $O(N)$ nodes of the full tree: $O(\min(N,k\log N))$.</li>
+<li><b>Join two tables</b> (tutorial 4): sort the small table once, then for each row of the big table LowerBound into the small one: $\Theta(|\text{big}|\log|\text{small}|)$ instead of $\Theta(|\text{big}|\cdot|\text{small}|)$.</li>
+</ul>
+<div class="trap">Binary search needs <b>random access</b>. On a linked list, reaching position mid costs $\Theta(\text{mid})$, so each probe is about $N/2$ steps and the whole search becomes $\Theta(N\log N)$, worse than linear search (tutorial 3).</div>
+
+<div class="walk"><h4>binary search on an answer, not a list</h4>
+<p class="hint">Find the smallest whole number $x$ with $x^2\ge N$, for $N=50$, without a square-root function, in $O(\log N)$.</p>
+<div class="st"><p>Is the question "is $x^2\ge50$?" monotone as $x$ grows?</p><div class="an">Yes: no, no, …, no ($x\le7$), then yes forever ($x\ge8$). It flips exactly once, so binary search works even though there's no array.</div></div>
+<div class="st"><p>What range do you search, and what replaces "$L[\text{mid}]&lt;v$"?</p><div class="an">Search $[0,N]$ (since $N^2\ge N$). Replace the test by "$\text{mid}^2&lt;N$": if true, begin := mid+1, else end := mid. Same LowerBound skeleton.</div></div>
+<div class="st"><p>Run it: begin = 0, end = 50.</p><div class="an">mid 25: 625 ≥ 50 → end 25. mid 12: 144 → end 12. mid 6: 36 &lt; 50 → begin 7. mid 9: 81 → end 9. mid 8: 64 → end 8. mid 7: 49 &lt; 50 → begin 8. begin = end = 8 ✓.</div></div>
+<div class="st"><p>Complexity?</p><div class="an">The range halves each round: $\Theta(\log N)$. This "binary search on the answer" pattern is exactly what the median problem below does.</div></div>
+</div>
+
+<h2>Galloping (exponential) search: Θ(log p)</h2>
+<p>Try-out 2, P3: find the first position $p$ of $v$ in time $\Theta(\log p)$, so it's fast both when $p$ is tiny and when it's huge.</p>
+<ol class="steps">
+<li>If $L[0]=v$, return 0.</li>
+<li>Probe $k=1,2,4,8,\dots$ while $k&lt;|L|$ and $L[k]&lt;v$, doubling $k$.</li>
+<li>Now $L[k/2]&lt;v$ (so $p&gt;k/2$) and $k\ge|L|$ or $L[k]\ge v$ (so $p\le k$). Return LowerBound$(L, v, k/2+1, \min(k+1,|L|))$.</li>
+</ol>
+<p><b>Why $\Theta(\log p)$:</b> the doubling stops at the first power of two $\ge p$, so after $\lceil\log_2 p\rceil$ probes, $k&lt;2p$. The final binary search runs on a range of at most $k/2&lt;p$ values: another $O(\log p)$. Total $\Theta(\log p)$.</p>
+<p><b>Why correct:</b> $L$ is ordered and $p$ is the first position with $L[p]=v$, so $L[x]&lt;v$ exactly when $x&lt;p$. The doubling loop keeps the invariant "$p&gt;k/2$". At exit the answer lies in $(k/2,k]$, and LowerBound on that range is correct by its own post-condition.</p>
+
+<h2>Binary search on a cleverer question: the median of two sorted lists</h2>
+<p>Try-out 1, P3: sorted $A[0,N)$, $B[0,M)$, all values distinct, $N+M$ odd. Let $K=(N+M)\,\text{div}\,2$: the median is the value with exactly $K$ values below it.</p>
+<p><b>Key fact:</b> if the median is $A[p]$, then $p$ values of $A$ are below it, so exactly $q=K-p$ values of $B$ must be below it. Check that in $O(1)$:</p>
+<ul>
+<li>If $0\le q\le M$, ($q=0$ or $B[q-1]&lt;A[p]$) and ($q=M$ or $A[p]&lt;B[q]$): $A[p]$ <b>is</b> the median.</li>
+<li>If $q&gt;M$, or $q&gt;0$ and $B[q-1]&gt;A[p]$: fewer than $K$ values are below $A[p]$, too small → search right of $p$.</li>
+<li>Otherwise ($q&lt;0$, or $B[q]&lt;A[p]$): too many values below → search left.</li>
+</ul>
+<p>The number of values below $A[p]$ ($=p+$ #B smaller) strictly increases with $p$, so this is a monotone yes/no question: binary search over $p$ finds the median in $A$ if it's there, in $\Theta(\log N)$. If not found, run the mirror-image search over $B$: $\Theta(\log M)$. Total $\Theta(\log N+\log M)=\Theta(\log(N+M))$ since $\log N+\log M\le2\log(N+M)$.</p>
+<p>Numbers: $A=[1,4,9]$, $B=[2,3,7,8]$, $N+M=7$, $K=3$. Try $p=1$ ($A[1]=4$): $q=2$, $B[1]=3&lt;4$ ✓ and $4&lt;B[2]=7$ ✓ → median is 4. Check: merged list 1,2,3,<b>4</b>,7,8,9. ✓</p>
+
+<h2>Check yourself</h2>
+<div class="q"><p>LowerBound([2,4,4,4,9], 4) returns?</p><button data-c>1</button><button>2</button><button>3</button><button>4</button><div class="ex">First position whose value is ≥ 4. UpperBound would give 4, and 4 − 1 = 3 copies.</div></div>
+<div class="q"><p>LowerBound([2,4,6], 5) returns?</p><button data-c>2</button><button>1</button><button>3 (not found)</button><div class="ex">5 is absent; position 2 (value 6) is the first value ≥ 5, i.e. where 5 would be inserted.</div></div>
+<div class="q"><p>Galloping search with $p=100$ on a list of $10^9$ values makes roughly how many probes?</p><button data-c>about 14 (7 doublings + about 6 binary steps)</button><button>about 30</button><button>about 100</button><div class="ex">$\log_2 100\approx6.6$, so 7 doublings reach $k=128$, then binary search over 64 values: about 6 more. Independent of $10^9$.</div></div>
+<div class="q"><p>What makes a question "binary searchable"?</p><button data-c>Its answer is monotone: all "no" then all "yes" along the range</button><button>The data must be numbers</button><button>The range must have a power-of-two length</button><div class="ex">That's why the median trick works: "too few below / too many below" flips exactly once as $p$ grows.</div></div>
+<button class="done-btn" data-done="searching"></button>
+</section>
+<section id="sorting" hidden>
+<h1>5. Sorting</h1>
+<p class="lead">Problem 1 hands you a short sort algorithm and asks four things: does it sort, is it stable, how fast, how much memory. Recognize which classic sort it is in disguise and you already know three of the four answers.</p>
+
+<div class="goals"><b>By the end you can:</b><ul><li>recognize selection, insertion and bubble sort in disguise</li><li>decide stability and give a counterexample or a fix that really works</li><li>trace Merge and Partition by hand</li><li>explain why $\Omega(N\log N)$ is a hard floor, and use it to prove other lower bounds</li></ul></div>
+<h2>Stability</h2>
+<p>A sort is <b>stable</b> if equal values keep their original relative order. Tag duplicates to see it: sorting $[2_a,1,2_b]$ must give $[1,2_a,2_b]$, never $[1,2_b,2_a]$. Why care: sort students by name, then stably by grade, and students with the same grade stay alphabetical.</p>
+<div class="key"><b>How to answer "is it stable?":</b> find the line that moves values. (1) Does it ever swap <b>equal</b> values? Look for <code>≤</code> or <code>≥</code> in the swap condition. (2) Does it ever move a value <b>past</b> other values in one jump (like selection sort's long-distance exchange)? If either happens, give a two- or three-value counterexample with tags. If neither, explain that only neighbours with a strict inequality are ever exchanged.</div>
+
+<h2>The three elementary sorts</h2>
+<table>
+<tr><th></th><th>Selection</th><th>Insertion</th><th>Bubble</th></tr>
+<tr><td>Idea</td><td>find the min of the rest, put it at position $i$</td><td>slide $L[i]$ left into the sorted prefix</td><td>swap neighbours; the max "bubbles" to the end each pass</td></tr>
+<tr><td>Recognize by</td><td>inner loop only tracks an index $p$, one exchange after it</td><td>inner loop runs backward while out of order</td><td>inner loop compares $L[j]$ with $L[j+1]$ and swaps</td></tr>
+<tr><td>Comparisons</td><td>$\Theta(N^2)$ always</td><td>$O(N^2)$; $\Theta(N)$ if already sorted</td><td>$\Theta(N^2)$ (plain version)</td></tr>
+<tr><td>Swaps</td><td>$O(N)$</td><td>$O(N^2)$</td><td>$O(N^2)$</td></tr>
+<tr><td>Memory</td><td>$\Theta(1)$</td><td>$\Theta(1)$</td><td>$\Theta(1)$</td></tr>
+<tr><td>Stable?</td><td>only with strict <code>&lt;</code> AND no long jump (the swap version breaks it)</td><td>yes with strict <code>&gt;</code></td><td>yes with strict <code>&gt;</code></td></tr>
+</table>
+<div class="trap">The reference sheet says SelectionSort is stable. The usual swap-based version is <b>not</b>: in $[2_a,2_b,1]$ the exchange of $L[0]$ and $L[2]$ throws $2_a$ behind $2_b$. If the exam's selection sort uses an exchange, say it isn't stable and fix it by (1) using strict <code>&lt;</code> to pick the <i>first</i> minimum and (2) shifting $L[i..p)$ right by one instead of exchanging. Mention the swap is the culprit, not just the <code>≤</code>.</div>
+<div data-viz="sort" data-title="Visualizer: every exam algorithm, with stability tags"></div>
+<p>Run each exam algorithm on <code>3, 1, 2, 3, 1, 2</code> and watch the coloured duplicates. Then try <code>2, 2, 1</code> on the textbook selection sort.</p>
+
+<div class="walk"><h4>identify and judge a sort</h4>
+<pre class="algo">1: for i := 1 to N (excluding N) do
+2:   j := i.
+3:   while j &gt; 0 and L[j − 1] ≥ L[j] do
+4:     Exchange L[j − 1] and L[j];  j := j − 1.</pre>
+<div class="st"><p>Which classic sort is this? What's the giveaway?</p><div class="an">Insertion sort: the inner loop walks <b>backward</b> from $i$, sliding $L[i]$ left while it's out of order.</div></div>
+<div class="st"><p>Stable? Try $[1_a,1_b]$.</p><div class="an">$i=1$, $j=1$: $1_a\ge1_b$ → exchange → $[1_b,1_a]$. Not stable, because of the ≥. Fix: use &gt;, so equal values stop the slide.</div></div>
+<div class="st"><p>Best case and worst case number of comparisons?</p><div class="an">Already sorted (with &gt;): the while test fails immediately each round, $\Theta(N)$. Reverse sorted: $L[i]$ slides all the way, $1+2+\dots+(N-1)=\Theta(N^2)$.</div></div>
+<div class="st"><p>Outer invariant? (Careful, it's different from selection sort.)</p><div class="an">$L[0,i)$ is sorted and $L$ holds the original values. NOT "the $i$ smallest": a tiny value later in the list can still slide in front.</div></div>
+</div>
+
+<h3>"What's the worst-case running time? Is it optimal?" (template)</h3>
+<div class="panel">The inner loop does $N-1-i$ comparisons in round $i$, so in total $\sum_{i=0}^{N-2}(N-1-i)=\sum_{k=1}^{N-1}k=\frac{N(N-1)}{2}=\Theta(N^2)$. This is not optimal: any comparison sort needs $\Omega(N\log N)$ comparisons in the worst case, and MergeSort reaches $\Theta(N\log N)$. Memory: only the loop variables (and a temporary for the exchange), so $\Theta(1)$.</div>
+
+<h2>MergeSort</h2>
+<p>Divide the list in halves, sort each half recursively, then <b>Merge</b>: walk both sorted halves with two pointers, always taking the smaller front value. Merge is $\Theta(n)$, so $T(n)=2T(n/2)+n=\Theta(n\log n)$. It needs a $\Theta(n)$ result array. <b>Stable</b> if on a tie Merge takes from the <i>left</i> half (<code>L1[i1] ≤ L2[i2]</code>).</p>
+<div data-viz="merge" data-title="Visualizer: MergeSort level by level"></div>
+<p><b>Merge variants</b> do set operations on sorted lists in linear time: union (take both, skip duplicates), intersection (output only when fronts are equal), difference.</p>
+<div class="walk"><h4>trace Merge</h4>
+<p class="hint">Merge $[1,4,7]$ and $[2,3,9]$.</p>
+<div class="st"><p>Compare the fronts. What goes out first, and which pointer moves?</p><div class="an">$1&lt;2$: output 1, left pointer moves to 4.</div></div>
+<div class="st"><p>Keep going until one side is empty.</p><div class="an">4 vs 2 → 2. 4 vs 3 → 3. 4 vs 9 → 4. 7 vs 9 → 7. Left is empty: copy the rest (9). Result $[1,2,3,4,7,9]$, 6 steps for 6 values: $\Theta(n)$.</div></div>
+<div class="st"><p>If both fronts were equal, which side should you take to keep MergeSort stable?</p><div class="an">The left one: it came earlier in the original list. That's why the test is <code>L1[i1] ≤ L2[i2]</code>.</div></div>
+</div>
+
+<h3>Counting sort violations (inversions) in Θ(N log N)</h3>
+<p>Tutorial 6: a pair $i&lt;j$ with $L[j]&lt;L[i]$ is a violation. Brute force is $\Theta(N^2)$. Instead modify Merge: <b>whenever Merge takes a value from the right half, it jumps over every value still waiting in the left half</b>, so add $N_1-i_1$ violations. Total = violations in left + right + found during merge. Same recurrence as MergeSort: $\Theta(N\log N)$. Example: $[5,2]$ has 1, $[3,1]$ has 1, merging $[2,5]$ with $[1,3]$: taking 1 jumps 2 values (+2), taking 3 jumps 1 value (+1). Total 5. ✓</p>
+
+<h2>QuickSort and Partition</h2>
+<p>Pick a pivot, <b>Partition</b> so smaller-or-equal values are left of it and larger values right, then recurse on both sides. The course's Partition (pivot = first value):</p>
+<pre class="algo">Algorithm Partition(L, start, end):
+1: v, i, j := L[start], start, start + 1.
+2: while j ≠ end do
+3:   if L[j] ≤ v then  i := i + 1;  Exchange L[i] and L[j].
+7:   j := j + 1.
+8: end while
+9: Exchange L[i] and L[start].
+10: return i.</pre>
+<p><b>Invariant:</b> $L[\text{start}+1..i]$ are $\le v$, $L[i+1..j)$ are $&gt;v$, $L[j..\text{end})$ untouched. <b>Bound:</b> end − j.</p>
+<div class="walk"><h4>trace Partition by hand</h4>
+<p class="hint">$L=[30,12,45,7,33,21]$, pivot $v=30$, start with $i=0$, $j=1$.</p>
+<div class="st"><p>$j=1$: $L[1]=12$. What happens?</p><div class="an">$12\le30$: $i$ becomes 1, exchange $L[1]$ with $L[1]$ (no change). The "≤ pivot" zone is $[12]$.</div></div>
+<div class="st"><p>$j=2$ ($45$), then $j=3$ ($7$)?</p><div class="an">45 &gt; 30: nothing, it sits in the "&gt; pivot" zone. Then $7\le30$: $i$ = 2, exchange $L[2]=45$ and $L[3]=7$ → $[30,12,7,45,33,21]$.</div></div>
+<div class="st"><p>$j=4$ ($33$), then $j=5$ ($21$)?</p><div class="an">33 &gt; 30: nothing. $21\le30$: $i$ = 3, exchange $L[3]=45$ and $L[5]=21$ → $[30,12,7,21,33,45]$.</div></div>
+<div class="st"><p>The loop ends. Last step and return value?</p><div class="an">Exchange $L[i]=L[3]$ with $L[0]$: $[21,12,7,30,33,45]$. Return 3. The pivot is in its final sorted position; left side all ≤ 30, right side all &gt; 30 (not sorted yet, that's the recursion's job).</div></div>
+</div>
+<div data-viz="partition" data-title="Visualizer: Partition (check your trace, or try 21, 45, 7, 12, 28, 11, 17)"></div>
+<ul>
+<li><b>Expected</b> $\Theta(N\log N)$ comparisons (with a random pivot / shuffled input): the pivot usually splits reasonably.</li>
+<li><b>Worst</b> $\Theta(N^2)$: already-sorted input with first-element pivot, or <b>all values equal</b> (Partition returns end − 1 every time): $T(N)=T(N-1)+N$.</li>
+<li><b>Memory</b> $\Theta(\log N)$ expected: the recursion depth. Worst $\Theta(N)$.</li>
+<li><b>Not stable</b>: the long-distance exchanges reorder equal values.</li>
+<li><b>Select</b> (find the $k$-th smallest): Partition, then recurse into <i>only</i> the side containing position $k$: expected $\Theta(N)$.</li>
+</ul>
+
+<h2>HeapSort</h2>
+<p>Build a max-heap in the array, then repeatedly swap the max (root) to the end and sink the new root. $\Theta(N\log N)$, $\Theta(1)$ extra memory, not stable. Details in lesson 7.</p>
+
+<h2>Why $\Omega(N\log N)$ is a hard floor</h2>
+<p>A comparison sort is a <b>decision tree</b>: each comparison is a yes/no node, each leaf is one final ordering. There are $N!$ possible orderings of $N$ distinct values, so the tree needs $\ge N!$ leaves. A binary tree of height $h$ has at most $2^h$ leaves, so $h\ge\log_2(N!)$, and $\log_2(N!)=\Theta(N\log N)$ (half the factors are $\ge N/2$, so $N!\ge(N/2)^{N/2}$). The height is the worst-case number of comparisons. ∎</p>
+<div class="walk"><h4>lower bound by reduction</h4>
+<div class="st"><p>Building a max-heap bottom-up takes only $\Theta(N)$ comparisons. Why doesn't that contradict the sorting lower bound?</p><div class="an">Because a heap is not sorted: getting the sorted order out of it still costs $N$ DelMax operations, $\Theta(N\log N)$. No contradiction.</div></div>
+<div class="st"><p>Someone claims a method that builds a <b>BST</b> from $N$ values with $O(N)$ comparisons. Why must they be wrong?</p><div class="an">An in-order walk of a BST outputs the values sorted, using no comparisons. Their method plus the walk would sort with $O(N)$ comparisons, contradicting $\Omega(N\log N)$.</div></div>
+<div class="st"><p>What's the general recipe?</p><div class="an">"If X were cheap, I could sort cheaply by doing X and then something comparison-free. Sorting can't be cheap, so X can't be." Name the comparison-free step and its cost.</div></div>
+</div>
+<p>Use this to prove other lower bounds by <b>reduction</b>: "if X could be done in fewer comparisons, I could sort faster than $N\log N$, contradiction." (Try-out 2 P2.4 does exactly this for building a BST.)</p>
+
+<h2>Reference table</h2>
+<table>
+<tr><th>Sort</th><th>Comparisons</th><th>Memory</th><th>Stable</th></tr>
+<tr><td>Selection</td><td>$\Theta(N^2)$</td><td>$\Theta(1)$</td><td>swap version: no</td></tr>
+<tr><td>Insertion</td><td>$O(N^2)$, best $\Theta(N)$</td><td>$\Theta(1)$</td><td>yes</td></tr>
+<tr><td>Bubble</td><td>$\Theta(N^2)$</td><td>$\Theta(1)$</td><td>yes with strict <code>&gt;</code></td></tr>
+<tr><td>MergeSort</td><td>$\Theta(N\log N)$</td><td>$\Theta(N)$</td><td>yes</td></tr>
+<tr><td>QuickSort</td><td>$\Theta(N\log N)$ expected, $\Theta(N^2)$ worst</td><td>$\Theta(\log N)$ expected</td><td>no</td></tr>
+<tr><td>HeapSort</td><td>$\Theta(N\log N)$</td><td>$\Theta(1)$</td><td>no</td></tr>
+</table>
+
+<h2>Check yourself</h2>
+<div class="q"><p>Bubble sort that swaps when <code>L[j] ≥ L[j+1]</code>. Stable?</p><button data-c>No: equal neighbours get swapped; fix by using &gt;</button><button>Yes, bubble sort is always stable</button><button>No, and it can't be fixed</button><div class="ex">$[1_a,1_b]$ → $1_a\ge1_b$ → swap → $[1_b,1_a]$. That's try-out 3 P1.2.</div></div>
+<div class="q"><p>Try-out 2 sorts descending with <code>&lt;</code> (stable), then reverses. Stable overall?</p><button data-c>No: the reverse flips equal values. Fix: sort ascending with &gt; and drop the reverse</button><button>Yes, because the comparison is strict</button><button>Yes, reversing never matters</button><div class="ex">$[1_a,1_b]$: no swaps, reverse gives $[1_b,1_a]$. Careful: switching to ≤ does NOT fix it, since equal values swap back and forth between passes ($[2_a,2_b,0]$ ends as $[0,2_b,2_a]$).</div></div>
+<div class="q"><p>QuickSort's memory usage is dominated by…</p><button data-c>the recursion depth: $\Theta(\log N)$ expected</button><button>a copy of the array: $\Theta(N)$</button><button>nothing: it's $\Theta(1)$</button><div class="ex">Partition is in place, but each pending recursive call holds a stack frame.</div></div>
+<div class="q"><p>How many leaves must a decision tree for sorting 4 distinct values have, at least?</p><button data-c>24</button><button>16</button><button>8</button><div class="ex">$4!=24$ orderings. $2^4=16&lt;24$, so at least 5 comparisons in the worst case.</div></div>
+<div class="q"><p>Inversions in $[3,1,2]$?</p><button data-c>2</button><button>1</button><button>3</button><div class="ex">(3,1) and (3,2). The pair (1,2) is in order.</div></div>
+<button class="done-btn" data-done="sorting"></button>
+</section>
+<section id="linear" hidden>
+<style>.stk{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end;margin:10px 0}.stk div{display:flex;flex-direction:column-reverse;align-items:center;gap:2px;font-size:13px}.stk b{display:block;width:44px;text-align:center;border:1.5px solid var(--ink);border-radius:4px;background:var(--bg);padding:2px 0}.stk span{color:var(--mute);text-align:center;max-width:80px;line-height:1.2;margin-top:4px}</style>
+<h1>6. Stacks, queues, lists, arrays</h1>
+<p class="lead">An <b>ADT</b> (abstract data type) is a promise about operations: "a queue gives values back in the order they arrived". A <b>data structure</b> is how you keep that promise in memory. Exams test both: trace the operations, then pick or build a structure with the right costs.</p>
+
+<div class="goals"><b>By the end you can:</b><ul><li>trace stack and queue operations</li><li>pick the structure with the right costs (array, dynamic array, ring buffer, linked list)</li><li>explain amortized cost with numbers</li><li>build one ADT out of another and analyse it</li></ul></div>
+<h2>The ADTs</h2>
+<table>
+<tr><th>ADT</th><th>Rule</th><th>Operations</th></tr>
+<tr><td>Stack</td><td>last in, first out</td><td>Push, Pop, Top, Empty, Size</td></tr>
+<tr><td>Queue</td><td>first in, first out</td><td>Enqueue, Dequeue, Empty, Size</td></tr>
+<tr><td>Deque</td><td>both ends</td><td>add/remove at front and back</td></tr>
+<tr><td>Priority queue</td><td>largest (or smallest) out first</td><td>Add, Max, DelMax</td></tr>
+<tr><td>Dictionary / Set</td><td>lookup by key</td><td>Search, Add, Remove</td></tr>
+</table>
+<h3>Tracing</h3>
+<p>Exam style: "illustrate the result of each operation". Draw the contents after every operation and write what each pop returns. Example: push 5, push 8, pop, push 3, push 6, pop, pop, push 1.</p>
+<div class="stk">
+<div><b>5</b><span>push 5</span></div><div><b>5</b><b>8</b><span>push 8</span></div><div><b>5</b><span>pop → 8</span></div><div><b>5</b><b>3</b><span>push 3</span></div><div><b>5</b><b>3</b><b>6</b><span>push 6</span></div><div><b>5</b><b>3</b><span>pop → 6</span></div><div><b>5</b><span>pop → 3</span></div><div><b>5</b><b>1</b><span>push 1</span></div>
+</div>
+<div class="walk"><h4>same operations on a queue</h4>
+<p class="hint">enqueue 5, enqueue 8, dequeue, enqueue 3, enqueue 6, dequeue, dequeue, enqueue 1. Front of the queue on the left.</p>
+<div class="st"><p>After the first three operations, what's in the queue and what did the dequeue return?</p><div class="an">[5] → [5, 8] → dequeue returns <b>5</b> (oldest), leaving [8].</div></div>
+<div class="st"><p>Finish it.</p><div class="an">[8, 3] → [8, 3, 6] → dequeue returns <b>8</b> → [3, 6] → dequeue returns <b>3</b> → [6] → [6, 1].</div></div>
+<div class="st"><p>Compare: the stack popped 8, 6, 3. Why different?</p><div class="an">The stack hands back the newest value, the queue the oldest. Same inputs, opposite rule.</div></div>
+</div>
+
+<h2>Arrays and dynamic arrays</h2>
+<p>An array gives <b>random access</b>: $L[i]$ in $\Theta(1)$, because the address is start $+\,i\times$size. But its size is fixed.</p>
+<p>A <b>dynamic array</b> keeps a bigger buffer than needed. When it fills up, allocate one <b>twice as large</b> and copy everything over. One push can cost $\Theta(N)$, but those are rare:</p>
+<p>Pushing $N$ values copies $1+2+4+\dots+N/2&lt;N$ values in total, plus $N$ ordinary writes, so less than $3N$ work: <b>amortized $\Theta(1)$ per push</b>. Amortized means "averaged over any sequence of operations", it's a guarantee, not luck. (Shrink to half when only a quarter is used, so pop is amortized $\Theta(1)$ too. Shrinking at half would let push/pop at the boundary thrash.)</p>
+<div class="walk"><h4>amortized cost with real numbers</h4>
+<p class="hint">Start with capacity 1. A push costs 1, plus the number of values copied if it triggers a doubling.</p>
+<div class="st"><p>Pushes 1 to 5: what does each cost?</p><div class="an">Push 1: 1. Push 2: full (cap 1) → copy 1, cost 2, cap 2. Push 3: full → copy 2, cost 3, cap 4. Push 4: 1. Push 5: full → copy 4, cost 5, cap 8.</div></div>
+<div class="st"><p>Pushes 6 to 9, and the total for 9 pushes?</p><div class="an">6, 7, 8 cost 1 each; push 9 copies 8, cost 9. Total $1+2+3+1+5+1+1+1+9=24$, under $3\times9=27$.</div></div>
+<div class="st"><p>Why is the total always under $3N$?</p><div class="an">Copies happen at sizes 1, 2, 4, …, up to below $N$: that sums to less than $2N$ (geometric series). Plus $N$ for the writes themselves. $&lt;3N$ total, so $&lt;3$ per push on average: amortized $\Theta(1)$.</div></div>
+</div>
+<div data-viz="dynarr" data-title="Visualizer: cost of each push into a doubling array"></div>
+<p>Memory: at most $2TM$ for $M$ values of size $T$, and $3TM$ <i>during</i> a resize (old + new buffer). Those jumps in the runtime graph in tutorial 4 (at 1.5M, 2.5M, 4.5M…) are exactly the resize moments.</p>
+
+<h2>Ring buffer</h2>
+<p>A fixed array of capacity $N$ used in a circle: keep a <code>head</code> index and a <code>size</code>. The back is at <code>(head + size) mod N</code>. Enqueue writes there, dequeue reads at head and moves head forward mod $N$. Every queue, stack and deque operation is $\Theta(1)$ (not amortized), plus random access. Cost: always $NT$ memory, and the capacity is fixed. Perfect for "keep the last $k$ values".</p>
+
+<h2>Linked lists</h2>
+<div class="cols">
+<div class="panel"><b>Singly linked</b><br>Each node: value + next pointer. Keep pointers to <code>first</code> and <code>last</code>.<br>Push/pop at front: $\Theta(1)$ → stack.<br>Add at back, remove at front: $\Theta(1)$ → queue.<br>Memory: $T+P$ per value.<br>No random access: <code>Get(L, i)</code> walks $i$ nodes, $O(i)$.</div>
+<div class="panel"><b>Doubly linked</b><br>Each node also has <code>prev</code>.<br>Remove at the back is now $\Theta(1)$ too → deque.<br>Memory: $T+2P$ per value.<br>Remove a node you already hold: $\Theta(1)$.</div>
+</div>
+<p><b>Constant-time union of two bags</b> (tutorial 4): store each bag as a linked list with first and last pointers. Point $B_1$'s last node at $B_2$'s first node, and the new bag's first/last are $B_1$.first and $B_2$.last. $\Theta(1)$, no copying. (An array would need $\Theta(|B_2|)$ copying.)</p>
+
+<h2>Building one ADT out of another</h2>
+<h3>Queue from two stacks: amortized Θ(1)</h3>
+<p>Stack $T$ receives new values (newest on top). Stack $B$ hands out old values (oldest on top). <b>Enqueue</b>: push onto $T$. <b>Dequeue</b>: pop from $B$; if $B$ is empty, first pop everything from $T$ and push it onto $B$ (this reverses the order, so the oldest lands on top). Each value is pushed at most twice and popped at most twice in its whole life, so $N$ operations cost $O(N)$ total: amortized $\Theta(1)$.</p>
+<div class="walk"><h4>run the two-stack queue</h4>
+<p class="hint">enqueue a, enqueue b, enqueue c, dequeue, enqueue d, dequeue, dequeue, dequeue. Stacks written bottom → top.</p>
+<div class="st"><p>After the three enqueues, where is everything?</p><div class="an">$T=[a,b,c]$, $B=[\,]$.</div></div>
+<div class="st"><p>First dequeue: $B$ is empty. What happens?</p><div class="an">Pop everything from $T$ and push onto $B$: pops come out c, b, a, so $B=[c,b,a]$ with <b>a on top</b>. Pop $B$ → returns a ✓ (oldest). Now $B=[c,b]$.</div></div>
+<div class="st"><p>enqueue d, then the next three dequeues?</p><div class="an">d goes onto $T=[d]$. Dequeues pop $B$: b, then c. $B$ is empty again, so move $T$ over: $B=[d]$, pop → d. Order a, b, c, d: a correct queue.</div></div>
+<div class="st"><p>How many times did each value get pushed and popped in total?</p><div class="an">At most twice each (once on $T$, once on $B$). That's the whole amortized argument: 4 stack operations per value, ever.</div></div>
+</div>
+
+<h3>Stack from queues: Pop costs Θ(n)</h3>
+<p>Push = enqueue. Pop: the newest value is at the back, so dequeue-and-re-enqueue the first $n-1$ values (rotating the queue), then dequeue the newest. $\Theta(n)$ per pop. A queue can't do better: it only exposes the oldest value.</p>
+
+<h2>Streaming tricks</h2>
+<ul>
+<li><b>Average of the last $k$ values</b>, $O(1)$ per value: keep a running <code>sum</code> and a queue (ring buffer of size $k$). New value: add it; if there are already $k$, dequeue the oldest and subtract it. Average = sum / size.</li>
+<li><b>Average of the $k$ largest values</b>, $O(\log k)$ per value: keep a <b>min</b>-heap of the $k$ largest so far plus their sum. If the new value beats the heap's min, DelMin, subtract, add the new value. A min-heap because the one you need to kick out is the smallest of the top $k$.</li>
+</ul>
+<div class="tip"><b>Real machines (tutorial 4):</b> loop order matters because of caches. If the inner loop scans a small table, it stays in fast cache and the program is quick. If the inner loop scans the huge table, every pass re-reads it from slow memory. Same instruction count, very different speed.</div>
+
+<h2>Check yourself</h2>
+<div class="q"><p>enqueue 4, enqueue 19, dequeue, enqueue 2, dequeue, dequeue. What do the dequeues return?</p><button data-c>4, 19, 2</button><button>19, 2, 4</button><button>4, 2, 19</button><div class="ex">FIFO: oldest first. As a stack the pops would return 19, 2, 4.</div></div>
+<div class="q"><p>Worst-case cost of ONE push into a doubling dynamic array holding $N$ values?</p><button data-c>$\Theta(N)$, but amortized $\Theta(1)$</button><button>$\Theta(1)$ always</button><button>$\Theta(\log N)$</button><div class="ex">The push that triggers a resize copies all $N$ values. Averaged over the sequence it's constant.</div></div>
+<div class="q"><p>Which structure supports deque operations in worst-case $\Theta(1)$ AND random access?</p><button data-c>Ring buffer</button><button>Doubly linked list</button><button>Singly linked list</button><div class="ex">Linked lists have no random access. The ring buffer pays with a fixed capacity.</div></div>
+<div class="q"><p>Why does the two-stack queue have amortized $\Theta(1)$ even though one dequeue can move $n$ values?</p><button data-c>Each value moves from $T$ to $B$ at most once in its life</button><button>Because stacks are fast</button><button>It doesn't; it's $\Theta(n)$ amortized</button><div class="ex">Charge every value 4 operations (push T, pop T, push B, pop B). The expensive transfer is paid by values that were cheap before.</div></div>
+<button class="done-btn" data-done="linear"></button>
+</section>
+<section id="heaps" hidden>
+<h1>7. Heaps &amp; priority queues</h1>
+<p class="lead">A max-heap keeps the biggest value at the top and is only "loosely" sorted below it. That's exactly enough to answer "what's the max?" in $\Theta(1)$ and to add or remove in $\Theta(\log N)$.</p>
+
+<div class="goals"><b>By the end you can:</b><ul><li>state the heap property and the array index formulas</li><li>insert and delete by hand, showing each swim/sink step (exam P2)</li><li>use a heap to solve "current min/max of a changing set" problems</li></ul></div>
+<h2>The two rules</h2>
+<ol>
+<li><b>Shape:</b> a <b>complete</b> binary tree: every level full except possibly the last, which fills from the left.</li>
+<li><b>Heap property</b> (max-heap): every node's value is $\ge$ its children's values. So the root is the max. (Min-heap: $\le$, root is the min.)</li>
+</ol>
+<p>Siblings are in no particular order. A heap is <b>not</b> sorted, and searching it for an arbitrary value is $\Theta(N)$.</p>
+<h3>Stored in an array, no pointers</h3>
+<p>Because the tree is complete, number the nodes level by level: root at index 0. For index $i$: <b>children</b> $2i+1$ and $2i+2$, <b>parent</b> $(i-1)\,\text{div}\,2$. Example: $[80,76,37,10,19,9,35]$: 80's children are 76 and 37; 76's are 10 and 19; 37's are 9 and 35.</p>
+
+<h2>Add: append, then swim up</h2>
+<p>Put the new value in the next free spot (end of the array), then while it beats its parent, swap with the parent. At most one swap per level: $\Theta(\log N)$.</p>
+<h2>DelMax: move the last value to the root, then sink down</h2>
+<p>Save the root, move the last value into the root, shrink the size, then while it's smaller than a child, swap with the <b>larger</b> child (larger, so the new parent beats the other child too). $\Theta(\log N)$.</p>
+<div data-viz="heap" data-title="Visualizer: heap add (swim) and remove-top (sink)"></div>
+<h3>Worked: try-out 1 P2.2, insert 10, 80, 9, 19, 76, 35, 37 into a max-heap</h3>
+<table class="mini">
+<tr><th>Add</th><th>What happens</th><th>Array after</th></tr>
+<tr><td>10</td><td>root</td><td>[10]</td></tr>
+<tr><td>80</td><td>80 &gt; parent 10 → swap</td><td>[80, 10]</td></tr>
+<tr><td>9</td><td>9 &lt; 80, stays</td><td>[80, 10, 9]</td></tr>
+<tr><td>19</td><td>at index 3, parent 10 → swap; then parent 80 → stop</td><td>[80, 19, 9, 10]</td></tr>
+<tr><td>76</td><td>index 4, parent 19 → swap; parent 80 → stop</td><td>[80, 76, 9, 10, 19]</td></tr>
+<tr><td>35</td><td>index 5, parent 9 → swap</td><td>[80, 76, 35, 10, 19, 9]</td></tr>
+<tr><td>37</td><td>index 6, parent 35 → swap</td><td>[80, 76, 37, 10, 19, 9, 35]</td></tr>
+</table>
+<p>Tree in the course's text format: <code>80 (76 (10 19) 37 (9 35))</code>. Draw the tree on the exam AND write this form: it's unambiguous and quick.</p>
+<div class="walk"><h4>build a max-heap from 15, 40, 22, 8, 50, 31, 45</h4>
+<div class="st"><p>Add 15, 40, 22. Array after each?</p><div class="an">[15] → add 40 at index 1, parent 15 is smaller → swap → [40, 15] → add 22 at index 2, parent 40 is bigger → stays: [40, 15, 22].</div></div>
+<div class="st"><p>Add 8. Where does it go, does it move?</p><div class="an">Index 3, parent is index $(3-1)\,\text{div}\,2=1$, value 15. $8&lt;15$: stays. [40, 15, 22, 8].</div></div>
+<div class="st"><p>Add 50. Show every swap.</p><div class="an">Index 4, parent index 1 (15): $50&gt;15$ swap → [40, 50, 22, 8, 15]. Now at index 1, parent index 0 (40): swap → [50, 40, 22, 8, 15]. At the root: stop.</div></div>
+<div class="st"><p>Add 31, then 45.</p><div class="an">31 at index 5, parent index 2 (22): swap → [50, 40, 31, 8, 15, 22]; parent 50: stop. 45 at index 6, parent index 2 (31): swap → [50, 40, 45, 8, 15, 22, 31]; parent 50: stop.</div></div>
+<div class="st"><p>Write the final tree in text form.</p><div class="an"><code>50 (40 (8 15) 45 (22 31))</code>. Check every parent ≥ its children: 50 ≥ 40, 45; 40 ≥ 8, 15; 45 ≥ 22, 31 ✓.</div></div>
+<div class="st"><p>Now DelMax once. Show the sink.</p><div class="an">Return 50. Move the last value (31) to the root, shrink: [31, 40, 45, 8, 15, 22]. Children of 31 are 40 and 45; the larger is 45 and it beats 31 → swap: [45, 40, 31, 8, 15, 22]. 31 is now at index 2, its child is 22 (index 5): $31\ge22$, stop.</div></div>
+</div>
+<div class="tip">Show every step if the question says "show each step". A clear text table like the one above is enough. The model solutions say not to spend time drawing beautiful trees.</div>
+
+<h2>More heap operations</h2>
+<p><b>Remove(H, i)</b>, any position, $O(\log N)$: overwrite $H[i]$ with the last value $x$ and shrink. $x$ came from a different branch, so it might be bigger than $H[i]$'s parent <i>or</i> smaller than its children. If $x$ is bigger than the old value, <b>swim</b>; otherwise <b>sink</b>.</p>
+<p><b>The $k$ largest values of a heap</b> in $O(k\log k)$: don't scan the heap. Keep a second max-heap $C$ of "candidates" (value, position). Start with the root. $k$ times: DelMax from $C$, output it, add its two children to $C$. A child can only be among the top $k$ if its parent was, so this visits only what's needed. $C$ never holds more than $k+1$ entries.</p>
+
+<h2>HeapSort</h2>
+<ol>
+<li>Turn the array into a max-heap. (Inserting one by one is $O(N\log N)$. Bottom-up, sinking every node from index $N/2-1$ down to 0, is $\Theta(N)$.)</li>
+<li>Repeat $N-1$ times: swap the root (current max) with the last value of the heap, shrink the heap by one, sink the new root. The array fills with the largest values from the back.</li>
+</ol>
+<p>$\Theta(N\log N)$ time, $\Theta(1)$ extra memory, <b>not stable</b> (the root-to-end swaps jump over equal values).</p>
+
+<h2>Priority-queue patterns that show up in problems</h2>
+<ul>
+<li><b>Max visitors in a museum</b> (tutorial 7): people sorted by entry time. Keep a <b>min</b>-heap of leave times of people currently inside. When someone enters at time $x$, DelMin while the earliest leave time $&lt;x$, then add their leave time. The heap size is the current count; track the maximum. Each person is added and removed once: $O(N\log N)$.</li>
+<li><b>$k$ largest from a stream</b>: min-heap of size $k$ (lesson 6).</li>
+<li><b>Dijkstra and Prim</b> use a min-priority queue of nodes by distance (lesson 11).</li>
+</ul>
+<h3>Could a balanced BST replace the heap? (try-out 1 P2.5)</h3>
+<p>Yes. In a red-black tree: <b>add</b> = insert, $O(\log N)$. <b>max</b> = follow right pointers from the root, $O(\log N)$, or keep a pointer to the max node, updated on every insert/delete at no extra asymptotic cost, giving $\Theta(1)$. <b>remove max</b> = delete that node, $O(\log N)$ (the new max is its predecessor, found on the way). Same bounds as the heap: $\Theta(1)$ / $O(\log N)$ / $O(\log N)$. The heap is still preferred in practice: simpler, an array, no pointers.</p>
+
+<h2>Check yourself</h2>
+<div class="q"><p>In an array heap, the parent of index 9 is…</p><button data-c>4</button><button>5</button><button>3</button><button>18</button><div class="ex">$(9-1)\,\text{div}\,2=4$. Check: 4's children are 9 and 10.</div></div>
+<div class="q"><p>Is $[90, 40, 80, 50, 10]$ a valid max-heap?</p><button data-c>No: 50 is a child of 40</button><button>Yes</button><button>No: 80 should be left of 40</button><div class="ex">Index 3 (50) has parent index 1 (40), and 50 &gt; 40. Sibling order (40 vs 80) doesn't matter.</div></div>
+<div class="q"><p>When sinking in a max-heap, swap with…</p><button data-c>the larger child</button><button>the left child</button><button>the smaller child</button><div class="ex">The larger child becomes the parent of the other child, so it must be the bigger one.</div></div>
+<div class="q"><p>Insert 5 into the max-heap $[9,7,8,3,6]$. Result?</p><button data-c>$[9,7,8,3,6,5]$</button><button>$[9,7,8,3,6]$ with 5 at the root</button><button>$[9,7,5,3,6,8]$</button><div class="ex">5 goes to index 5, parent is index 2 (8). 5 &lt; 8: no swim.</div></div>
+<button class="done-btn" data-done="heaps"></button>
+</section>
+<section id="trees" hidden>
+<style>.rot{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center;text-align:center}.rot pre{margin:0;background:var(--bg);padding:8px;border-radius:8px;text-align:left;font-size:14px}</style>
+<h1>8. Search trees &amp; red-black trees</h1>
+<p class="lead">A binary search tree is binary search frozen into a data structure: every node splits "smaller" from "bigger". It's fast while the tree stays short, and the left-leaning red-black tree is the trick that keeps it short no matter what order values arrive in.</p>
+
+<div class="goals"><b>By the end you can:</b><ul><li>insert into and delete from a BST by hand</li><li>state the LLRB rules and run its insert fixes (rotate left, rotate right, colour flip)</li><li>augment a tree with extra info and keep it correct through rotations</li><li>prove the $\Omega(N\log N)$ bound for building a BST</li></ul></div>
+<h2>The BST property</h2>
+<p>For <b>every</b> node $n$: all values in $n$'s left subtree are $&lt;$ value($n$), and all values in its right subtree are $&gt;$ value($n$). Not just the children: the whole subtrees. Consequence: an <b>in-order traversal</b> (left, node, right) lists the values sorted, in $\Theta(N)$.</p>
+<ul>
+<li><b>Search / insert:</b> start at the root, go left if smaller, right if bigger. Insert hangs the new node where the search fell off. Cost $O(h)$, $h$ = height.</li>
+<li><b>Min / max:</b> keep going left / right.</li>
+<li><b>Delete:</b> a leaf just goes; a node with one child is replaced by that child; a node with two children is replaced by its <b>successor</b> (the min of its right subtree), which is then deleted from there.</li>
+</ul>
+<p>Height is everything: random insertion order gives $h\approx\log N$ expected. Sorted input gives a <b>linked list</b>, $h=N$, and every operation becomes $\Theta(N)$.</p>
+<div data-viz="bst" data-title="Visualizer: build a BST or a left-leaning red-black tree"></div>
+<h3>Worked: try-out 1 P2.1, insert 10, 80, 9, 19, 76, 35, 37</h3>
+<p>10 is the root. 80 &gt; 10 → right. 9 &lt; 10 → left. 19: right of 10, left of 80. 76: right of 10, left of 80, right of 19. 35: … left of 76. 37: … right of 35.</p>
+<p>Result: <code>10 (9 80 (19 (* 76 (35 (* 37) *)) *))</code>, where <code>*</code> means "no child here". Height 6 for 7 values: a badly unbalanced tree.</p>
+
+<div class="walk"><h4>BST by hand: insert 15, 40, 22, 8, 50, 31, 45</h4>
+<div class="st"><p>15, 40, 22: where does each go?</p><div class="an">15 root. 40 &gt; 15 → right of 15. 22 &gt; 15 → right, 22 &lt; 40 → left of 40.</div></div>
+<div class="st"><p>8, 50, 31?</p><div class="an">8 &lt; 15 → left of 15. 50: right of 15, right of 40. 31: right of 15, left of 40, right of 22.</div></div>
+<div class="st"><p>45, then the text form.</p><div class="an">45: right of 15, right of 40, left of 50. <code>15 (8 40 (22 (* 31) 50 (45 *)))</code>.</div></div>
+<div class="st"><p>Delete 40 (it has two children). What replaces it?</p><div class="an">Its successor: the smallest value in its right subtree, 45. Move 45 up into 40's place and remove 45 from its old spot (it had no children). Result: <code>15 (8 45 (22 (* 31) 50))</code>. Still a valid BST: everything left of 45 is smaller, 50 is bigger.</div></div>
+</div>
+
+<h2>2-3 trees: the idea behind red-black</h2>
+<p>Allow nodes with <b>two</b> keys and three children (a "3-node"). Insert always goes into a leaf: a 2-node becomes a 3-node; a 3-node becomes a temporary 4-node that <b>splits</b>, pushing its middle key up. Splitting only ever grows the tree at the <b>root</b>, so every leaf stays at exactly the same depth: perfect balance, height $\le\log_2 N$.</p>
+
+<h2>Left-leaning red-black trees (LLRB)</h2>
+<p>An LLRB is a BST that encodes a 2-3 tree: a 3-node $[a\,b]$ becomes $b$ with $a$ as its <b>left</b> child joined by a <b>red link</b>. The course marks this by colouring the child node (I'll write a red node as <code>3ʳ</code>). The rules:</p>
+<ol>
+<li>Red links lean <b>left</b> (only a left child can be red).</li>
+<li>No node has two red links touching it (no red node with a red left child, no node with two red children).</li>
+<li><b>Perfect black balance:</b> every path from the root to a null link crosses the same number of black links.</li>
+<li>The root is black.</li>
+</ol>
+<p>Because black links form a perfectly balanced 2-3 tree and reds at most double a path, height $\le 2\log_2 N$: <b>every operation $O(\log N)$ worst case</b>.</p>
+<h3>Insert: BST insert a red node, then fix on the way back up</h3>
+<div class="panel">At each node on the path back to the root, in this order:
+<ol><li>Right child red, left child black → <b>rotate left</b>.</li>
+<li>Left child red and its left child red → <b>rotate right</b>.</li>
+<li>Both children red → <b>colour flip</b> (children black, node red: this is the 2-3 split pushing the middle key up).</li></ol>
+Finally, make the root black.</div>
+<div class="rot"><pre>    h            x
+   / \          / \
+  a   x   →    h   c
+     / \      / \
+    b   c    a   b</pre><b>rotate left at h</b><pre>x takes h's place and
+h's colour; h becomes
+x's red left child; b
+(between h and x)
+moves to h's right.</pre></div>
+<p>Rotations keep the BST order and the black balance, and they're $O(1)$ pointer changes.</p>
+<div data-viz="llrb" data-title="Visualizer: LLRB from tutorial 9 (red links drawn thick)" data-vals="3, 42, 39, 86, 49, 89, 99, 20, 88, 51, 64"></div>
+<div class="walk"><h4>LLRB by hand: insert 5, 10, 15, 20, 25</h4>
+<p class="hint">New nodes are red. After inserting, walk back up applying the three fixes in order, then colour the root black. Write red nodes as xʳ.</p>
+<div class="st"><p>Insert 5, then 10.</p><div class="an">5 becomes the (black) root. 10 goes right of 5, red. At 5: right child red, left black → <b>rotate left</b>: <code>10 (5ʳ *)</code>. Red link now leans left ✓.</div></div>
+<div class="st"><p>Insert 15.</p><div class="an">15 goes right of 10, red. At 10: left (5) red AND right (15) red → <b>colour flip</b>: 5 and 15 black, 10 red. Root → black. <code>10 (5 15)</code>. (In 2-3 terms: the 4-node [5 10 15] split and pushed 10 up.)</div></div>
+<div class="st"><p>Insert 20.</p><div class="an">Right of 15, red. At 15: right red, left black → <b>rotate left</b> at 15: 20 takes its place, 15 becomes 20's red left child. <code>10 (5 20 (15ʳ *))</code>.</div></div>
+<div class="st"><p>Insert 25. (Two fixes happen.)</p><div class="an">25 right of 20, red. At 20: both children (15, 25) red → <b>flip</b>: 15, 25 black, 20 red. Back up at 10: right child (20) red, left (5) black → <b>rotate left</b> at 10: <code>20 (10ʳ (5 15) 25)</code>. Root black.</div></div>
+<div class="st"><p>Check the black balance.</p><div class="an">Paths: 20-10ʳ-5, 20-10ʳ-15, 20-25: each crosses 2 black nodes ✓. Use the visualizer below (pick "left-leaning red-black") to replay it.</div></div>
+</div>
+
+<h3>Try-out 2 P2.3: an LLRB holding 1..10</h3>
+<p>Inserting 1, 2, …, 10 in order gives <code>4 (2 (1 3) 8 (6ʳ (5 7) 10 (9ʳ *)))</code>, with red nodes 6 and 9. Check the rules: both red nodes are left children ✓, no red has a red child ✓, every root-to-null path crosses 3 black nodes (e.g. 4-2-1, 4-8-6ʳ-5, 4-8-10-9ʳ) ✓. Any valid LLRB earns the marks; state your notation ("ʳ marks a red node, i.e. the link from its parent is red").</p>
+
+<h2>Augmented trees</h2>
+<p>Store extra info in each node, computed from the node and its children, and keep it correct during rotations in $O(1)$. Since an LLRB insert/delete is $O(\log N)$ rotations, the augmented tree still does everything in $O(\log N)$.</p>
+<ul>
+<li><b>size(n)</b> = number of nodes in $n$'s subtree = size(left) + size(right) + 1. Enables <b>NumLeq(v)</b> (how many values ≤ v) in $O(\log N)$: walk down like a search; whenever you go right (or hit $v$), add size(left) + 1.</li>
+<li><b>max-end(n)</b> for a tree of intervals keyed on start: the largest end in the subtree. Enables <b>FindInterval(v)</b> in $O(\log N)$: at node $[s,e]$: if $s\le v\le e$ found; if $v&lt;s$ go left; if max-end(left) $\ge v$ go left (an interval there must contain $v$); else go right.</li>
+<li><b>Rotation update:</b> after rotating left at $v$ (with $w$ its right child), recompute $v$ first (it's now lower), then $w$: size(v) = size(v.left) + size(v.right) + 1, then size(w) = size(v) + size(w.right) + 1.</li>
+</ul>
+<div class="walk"><h4>use a size augmentation</h4>
+<p class="hint">Tree <code>20 (10 (5 15) 30 (25 40))</code>, each node stores the size of its subtree. Compute NumLeq(27): how many values ≤ 27?</p>
+<div class="st"><p>What are the sizes of each node?</p><div class="an">Leaves 5, 15, 25, 40 have size 1. 10 and 30 have size 3. Root 20 has size 7.</div></div>
+<div class="st"><p>At the root 20: $27&gt;20$. What do you add, and where do you go?</p><div class="an">Everything in the left subtree (size 3) plus 20 itself are ≤ 27: add $3+1=4$. Go right to 30.</div></div>
+<div class="st"><p>At 30: $27&lt;30$. Then at 25?</p><div class="an">27 &lt; 30: add nothing, go left to 25. $27&gt;25$: add size(left of 25) + 1 = 0 + 1. Go right: null, stop.</div></div>
+<div class="st"><p>Answer and cost?</p><div class="an">$4+1=5$ (the values 5, 10, 15, 20, 25). One root-to-leaf path: $O(\log N)$ in a balanced tree.</div></div>
+</div>
+
+<h3>Joining two BSTs (tutorial 8)</h3>
+<p>All values in $T_1$ smaller than all in $T_2$, both height $h$. Remove the min $v$ from $T_2$ ($O(h)$), make $v$ the new root with $T_1$ on the left and what's left of $T_2$ on the right. Height ≤ $h+1$, cost $O(h)$.</p>
+
+<h2>The lower bound for building a BST (try-out 2 P2.4)</h2>
+<div class="panel"><b>Claim:</b> any comparison-based method that builds a BST from $N$ values needs $\Omega(N\log N)$ comparisons in the worst case.<br>
+<b>Proof by reduction:</b> suppose method $M$ uses fewer. Build the BST with $M$, then do an in-order traversal: it outputs the values in sorted order in $\Theta(N)$ time with <b>zero</b> comparisons. That's a comparison sort using fewer than $\Omega(N\log N)$ comparisons, contradicting the sorting lower bound ($\log_2 N!$ comparisons). ∎<br>
+The bound is tight: inserting into a red-black tree uses $O(N\log N)$.</div>
+
+<h2>Check yourself</h2>
+<div class="q"><p>Insert 50, 30, 70, 60, 65 into an empty BST. Parent of 65?</p><button data-c>60</button><button>70</button><button>50</button><div class="ex">65 &gt; 50 → right (70); 65 &lt; 70 → left (60); 65 &gt; 60 → right child of 60.</div></div>
+<div class="q"><p>Which tree violates the BST property?</p><button data-c>5 (3 (1 6) 8)</button><button>5 (3 (1 4) 8)</button><button>5 (3 8 (7 9))</button><div class="ex">6 sits in 5's left subtree but 6 &gt; 5. The rule is about whole subtrees, not just direct children.</div></div>
+<div class="q"><p>In an LLRB, a node's right child is red and its left child is black. Fix?</p><button data-c>rotate left</button><button>rotate right</button><button>colour flip</button><div class="ex">Red links must lean left.</div></div>
+<div class="q"><p>Inserting 1, 2, …, N in order into a plain BST gives height…</p><button data-c>N</button><button>log₂ N</button><button>N/2</button><div class="ex">Every value goes to the right of the previous one: a linked list. That's why balancing exists.</div></div>
+<button class="done-btn" data-done="trees"></button>
+</section>
+<section id="hashing" hidden>
+<h1>9. Hashing</h1>
+<p class="lead">A hash table turns a key into an array index with a hash function $h$, so search, add and remove take expected $O(1)$. The price: values are in no useful order, and everything depends on $h$ spreading keys evenly.</p>
+
+<div class="goals"><b>By the end you can:</b><ul><li>fill in a chaining table and a linear-probing table by hand (exam P2)</li><li>explain load factor and what it does to the cost</li><li>judge and design a hash function for given keys</li></ul></div>
+<h2>The setup</h2>
+<p>Table of $M$ slots, $N$ values stored, <b>load factor</b> $\alpha=N/M$. Two keys with the same slot <b>collide</b>. Collisions are unavoidable (more possible keys than slots), so we need a collision strategy.</p>
+
+<h2>Separate chaining</h2>
+<p>Each slot holds a linked list. Add: compute $h(x)$, append to that list. Search: compute $h(x)$, scan that one list. With a good $h$ each list has about $\alpha$ values: expected cost $O(1+\alpha)$. Keep $\alpha$ bounded by a constant (double $M$ and rehash everything when it gets too big, amortized $O(1)$) and operations are expected $O(1)$. $\alpha$ may exceed 1.</p>
+<h2>Linear probing (open addressing)</h2>
+<p>One value per slot. If slot $h(x)$ is taken, try $h(x)+1$, $h(x)+2$, … wrapping around (mod $M$), and use the first free slot. Search follows the same path until it finds $x$ or an empty slot. Needs $\alpha&lt;1$ and gets slow as the table fills, because collisions build long <b>clusters</b>: expected cost about $\frac{1}{1-\alpha}$ (reference sheet). Keep $\alpha\le\frac12$ in practice. Deleting is tricky: emptying a slot would break the probe path for values after it, so re-insert the rest of the cluster (or mark a tombstone).</p>
+
+<div class="walk"><h4>both tables by hand</h4>
+<p class="hint">$M=11$, $h(x)=x\bmod11$, insert 22, 1, 13, 11, 24, 33, 18, 42, 31.</p>
+<div class="st"><p>First make the hash table of values. (Always do this first on the exam: fewer mistakes.)</p><div class="an">22→0, 1→1, 13→2, 11→0, 24→2, 33→0, 18→7, 42→9, 31→9.</div></div>
+<div class="st"><p>Chaining (append at the back). Final table?</p><div class="an">0: 22 → 11 → 33 · 1: 1 · 2: 13 → 24 · 7: 18 · 9: 42 → 31 · everything else empty.</div></div>
+<div class="st"><p>Linear probing: place 22, 1, 13, then 11. Where does 11 land?</p><div class="an">22→0, 1→1, 13→2. 11 hashes to 0: taken, 1 taken, 2 taken → slot 3.</div></div>
+<div class="st"><p>24 and 33?</p><div class="an">24 → 2 taken, 3 taken (by 11!) → slot 4. 33 → 0, 1, 2, 3, 4 all taken → slot 5. See how 11 (which hashed to 0) pushed 24 (which hashed to 2) further: that's clustering.</div></div>
+<div class="st"><p>18, 42, 31, and the final table?</p><div class="an">18 → 7. 42 → 9. 31 → 9 taken → 10. Final: <code>[22, 1, 13, 11, 24, 33, ·, 18, ·, 42, 31]</code>.</div></div>
+<div class="st"><p>Searching for 44 ($h=0$) with probing: how many slots do you check?</p><div class="an">0, 1, 2, 3, 4, 5 (all occupied, none is 44), then 6 is empty → stop, not found. 7 probes for one miss: that's why probing wants $\alpha$ well below 1.</div></div>
+</div>
+
+<h2>Worked: try-out 3 P2, $h(x)=(2x+3)\bmod 10$, $M=10$</h2>
+<table class="mini">
+<tr><th>x</th><th>10</th><th>80</th><th>41</th><th>9</th><th>19</th><th>77</th><th>76</th><th>35</th><th>50</th><th>37</th></tr>
+<tr><td>2x+3</td><td>23</td><td>163</td><td>85</td><td>21</td><td>41</td><td>157</td><td>155</td><td>73</td><td>103</td><td>77</td></tr>
+<tr><td>h(x)</td><td>3</td><td>3</td><td>5</td><td>1</td><td>1</td><td>7</td><td>5</td><td>3</td><td>3</td><td>7</td></tr>
+</table>
+<div class="cols">
+<div class="panel"><b>Separate chaining</b> (append at the back)<br>
+<code>0: ·<br>1: 9 → 19<br>2: ·<br>3: 10 → 80 → 35 → 50<br>4: ·<br>5: 41 → 76<br>6: ·<br>7: 77 → 37<br>8: ·<br>9: ·</code></div>
+<div class="panel"><b>Linear probing</b><br>
+<code>0: 37 (7,8,9 full → wraps)<br>1: 9<br>2: 19 (1 full)<br>3: 10<br>4: 80 (3 full)<br>5: 41<br>6: 76 (5 full)<br>7: 77<br>8: 35 (3–7 full)<br>9: 50 (3–8 full)</code></div>
+</div>
+<div class="key"><b>Notice:</b> $2x+3$ is always <b>odd</b>, and odd mod 10 is odd, so <b>only slots 1, 3, 5, 7, 9 are ever used</b>. Half the table is wasted. The cause: the multiplier 2 shares a factor with $M=10$. That's a great thing to point out in a "comment on this hash function" question. Use a prime $M$ to avoid it.</div>
+<div data-viz="hash" data-title="Visualizer: chaining and linear probing (any h(x) = (a·x + b) mod M)"></div>
+<p>Try the tutorial 9 setup too: values <code>3, 42, 39, 86, 49, 89, 99, 20, 88, 51, 64</code>, $a=1$, $b=7$, $M=13$.</p>
+
+<h2>Designing a hash function (try-out 3 P2.3, P2.4)</h2>
+<p>A good $h$ is deterministic, fast, uses <b>the whole key</b>, and spreads realistic keys <b>uniformly</b> over all $M$ slots.</p>
+<h3>Why "first letter of the word" is bad</h3>
+<ul>
+<li>English first letters are far from uniform: lots of s, c, p, t; almost no x, z, q. Some slots overflow, others stay empty.</li>
+<li>It ignores the rest of the word: "do", "dog", "does", "doing" all collide. Related words (which often get stored together) collide the most.</li>
+<li>It can only ever produce 26 values: making the table bigger doesn't help.</li>
+</ul>
+<h3>256-bit integers that are all powers of two</h3>
+<p>The insight: a 256-bit power of two is $2^0,2^1,\dots,2^{255}$, so there are only <b>256 possible keys</b>. Use a table of size 256 and $h(x)=\log_2 x$ (the position of the single 1-bit, a trailing-zero count, $O(1)$ on hardware). Every key gets its own slot: a <b>perfect hash</b>, no collisions possible, worst case $O(1)$, no collision strategy needed.</p>
+<div class="trap">The obvious $h(x)=x\bmod M$ is terrible here when $M$ is a power of two: every $2^k\ge M$ is divisible by $M$, so they all land in slot 0. Even with other $M$, powers of two hit few distinct residues. Always ask "what do the keys actually look like?"</div>
+
+<h2>Hashing as a tool: duplicate detection (tutorial 9)</h2>
+<p>Strings with total length $|S|$. Sorting and comparing is expensive because string comparisons are long. Instead insert every string into a chaining table with $M=2n$ slots. Only compare strings that land in the same slot (a collision). Expected collisions per insert $\le\frac12$, hashing costs $O(|s|)$, comparing costs $O(|s|)$: expected $O(|S|)$ total.</p>
+
+<h2>Which dictionary when?</h2>
+<table>
+<tr><th>Structure</th><th>Search</th><th>Add/remove</th><th>Ordered ops (min, range, rank)</th></tr>
+<tr><td>Unsorted list / array</td><td>$O(N)$</td><td>$\Theta(N)$ (search first)</td><td>no</td></tr>
+<tr><td>Sorted dynamic array</td><td>$O(\log N)$</td><td>$O(N)$ (shifting)</td><td>yes</td></tr>
+<tr><td>BST</td><td>$O(\log N)$ expected</td><td>$O(\log N)$ expected</td><td>yes</td></tr>
+<tr><td>Red-black tree</td><td>$O(\log N)$ worst</td><td>$O(\log N)$ worst</td><td>yes</td></tr>
+<tr><td>Hash table</td><td>$O(1)$ expected</td><td>$O(1)$ expected</td><td><b>no</b></td></tr>
+</table>
+<p>If the problem needs "the next larger value", "everything between a and b" or "the k-th smallest", a hash table can't do it: use a balanced BST or a sorted array.</p>
+
+<h2>Check yourself</h2>
+<div class="q"><p>$h(x)=x\bmod 7$, linear probing, $M=7$. Insert 14, 21, 8. Where does 8 go?</p><button data-c>slot 2</button><button>slot 1</button><button>slot 0</button><div class="ex">14 → 0. 21 → 0 taken → 1. 8 → 1 taken → 2.</div></div>
+<div class="q"><p>Chaining with $N=1000$, $M=100$. Expected chain length?</p><button data-c>10</button><button>1</button><button>100</button><div class="ex">$\alpha=N/M=10$. Search costs $O(1+\alpha)$: resize!</div></div>
+<div class="q"><p>Which question can a hash table NOT answer efficiently?</p><button data-c>"smallest stored key ≥ 50"</button><button>"is 50 stored?"</button><button>"remove 50"</button><div class="ex">Hashing destroys order. A BST does this in $O(\log N)$.</div></div>
+<div class="q"><p>Why must linear probing keep $\alpha&lt;1$?</p><button data-c>Each slot holds one value, so the table can't hold more than $M$; and near 1 clusters make probes very long</button><button>It doesn't; $\alpha$ can be any value</button><button>Because chaining is faster</button><div class="ex">Expected probes grow like $1/(1-\alpha)$, which blows up as $\alpha\to1$.</div></div>
+<button class="done-btn" data-done="hashing"></button>
+</section>
+<section id="graphs1" hidden>
+<h1>10. Graphs, BFS &amp; DFS</h1>
+<p class="lead">Problem 4 is always a story (networks, wrestlers, gossip) that turns into a graph. Most stories need nothing fancier than a traversal. BFS and DFS each cost $\Theta(|N|+|E|)$ and answer a surprising number of questions.</p>
+
+<div class="goals"><b>By the end you can:</b><ul><li>turn a story into nodes, edges and weights</li><li>pick the right representation and state its cost</li><li>run BFS and DFS by hand and say what each one solves</li></ul></div>
+<h2>Vocabulary</h2>
+<p>A graph $G=(N,E)$: <b>nodes</b> and <b>edges</b>. Edges are <b>directed</b> (one-way: follows, depends-on) or <b>undirected</b> (two-way: friends, cables), and may carry <b>weights</b> (time, cost, distance). A <b>path</b> is a sequence of edges; a <b>cycle</b> returns to its start. Undirected: <b>connected</b> if every pair has a path; the maximal connected pieces are <b>connected components</b>. A directed graph with no cycle is a <b>DAG</b>.</p>
+
+<h2>Representations (always part (3) of Problem 4)</h2>
+<table>
+<tr><th></th><th>Adjacency list</th><th>Adjacency matrix</th></tr>
+<tr><td>Idea</td><td>for each node, a list of its neighbours</td><td>$|N|\times|N|$ table, entry $[u][v]$ = edge (or weight)</td></tr>
+<tr><td>Memory</td><td>$\Theta(|N|+|E|)$</td><td>$\Theta(|N|^2)$</td></tr>
+<tr><td>Is $(u,v)$ an edge?</td><td>$O(\deg u)$</td><td>$\Theta(1)$</td></tr>
+<tr><td>Visit all neighbours of $u$</td><td>$\Theta(\deg u)$</td><td>$\Theta(|N|)$ (scan the whole row)</td></tr>
+<tr><td>BFS / DFS</td><td>$\Theta(|N|+|E|)$</td><td>$\Theta(|N|^2)$</td></tr>
+<tr><td>Good for</td><td>sparse graphs (almost all real ones)</td><td>dense graphs, $|E|=\Theta(|N|^2)$</td></tr>
+</table>
+<div class="key"><b>Exam sentence:</b> "We use an adjacency list, because the algorithm repeatedly visits all neighbours of a node, which costs $\Theta(\deg)$ with a list, so the total is $\Theta(|N|+|E|)$. With an adjacency matrix, finding the neighbours of a node costs $\Theta(|N|)$ each time, so the algorithm becomes $\Theta(|N|^2)$." Swap in the right complexity for your algorithm.</div>
+
+<h2>Depth-first search</h2>
+<p>From a node, mark it, then recursively visit each unmarked neighbour. Go as deep as possible before backing up (uses the call stack). Each node is marked once and each edge looked at once (twice if undirected): $\Theta(|N|+|E|)$.</p>
+<h2>Breadth-first search</h2>
+<p>Put the start in a <b>queue</b>. Repeatedly dequeue a node and enqueue all its unmarked neighbours (marking them, and recording <code>path[m] = n</code>). Explores in rings: all nodes at distance 1, then 2, then 3. So <b>BFS finds shortest paths by number of edges</b> in unweighted graphs. Also $\Theta(|N|+|E|)$.</p>
+<div data-viz="graph" data-g="w" data-algs="bfs,dfs" data-title="Visualizer: BFS vs DFS on the same graph (thick = tree edges)"></div>
+<p>Watch the difference: BFS labels $d$ (distance in edges) ring by ring; DFS dives down one branch and labels entry/exit times.</p>
+
+<div class="walk"><h4>BFS by hand</h4>
+<p class="hint">Undirected graph with edges A–B, A–C, B–D, C–D, D–E, E–F. Neighbours in alphabetical order. Start at A.</p>
+<div class="st"><p>Initial queue? Dequeue A: what gets enqueued, with what distance?</p><div class="an">Queue [A], dist(A)=0. Dequeue A: B and C are unmarked → mark, dist 1, path = A. Queue [B, C].</div></div>
+<div class="st"><p>Dequeue B, then C.</p><div class="an">B: neighbours A (marked), D (new: dist 2, path B). Queue [C, D]. C: A, D both marked already: nothing. Queue [D].</div></div>
+<div class="st"><p>Finish.</p><div class="an">D: E new (dist 3, path D). E: F new (dist 4, path E). F: nothing new. Distances A0 B1 C1 D2 E3 F4.</div></div>
+<div class="st"><p>Shortest path from A to F, read from <code>path</code>?</p><div class="an">Walk backwards: F ← E ← D ← B ← A, so A, B, D, E, F (4 edges).</div></div>
+<div class="st"><p>Would DFS from A give the same distances?</p><div class="an">Not necessarily. DFS might go A, B, D, C and record C at depth 3 even though C is 1 edge from A. Only BFS explores in rings of distance.</div></div>
+</div>
+
+<h2>What each traversal solves</h2>
+<table>
+<tr><th>Problem</th><th>How</th><th>Cost</th></tr>
+<tr><td>Can I reach $t$ from $s$?</td><td>DFS or BFS from $s$, check if $t$ is marked</td><td>$\Theta(|N|+|E|)$</td></tr>
+<tr><td>Connected components (undirected)</td><td>loop over all nodes; DFS from each unmarked one, giving everything it reaches the same component id</td><td>$\Theta(|N|+|E|)$</td></tr>
+<tr><td>Spanning tree / forest (unweighted)</td><td>the edges DFS (or BFS) uses to discover new nodes</td><td>$\Theta(|N|+|E|)$</td></tr>
+<tr><td>Shortest path, fewest edges</td><td>BFS with a <code>path</code> array</td><td>$\Theta(|N|+|E|)$</td></tr>
+<tr><td>Two-colorable / bipartite?</td><td>traverse, giving each new node the opposite colour of its discoverer; an edge between equal colours = impossible</td><td>$\Theta(|N|+|E|)$</td></tr>
+<tr><td>Cycle in a directed graph?</td><td>DFS: an edge to a node still on the call stack (a <b>back edge</b>) means a cycle</td><td>$\Theta(|N|+|E|)$</td></tr>
+<tr><td>Topological order (DAG)</td><td>DFS; list nodes in <b>reverse finishing order</b></td><td>$\Theta(|N|+|E|)$</td></tr>
+<tr><td>Strongly connected components</td><td>Kosaraju: DFS on the reversed graph to get a finishing order, then DFS on $G$ in that order; each tree is one SCC</td><td>$\Theta(|N|+|E|)$</td></tr>
+<tr><td>Transitive closure (who reaches whom)</td><td>DFS from every node</td><td>$\Theta(|N|(|N|+|E|))$</td></tr>
+</table>
+
+<h3>Topological order and cycles</h3>
+<p>A topological order lists every node before everything it points to (tasks before the tasks that depend on them). It exists only for DAGs. Why reverse finishing order works: when DFS finishes $u$, everything reachable from $u$ has already finished, so reversing puts $u$ before all of them.</p>
+<div data-viz="graph" data-g="dag" data-algs="topo" data-title="Visualizer: DFS on a DAG → topological order (tick the box to add a cycle)"></div>
+
+<h3>Two-coloring (try-out 2's wrestlers)</h3>
+<p>Coloring is forced: once one node in a component is on team 1, every neighbour must be on team 2, their neighbours on team 1, and so on. So a traversal either finds a valid coloring or hits an edge whose ends got the same colour. That happens exactly when there's an <b>odd cycle</b>.</p>
+<div data-viz="graph" data-g="bip" data-algs="color" data-title="Visualizer: two-coloring (tick the box to add an odd cycle)"></div>
+
+<h2>Graphs hidden in other problems</h2>
+<ul>
+<li><b>Game boards</b> (tutorial 10): each cell is a node, each legal move an edge. Fewest moves = BFS. You don't even build the graph: compute a cell's ≤ 4 neighbours on the fly. $m\times n$ board → $\le mn$ nodes, $\le 4mn$ edges → $O(mn)$. (With a matrix representation: $(mn)^2$ entries, hopeless.)</li>
+<li><b>Small integer weights</b> $1..W$ (tutorial 10): replace an edge of weight $w$ by a chain of $w$ unit edges, then BFS: $O(|N|+W|E|)$.</li>
+<li><b>Product graphs</b> (tutorial 11, graph queries): nodes are pairs (data node, query node); then plain reachability (DFS) answers the query.</li>
+</ul>
+
+<h2>Check yourself</h2>
+<div class="q"><p>Which traversal gives shortest paths in an unweighted graph?</p><button data-c>BFS</button><button>DFS</button><button>Both</button><div class="ex">BFS visits nodes in order of distance. DFS can reach a node by a long detour first.</div></div>
+<div class="q"><p>BFS on an adjacency matrix with $|N|$ nodes costs…</p><button data-c>$\Theta(|N|^2)$</button><button>$\Theta(|N|+|E|)$</button><button>$\Theta(|E|\log|N|)$</button><div class="ex">Each dequeued node scans its full row of $|N|$ entries.</div></div>
+<div class="q"><p>A triangle (3 nodes, all connected) is…</p><button data-c>not two-colorable</button><button>two-colorable</button><button>a DAG</button><div class="ex">Odd cycle: the third node is adjacent to both colours.</div></div>
+<div class="q"><p>DFS finishing order on a DAG is C, B, D, A. A topological order is…</p><button data-c>A, D, B, C</button><button>C, B, D, A</button><button>A, B, C, D</button><div class="ex">Reverse the finishing order.</div></div>
+<button class="done-btn" data-done="graphs1"></button>
+</section>
+<section id="graphs2" hidden>
+<h1>11. Spanning trees &amp; shortest paths</h1>
+<p class="lead">Two families of weighted-graph problems. <b>Spanning trees</b>: connect everything as cheaply as possible. <b>Shortest paths</b>: get from here to there as cheaply as possible. They sound alike and are not: the cheapest network is usually not the shortest route.</p>
+
+<div class="goals"><b>By the end you can:</b><ul><li>tell an MST problem from a shortest-path problem</li><li>run Kruskal, Prim and Dijkstra by hand</li><li>know when Dijkstra fails and what to use instead</li><li>transform weights (negate, $-\log$, virtual node) to fit a standard algorithm</li></ul></div>
+<h2>Spanning trees</h2>
+<p>A <b>spanning tree</b> of a connected undirected graph keeps all $|N|$ nodes connected using exactly $|N|-1$ edges and no cycles. Removing any one of its edges disconnects something; adding any other edge creates a cycle. So it's the <b>minimal</b> set of edges that keeps everything connected.</p>
+<h3>Unweighted: any spanning tree will do (try-out 1 P4)</h3>
+<p>"Remove as many redundant cables as possible without disconnecting anything": keep a spanning tree, remove all other edges. Find one with DFS (the discovery edges). You remove exactly $|E|-(|N|-1)$ edges, and you can't remove more because a connected graph on $|N|$ nodes needs at least $|N|-1$ edges. $\Theta(|N|+|E|)$. If the graph has several components, use a spanning <i>forest</i> (DFS from every unmarked node): remove $|E|-(|N|-\#\text{components})$.</p>
+
+<h3>Weighted: the minimum spanning tree (MST)</h3>
+<p><b>Cut property</b> (why both algorithms are correct): split the nodes into any two groups. The cheapest edge crossing between the groups belongs to some MST. Both algorithms only ever add such an edge.</p>
+<div class="cols">
+<div class="panel"><b>Kruskal</b><br>Sort all edges by weight. Go through them cheapest first; add an edge if its ends are in <b>different</b> components (else it'd make a cycle). Track components with union-find.<br>$O(|E|\log|N|)$ (the sort dominates).</div>
+<div class="panel"><b>Prim</b><br>Grow one tree from a start node. Repeatedly add the <b>cheapest edge leaving the tree</b>, using a priority queue of candidate edges/nodes.<br>$O(|N|\log|N|+|E|)$ with a Fibonacci heap (reference sheet), $O(|E|\log|N|)$ with a binary heap. Dense graph: $\Theta(|N|^2)$ even with a matrix.</div>
+</div>
+<div class="walk"><h4>Kruskal by hand</h4>
+<p class="hint">The graph in the visualizer below: A–B 4, A–D 2, B–C 5, B–E 3, D–E 6, C–F 2, E–F 7, D–G 8, E–G 1, F–G 9, C–E 4. Do it before you press Run.</p>
+<div class="st"><p>Sort the edges. Which three come first, and are they taken?</p><div class="an">E–G 1, A–D 2, C–F 2. All join different components: take all three.</div></div>
+<div class="st"><p>Next: B–E 3, then the two 4s (A–B, C–E).</p><div class="an">B–E: B is alone, take it ({B,E,G}). A–B: {A,D} and {B,E,G} differ, take it. C–E: {C,F} and the big group differ, take it.</div></div>
+<div class="st"><p>How many edges do you have now, and are you done?</p><div class="an">6 edges for 7 nodes = $N-1$: it's a spanning tree. Everything else (B–C 5, D–E 6, E–F 7, D–G 8, F–G 9) would close a cycle. Total $1+2+2+3+4+4=16$.</div></div>
+</div>
+<div data-viz="graph" data-g="w" data-algs="kruskal,prim" data-title="Visualizer: Kruskal and Prim build the same MST (total weight 16)"></div>
+<h3>Modelling tricks from the tutorials</h3>
+<ul>
+<li><b>"Each house can also buy its own fibre line for $F(h)$"</b> (tutorial 11): add one <b>virtual node</b> "Internet" with an edge to every house of weight $F(h)$. An MST of this bigger graph picks the cheapest mix of Wi-Fi links and fibre lines.</li>
+<li><b>Maximize a product of probabilities</b> (tutorial 13): $\log(a\cdot b)=\log a+\log b$, and maximizing $\sum\log p$ = minimizing $\sum -\log p$. Since $0&lt;p\le1$, $-\log p\ge0$. Use weights $-\log p(e)$ and run a normal MST (or Dijkstra for a single most-reliable path).</li>
+<li><b>Maximum spanning tree</b>: negate the weights.</li>
+</ul>
+
+<h2>Shortest paths from one source (SSSP)</h2>
+<p>Both algorithms keep <code>dist[v]</code> (best known distance) and <code>path[v]</code> (previous node), and improve them by <b>relaxing</b> edges: for edge $(u,v)$ with weight $w$, if <code>dist[u] + w &lt; dist[v]</code> then set <code>dist[v] := dist[u] + w</code> and <code>path[v] := u</code>.</p>
+<h3>Dijkstra: non-negative weights only</h3>
+<p>Put all nodes in a min-priority queue by <code>dist</code> (source 0, rest ∞). Repeatedly remove the closest node $u$ and relax all its outgoing edges. <b>Once removed, $u$'s distance is final</b>: any other route to $u$ would pass through a node at least as far, and non-negative edges can't make it shorter. $O(|N|\log|N|+|E|)$ (reference sheet).</p>
+<div data-viz="graph" data-g="w" data-algs="dijkstra" data-title="Visualizer: Dijkstra (labels = current dist)"></div>
+<div class="walk"><h4>Dijkstra by hand from A (same graph)</h4>
+<div class="st"><p>Start: dist A=0, rest ∞. Remove A. Relax its edges.</p><div class="an">A–B 4 → dist B=4. A–D 2 → dist D=2.</div></div>
+<div class="st"><p>Which node is removed next and why? Relax its edges.</p><div class="an">D (2, smallest). D–E: 2+6=8 → E=8. D–G: 2+8=10 → G=10.</div></div>
+<div class="st"><p>Next?</p><div class="an">B (4). B–C: 4+5=9 → C=9. B–E: 4+3=7 &lt; 8 → E=7, path[E]=B.</div></div>
+<div class="st"><p>Next?</p><div class="an">E (7). E–G: 7+1=8 &lt; 10 → G=8. E–F: 7+7=14 → F=14. E–C: 7+4=11, not better than 9.</div></div>
+<div class="st"><p>Finish.</p><div class="an">G (8): G–F 8+9=17, no. C (9): C–F 9+2=11 &lt; 14 → F=11. F (11): nothing. Final: A0, B4, C9, D2, E7, F11, G8. Check with the visualizer.</div></div>
+<div class="st"><p>Is the MST (weight 16) the same as the tree of shortest paths?</p><div class="an">No. The shortest-path tree uses A–B, A–D, B–C, B–E, E–G, C–F: weight $4+2+5+3+1+2=17$. Shortest routes from A, not the cheapest total network. Different problems, different answers.</div></div>
+</div>
+<div class="trap">A negative edge breaks Dijkstra: a node can be finalized too early, before a cheaper route through the negative edge is seen. Use Bellman-Ford.</div>
+<h3>Bellman-Ford: negative weights allowed</h3>
+<p>Relax <b>every</b> edge, $|N|-1$ times. A shortest path has at most $|N|-1$ edges, and round $i$ makes every path of $i$ edges correct. $O(|N||E|)$. If a $|N|$-th round still improves something, there's a <b>negative cycle</b> (no shortest path exists).</p>
+
+<h3>Variations</h3>
+<ul>
+<li><b>Fewest edges</b> (unweighted): BFS, $\Theta(|N|+|E|)$. Don't use Dijkstra there; it's slower for nothing.</li>
+<li><b>Single sink</b> ("shortest route TO McMaster from everywhere", tutorial 12): reverse every edge and run single-source from McMaster. Needs incoming-edge lists.</li>
+<li><b>All pairs:</b> Dijkstra from every node: $\Theta(|N|(|N|\log|N|+|E|))$.</li>
+<li><b>Most central node</b> (try-out 3, tutorial 12): for each node $n$, run Dijkstra and take its <b>eccentricity</b> = the largest of its shortest distances. Return the node with the smallest eccentricity.</li>
+<li><b>Most reliable path</b> (tutorial 13): Dijkstra with weights $-\log p$.</li>
+</ul>
+
+<h2>Which algorithm? (decision list)</h2>
+<table>
+<tr><th>The story asks for…</th><th>Graph problem</th><th>Algorithm</th><th>Cost (adjacency list)</th></tr>
+<tr><td>Are they all connected? Groups?</td><td>connectivity / components</td><td>DFS</td><td>$\Theta(|N|+|E|)$</td></tr>
+<tr><td>Remove redundant links, stay connected</td><td>spanning tree</td><td>DFS / BFS</td><td>$\Theta(|N|+|E|)$</td></tr>
+<tr><td>Split into two sides, no conflict inside</td><td>two-coloring</td><td>DFS / BFS</td><td>$\Theta(|N|+|E|)$</td></tr>
+<tr><td>Order tasks with dependencies</td><td>topological sort</td><td>DFS</td><td>$\Theta(|N|+|E|)$</td></tr>
+<tr><td>Fewest hops / moves</td><td>unweighted shortest path</td><td>BFS</td><td>$\Theta(|N|+|E|)$</td></tr>
+<tr><td>Cheapest way to connect everything</td><td>minimum spanning tree</td><td>Kruskal / Prim</td><td>$O(|E|\log|N|)$</td></tr>
+<tr><td>Fastest route, weights ≥ 0</td><td>SSSP</td><td>Dijkstra</td><td>$O(|N|\log|N|+|E|)$</td></tr>
+<tr><td>Fastest route, negative weights</td><td>SSSP</td><td>Bellman-Ford</td><td>$O(|N||E|)$</td></tr>
+<tr><td>Best starting point for everyone</td><td>min eccentricity</td><td>Dijkstra from every node</td><td>$O(|N|(|N|\log|N|+|E|))$</td></tr>
+</table>
+
+<h2>Check yourself</h2>
+<div class="q"><p>A connected graph has 50 nodes and 120 edges. Max number of edges removable while staying connected?</p><button data-c>71</button><button>70</button><button>120</button><div class="ex">Keep a spanning tree of $50-1=49$ edges; remove $120-49=71$.</div></div>
+<div class="q"><p>Kruskal is considering edge (u, v) and u, v are already in the same component. It…</p><button data-c>skips the edge</button><button>adds it</button><button>restarts</button><div class="ex">Adding it would create a cycle.</div></div>
+<div class="q"><p>Why can Dijkstra declare a node's distance final when it leaves the priority queue?</p><button data-c>It's the closest unfinished node, and with non-negative weights no detour can be shorter</button><button>Because each node is relaxed once</button><button>Because the graph is a DAG</button><div class="ex">Any other path to it leaves the finished set through some node that's at least as far already.</div></div>
+<div class="q"><p>Friends gossip; edge weight = time to pass a rumour. Which person spreads it fastest to everyone?</p><button data-c>Run Dijkstra from each person; pick the smallest max distance</button><button>Build an MST and pick its root</button><button>BFS from each person</button><div class="ex">The rumour reaches person $x$ at the shortest-path time. An MST optimizes total edge weight, not arrival times. BFS ignores the weights.</div></div>
+<button class="done-btn" data-done="graphs2"></button>
+</section>
+<section id="modelling" hidden>
+<h1>12. Answer templates</h1>
+<p class="lead">Fill-in-the-blank skeletons for each problem type. They match the structure of the model solutions, so the grader finds every piece where they expect it. Copy the bold headings onto your exam page.</p>
+
+<div class="goals"><b>How to use this page:</b> read a template, then cover it and try to reproduce it from memory. Then use it on a mock exam problem. These skeletons are also a good starting point for your two pages of notes.</div>
+<h2>Problem 1: analysing a sort</h2>
+<div class="panel">
+<p><b>P1.1 Correct?</b> "Yes, the algorithm sorts. It is a variant of ___ (selection / bubble / insertion) sort."</p>
+<p><b>Outer loop invariant:</b> "$L$ holds the same values as the original list; $L[\_\_\_]$ is sorted and holds the $i$ smallest / largest values; every value in the rest is ≥ / ≤ them." + picture.<br>
+<b>Outer bound function:</b> "(last value of $i$) − $i$", e.g. $N-1-i$.<br>
+<b>Inner loop invariant:</b> "the outer invariant holds; [range of $j$]; $L[\_]$ is the min/max of $L[\_\_\_]$." + picture.<br>
+<b>Inner bound function:</b> "(last value of $j$) − $j$".<br>
+<b>Why it ends sorted:</b> "When the outer loop stops, $i=\_$, so by the invariant the first/last $N-1$ positions are sorted and hold the $N-1$ smallest/largest values; the remaining value is ≥/≤ all of them; hence $L$ is sorted."</p>
+<p><i>If it's NOT correct:</i> give a concrete small input where it fails, say which line is wrong, give the minimal fix.</p>
+<p><b>P1.2 Stable?</b> Either: "Yes. Values only change position at line __, which exchanges <i>neighbouring</i> values only when the later one is <i>strictly</i> smaller. Equal values are never exchanged, and no value jumps over another, so equal values keep their order." Or: "No. Counterexample: $[x_a,x_b,\dots]$ becomes $[\dots x_b,x_a\dots]$ because line __ ___. Fix: replace ≤ with &lt; (and/or replace the long-distance exchange by shifting)." Show the trace.</p>
+<p><b>P1.3 Worst-case runtime:</b> "Round $i$ of the outer loop runs the inner loop __ times, so the total is $\sum_{i=0}^{N-2}(N-1-i)=\frac{N(N-1)}{2}=\Theta(N^2)$ comparisons. Not optimal: comparison sorting has a worst-case lower bound of $\Omega(N\log N)$ comparisons, achieved by MergeSort."</p>
+<p><b>P1.4 Memory:</b> "$\Theta(1)$: in place, only the variables $i$, $j$ (, $p$) and a temporary for exchanges." (Recursive version: "$\Theta(\text{depth})$, because of the recursion stack.")</p>
+</div>
+
+<h2>Problem 2: drawing a structure</h2>
+<div class="panel">
+<p>Show each insertion as one line in the text notation, e.g. <code>99 (88 (49 (3 20) 64 (42 51)) 89 (39 86))</code>, with <code>*</code> for a missing child. Draw the final tree too. For hashing, first make a table $x\to h(x)$, then show the table after each insert.</p>
+<p><b>Definitions to have word-perfect:</b></p>
+<ul>
+<li><b>Max-heap property:</b> "a complete binary tree in which every node's value is ≥ the values of its children (hence of all its descendants)."</li>
+<li><b>BST property:</b> "for every node $n$, all values in the left subtree of $n$ are smaller than value($n$) and all values in the right subtree are larger."</li>
+<li><b>LLRB:</b> "a BST with red/black links such that red links lean left, no node touches two red links, every root-to-null path has the same number of black links, and the root is black. It's a 2-3 tree in which 3-nodes are encoded with a red left link."</li>
+</ul>
+</div>
+
+<h2>Problem 3: designing an algorithm</h2>
+<div class="panel">
+<p><b>Idea</b> (2-3 sentences: what you binary-search on / what you sort by / what structure you keep). <b>Algorithm</b> (numbered steps or pseudocode; name standard algorithms, don't re-explain them). <b>Correctness</b> (the invariant or key fact: "since $L$ is ordered, $L[x]&lt;v$ exactly when $x&lt;p$, so…"). <b>Complexity</b> (count each step: "sorting $O(N\log N)$ + one scan $O(N)$ = $O(N\log N)$").</p>
+<p>Patterns that came up: binary search on a monotone yes/no question (median, galloping, oracle); sort first then one linear scan (merging intervals); a heap for "current min/max of a changing set" (museum, $k$ largest); augment a balanced BST (rank, intervals).</p>
+</div>
+
+<h2>Problem 4: graph modelling</h2>
+<div class="panel">
+<p><b>P4.1 Model.</b> "Nodes: one node per ___. Edges: an (un)directed edge between $u$ and $v$ if ___. Weights: ___ (or: no weights, because ___). The question becomes: find ___ (a spanning tree / a two-coloring / shortest paths from $s$ / the node minimizing its maximum shortest-path distance / an MST) in this graph."</p>
+<p><b>P4.2 Algorithm.</b> "Run ___ (standard algorithm) [with these changes: ___]." Then:<br>
+<i>Correct because</i> one or two sentences linking the story to the graph property (e.g. "a spanning tree is a minimal set of edges keeping every pair connected: removing any tree edge disconnects the graph, so no larger set can be removed").<br>
+<i>Complexity:</i> "the standard algorithm costs ___ on an adjacency list; my extra steps cost ___; total ___." Translate into the problem's letters ($N$ devices, $C$ connections, $|G|$ wrestlers…).</p>
+<p><b>P4.3 Representation.</b> "Adjacency list, because ___ visits all neighbours of each node, which costs $\Theta(\deg)$ per node, giving ___. With an adjacency matrix, listing a node's neighbours costs $\Theta(|N|)$, so it becomes ___ (usually $\Theta(|N|^2)$ for a traversal, or $\Theta(|N|^3)$ for Dijkstra-from-everyone)."</p>
+</div>
+
+<div class="walk"><h4>model a story from scratch</h4>
+<p class="hint">"A delivery company has depots and one-way roads, each with a travel time. A truck must go from depot $S$ to depot $T$ as fast as possible, and it must stop at the inspection depot $X$ on the way."</p>
+<div class="st"><p>Nodes, edges, direction, weights?</p><div class="an">Nodes: depots. Directed edges: one-way roads. Weights: travel times (≥ 0).</div></div>
+<div class="st"><p>Which standard problem does "fastest route through $X$" reduce to?</p><div class="an">The best route is (best $S\to X$) followed by (best $X\to T$). Two single-source shortest-path problems.</div></div>
+<div class="st"><p>Algorithm and cost?</p><div class="an">Dijkstra from $S$ (gives dist $S\to X$ and the path), then Dijkstra from $X$ (gives $X\to T$). Join the paths. Weights are non-negative, so Dijkstra is correct. $2\cdot O(|N|\log|N|+|E|)=O(|N|\log|N|+|E|)$.</div></div>
+<div class="st"><p>Representation sentence?</p><div class="an">"Adjacency list: Dijkstra relaxes each node's outgoing edges once, $\Theta(\deg)$ per node. With a matrix, finding outgoing edges costs $\Theta(|N|)$ per node, so each run is $\Theta(|N|^2)$."</div></div>
+<div class="st"><p>What changes if "as fast as possible" becomes "with as few roads as possible"?</p><div class="an">Unweighted: BFS twice, $\Theta(|N|+|E|)$.</div></div>
+</div>
+
+<h2>Story → graph cheat list</h2>
+<table>
+<tr><th>Story words</th><th>Graph problem</th></tr>
+<tr><td>"redundant connections", "remove as many as possible, stay connected"</td><td>spanning tree (unweighted: DFS)</td></tr>
+<tr><td>"connect all … at minimal cost"</td><td>minimum spanning tree</td></tr>
+<tr><td>"two teams / groups, no conflicts inside"</td><td>two-coloring / bipartite</td></tr>
+<tr><td>"fewest moves / hops / rounds"</td><td>BFS</td></tr>
+<tr><td>"fastest / cheapest route", times, costs ≥ 0</td><td>Dijkstra</td></tr>
+<tr><td>negative costs, refunds, arbitrage</td><td>Bellman-Ford</td></tr>
+<tr><td>"most central", "inform one person so everyone hears fastest"</td><td>min eccentricity: Dijkstra from every node</td></tr>
+<tr><td>"must happen before", prerequisites, build order</td><td>topological sort (DFS); cycle = impossible</td></tr>
+<tr><td>probabilities multiplied along a path</td><td>weights $-\log p$, then shortest path / MST</td></tr>
+<tr><td>"can also connect directly to the source for a price"</td><td>add one virtual node</td></tr>
+</table>
+<button class="done-btn" data-done="modelling"></button>
+</section>
+<section id="exam1" hidden>
+<h1>Mock exam 1</h1>
+<p class="lead">Try-out final 1. Work on paper, one problem per page, the official reference sheet only (copied on the reference sheet page). Open a solution only after you've written your answer.</p>
+<div class="timer" data-timer><b>2:30:00</b><button>Start 2:30 timer</button><button>Reset</button></div>
+
+<div class="prob"><h3>Problem 1</h3>
+<pre class="algo">Algorithm Sort(L[0...N)):
+1: for i := 0 upto N − 1 (excluding N − 1) do
+2:   p := i.
+3:   for j := i + 1 upto N (excluding N) do
+4:     if L[j] ≤ L[p] then
+5:       p := j.
+6:     end if
+7:   end for
+8:   Exchange L[i] and L[p].
+9: end for</pre>
+<p><b>P1.1</b> Does it sort correctly? If yes, give invariants for both loops and a bound function. If no, correct it.<br><b>P1.2</b> Assume it's correct. Is it stable? If not, fix it.<br><b>P1.3</b> Worst-case running time? Optimal?<br><b>P1.4</b> Worst-case memory?</p></div>
+<div data-viz="sort" data-alg="examSel" data-vals="2, 2, 1, 3, 1" data-title="Check your trace: this exam's algorithm"></div>
+<details class="sol"><summary>Solution P1.1</summary><div>
+<p><b>Yes.</b> It's selection sort: the inner loop finds the position $p$ of a minimum of $L[i,N)$ (the <i>last</i> one, because of ≤) and line 8 puts it at position $i$.</p>
+<p><b>Outer invariant</b> (line 1): $L$ holds the same values as the input; $L[0,i)$ is sorted and contains the $i$ smallest values of $L$; every value in $L[i,N)$ is ≥ every value in $L[0,i)$.</p>
+<p>Picture: <code>[ sorted, i smallest | all ≥ left part ]</code> with the split at $i$.</p>
+<p><b>Outer bound function:</b> $N-1-i$.</p>
+<p><b>Inner invariant</b> (line 3): the outer invariant holds; $i&lt;j\le N$; $i\le p&lt;j$; and $L[p]$ is a minimum of $L[i,j)$ (no value in $L[i,j)$ is smaller than $L[p]$).</p>
+<p><b>Inner bound function:</b> $N-j$.</p>
+<p><b>Why it sorts:</b> when the inner loop ends, $j=N$, so $L[p]$ is a minimum of $L[i,N)$. Exchanging it into position $i$ makes $L[0,i+1)$ sorted with the $i+1$ smallest values (it's ≥ everything before by the outer invariant, ≤ everything after since it's the minimum): the outer invariant holds for $i+1$. When the outer loop stops, $i=N-1$: $L[0,N-1)$ is sorted with the $N-1$ smallest values and $L[N-1]$ is ≥ all of them, so $L$ is sorted. (For $N\le1$ no iterations happen and $L$ is trivially sorted.)</p>
+</div></details>
+<details class="sol"><summary>Solution P1.2</summary><div>
+<p><b>Not stable.</b> Simplest counterexample: $L=[1_a,1_b]$. Round $i=0$: $p=0$; $j=1$: $1_b\le1_a$ so $p=1$. Exchange $L[0]$ and $L[1]$: $[1_b,1_a]$. The equal values swapped order. There are two separate causes:</p>
+<ol><li>The ≤ on line 4 picks the <b>last</b> of several equal minima and moves it in front of the earlier equal values (the example above).</li>
+<li>Even with &lt;, the long-distance exchange on line 8 can throw $L[i]$ behind an equal value: $[2_a,2_b,1]$ with &lt;: round 0 picks $p=2$ and exchanges → $[1,2_b,2_a]$; round 1: $2_a&lt;2_b$ is false, so it stays $[1,2_b,2_a]$. Not stable.</li></ol>
+<p><b>Fix:</b> use &lt; on line 4 (take the first minimum), and replace line 8 by <i>rotating</i> $L[i..p]$ right by one: save $x=L[p]$, shift $L[i..p)$ one position right, put $x$ at $L[i]$. Now no value jumps over an equal one. The comparisons stay $\Theta(N^2)$ (shifting adds $O(N)$ per round, still $\Theta(N^2)$ total).</p>
+</div></details>
+<details class="sol"><summary>Solution P1.3 and P1.4</summary><div>
+<p><b>Runtime:</b> round $i$ runs the inner loop $N-1-i$ times, always (no early exit), so $\sum_{i=0}^{N-2}(N-1-i)=\frac{N(N-1)}{2}=\Theta(N^2)$ comparisons, plus $N-1$ exchanges. Worst case = every case = $\Theta(N^2)$. <b>Not optimal:</b> comparison-based sorting needs $\Omega(N\log N)$ comparisons in the worst case and MergeSort achieves $\Theta(N\log N)$.</p>
+<p><b>Memory:</b> $\Theta(1)$: in place, only $i$, $j$, $p$ and one temporary for the exchange.</p>
+</div></details>
+
+<div class="prob"><h3>Problem 2</h3>
+<p>Let $L=[10,80,9,19,76,35,37]$.</p>
+<p><b>P2.1</b> Draw the BST obtained by adding the values in sequence.<br><b>P2.2</b> Draw the heap obtained by adding the values in sequence.<br><b>P2.3</b> When does a tree have the heap property?<br><b>P2.4</b> When does a tree have the binary search property?<br><b>P2.5</b> Show that a balanced BST (e.g. red-black) supports all priority-queue operations (add, look up max, remove max) as efficiently as a heap. What are the complexities?</p></div>
+<details class="sol"><summary>Solution P2.1 and P2.2</summary><div>
+<p><b>BST:</b> 10 root; 80 right of 10; 9 left of 10; 19 left of 80; 76 right of 19; 35 left of 76; 37 right of 35.</p>
+<p><code>10 (9 80 (19 (* 76 (35 (* 37) *)) *))</code></p>
+<p><b>Max-heap</b> (steps in lesson 7): array $[80,76,37,10,19,9,35]$, tree <code>80 (76 (10 19) 37 (9 35))</code>.</p>
+<p>(If you read "heap" as min-heap: $[9,19,10,80,76,35,37]$, tree <code>9 (19 (80 76) 10 (35 37))</code>. State which one you drew. The course's default heap is the max-heap.)</p>
+<div data-viz="heap" data-vals="10, 80, 9, 19, 76, 35, 37" data-title="Replay the heap"></div>
+</div></details>
+<details class="sol"><summary>Solution P2.3 and P2.4</summary><div>
+<p><b>Heap property</b> (max-heap): the tree is a complete binary tree (all levels full except possibly the last, filled from the left) and every node's value is ≥ the values of its children, so the root holds the maximum.</p>
+<p><b>BST property:</b> for every node $n$, every value in $n$'s left subtree is smaller than value($n$) and every value in $n$'s right subtree is larger.</p>
+</div></details>
+<details class="sol"><summary>Solution P2.5</summary><div>
+<ul>
+<li><b>Add $v$:</b> red-black insert, $O(\log N)$ worst case (height is $O(\log N)$). Heap: $O(\log N)$.</li>
+<li><b>Look up max:</b> the max is the right-most node: follow right pointers from the root, $O(\log N)$. To match the heap's $\Theta(1)$, keep a pointer to the max node: on insert, compare the new value with it ($O(1)$); on remove-max, the new max is the predecessor, found during the deletion in $O(\log N)$. So $\Theta(1)$.</li>
+<li><b>Remove max:</b> delete the right-most node, $O(\log N)$ including rebalancing. Heap: $O(\log N)$.</li>
+</ul>
+<p>So: add $O(\log N)$, max $\Theta(1)$, remove-max $O(\log N)$: the same as a max-heap.</p>
+</div></details>
+
+<div class="prob"><h3>Problem 3</h3>
+<p>The median of a list of distinct values is the middle value (equal numbers of smaller and larger values). Given sorted $A[0,N)$ and $B[0,M)$, $N+M$ distinct values, $N+M$ odd.</p>
+<p><b>P3.1</b> Give an algorithm computing the median of $A\cup B$ in $\sim\log_2(N+M)$. Hint: assume the median is at position $p$ in $A$. How many values in $A$ and $B$ are smaller?<br><b>P3.2</b> Explain why it's correct and why the complexity holds.</p></div>
+<details class="sol"><summary>Solution P3</summary><div>
+<p>Let $K=(N+M)\,\text{div}\,2$. The median is the unique value with exactly $K$ values below it.</p>
+<p><b>Check a candidate $A[p]$ in $O(1)$.</b> $p$ values of $A$ are below $A[p]$. For $A[p]$ to be the median, exactly $q=K-p$ values of $B$ must be below it, i.e. $0\le q\le M$, ($q=0$ or $B[q-1]&lt;A[p]$) and ($q=M$ or $A[p]&lt;B[q]$).</p>
+<pre class="algo">Algorithm MedianIn(A, B, K):           // search the median inside A
+1: lo, hi := 0, |A|.
+2: while lo ≠ hi do
+3:   p := (lo + hi) div 2;  q := K − p.
+4:   if q &gt; |B| or (q &gt; 0 and B[q−1] &gt; A[p]) then lo := p + 1.   // too few below A[p]
+5:   else if q &lt; 0 or (q &lt; |B| and B[q] &lt; A[p]) then hi := p.  // too many below A[p]
+6:   else return A[p].                                         // exactly K below
+7: end while
+8: return none.
+
+Algorithm Median(A, B):
+1: K := (|A| + |B|) div 2.
+2: r := MedianIn(A, B, K).
+3: if r = none then r := MedianIn(B, A, K).
+4: return r.</pre>
+<p><b>Correctness.</b> Let below($p$) = $p$ + (number of $B$ values smaller than $A[p]$). Since $A$ is sorted and values are distinct, below($p$) is <b>strictly increasing</b> in $p$. Line 4 detects below($p$) &lt; $K$: if $B[q-1]&gt;A[p]$ then at most $q-1$ values of $B$ are below $A[p]$ (and if $q&gt;M$, at most $M&lt;q$). Line 5 detects below($p$) &gt; $K$: $B[q]&lt;A[p]$ means at least $q+1$ are below. Otherwise exactly $q$ are, so below($p$) $=K$ and $A[p]$ is the median. Because below is monotone, discarding the left part (line 4) or right part (line 5) never discards the answer: this is LowerBound's invariant. The median is in exactly one of $A$ or $B$; if it's not in $A$, the symmetric search over $B$ finds it.</p>
+<p><b>Complexity.</b> Each round does $O(1)$ work and halves $[lo,hi)$: $\Theta(\log N)$ for $A$, $\Theta(\log M)$ for $B$. Total $\Theta(\log N+\log M)\le\Theta(2\log(N+M))=\Theta(\log(N+M))$.</p>
+<p><b>Check with numbers:</b> $A=[1,4,9]$, $B=[2,3,7,8]$, $K=3$. $p=1$: $q=2$, $B[1]=3&lt;4&lt;B[2]=7$ → median 4. ✓</p>
+</div></details>
+
+<div class="prob"><h3>Problem 4</h3>
+<p>A company's network of computers and switches is connected chaotically, with many redundant connections. All computers are currently connected (via zero or more intermediate devices). Find a maximum set of connections that can be removed without disconnecting the network.</p>
+<p><b>P4.1</b> Model it: nodes, edges, weights, which problem?<br><b>P4.2</b> Give algorithm FindRemovables in $\sim N+C$ ($N$ devices, $C$ direct connections). Why correct, why that complexity?<br><b>P4.3</b> Which representation and why? Worst-case complexity with the other representation?</p></div>
+<details class="sol"><summary>Solution P4</summary><div>
+<p><b>P4.1</b> Nodes: one per device (computers and switches). Edges: an <b>undirected</b> edge $\{u,v\}$ for every direct connection (a cable works both ways). No weights: every connection is equally good, we only count them. Problem: find a <b>spanning tree</b> of the graph (a spanning forest if some switches are in separate components); every edge not in it can be removed.</p>
+<p><b>P4.2</b> FindRemovables: mark all nodes unmarked, set $T=\emptyset$. For every unmarked node, run DFS from it; whenever DFS reaches an unmarked node $m$ through edge $\{n,m\}$, add that edge to $T$. Return $E\setminus T$ (every edge DFS didn't use to discover a node).</p>
+<p><i>Correct:</i> DFS reaches every node of each component and each discovery edge attaches a new node to the already-reached ones, so $T$ connects every component exactly as $E$ did: removing $E\setminus T$ disconnects nothing. $T$ has (#nodes − #components) edges and contains no cycle (each edge adds a new node). It's a minimal connected set: removing any tree edge splits its component in two. So no connected subgraph can have fewer edges, and $E\setminus T$, of size $C-(N-\#\text{components})$, is maximum.</p>
+<p><i>Complexity:</i> each node is marked once and each edge is examined twice (once from each end) with an adjacency list: $\Theta(N+C)$. Collecting $E\setminus T$ is another pass over the edges: $\Theta(C)$.</p>
+<p><b>P4.3</b> Adjacency list: DFS visits all neighbours of every node, costing $\Theta(\deg)$ per node and $\Theta(N+C)$ total. With an adjacency matrix, finding the neighbours of a node means scanning a whole row of $N$ entries, so DFS costs $\Theta(N^2)$, which is worse whenever $C$ is not $\Theta(N^2)$.</p>
+</div></details>
+</section>
+<section id="exam2" hidden>
+<h1>Mock exam 2</h1>
+<p class="lead">Try-out final 2. Same rules: paper, timer, then compare.</p>
+<div class="timer" data-timer><b>2:30:00</b><button>Start 2:30 timer</button><button>Reset</button></div>
+
+<div class="prob"><h3>Problem 1</h3>
+<pre class="algo">Algorithm Sort(L):
+1: for i := 1 to |L| (excluding |L|) do
+2:   j := 0.
+3:   while j &lt; (|L| − i) do
+4:     if L[j] &lt; L[j + 1] then
+5:       Exchange L[j] and L[j + 1].
+6:     end if
+7:     j := j + 1
+8:   end while
+9: end for
+10: Reverse L.</pre>
+<p><b>P1.1</b> Correct? Invariants + bound functions, or a fix.<br><b>P1.2</b> Stable? If not, fix.<br><b>P1.3</b> Worst-case running time? Optimal?<br><b>P1.4</b> Worst-case memory?</p></div>
+<div data-viz="sort" data-alg="examBubbleRev" data-vals="2, 1, 2, 3, 1" data-title="Check your trace: this exam's algorithm"></div>
+<details class="sol"><summary>Solution P1.1</summary><div>
+<p><b>Yes, it sorts.</b> Lines 1–9 are bubble sort in <b>descending</b> order: line 4 swaps when the left value is smaller, so each pass carries the <b>smallest</b> value of $L[0,|L|-i+1)$ to position $|L|-i$. After all passes $L$ is sorted descending; line 10 reverses it into ascending order. Let $N=|L|$.</p>
+<p><b>Outer invariant</b> (line 1, at the start of round $i$): $L$ holds the original values; $L[N-i+1,N)$ holds the $i-1$ smallest values in non-increasing (descending) order; every value in $L[0,N-i+1)$ is ≥ every value in $L[N-i+1,N)$.</p>
+<p>Picture: <code>[ all ≥ the tail | i−1 smallest, descending ]</code>, split at $N-i+1$.</p>
+<p><b>Outer bound function:</b> $N-i$.</p>
+<p><b>Inner invariant</b> (line 3): the outer invariant holds; $0\le j\le N-i$; $L[j]$ is a minimum of $L[0,j]$ (≤ every value before it).</p>
+<p><b>Inner bound function:</b> $N-i-j$.</p>
+<p><b>Why it sorts:</b> when the while loop stops, $j=N-i$, so $L[N-i]$ is a minimum of $L[0,N-i+1)$; it's ≥ the tail values (outer invariant), so the descending tail grows by one: the outer invariant holds for $i+1$. When the for loop stops, $i=N$: $L[1,N)$ holds the $N-1$ smallest values descending and $L[0]$ is ≥ all of them, so $L$ is sorted descending. Reversing gives ascending order. ($N\le1$: no rounds, reversing changes nothing.)</p>
+</div></details>
+<details class="sol"><summary>Solution P1.2</summary><div>
+<p><b>Not stable.</b> Line 4 uses strict &lt;, so equal values are never exchanged and keep their original order <i>in the descending list</i>. Then line 10 reverses the whole list, which reverses the order of equal values. Counterexample: $[1_a,1_b]$: no exchanges ($1_a&lt;1_b$ is false), reverse → $[1_b,1_a]$.</p>
+<p><b>Fix:</b> change line 4 to <code>L[j] &gt; L[j+1]</code> and delete line 10. That's ordinary ascending bubble sort: it only exchanges neighbours when the left one is <i>strictly</i> larger, so equal values are never exchanged and no value jumps over another; equal values keep their order, and no reverse is needed. (Same invariants with "largest" in place of "smallest".)</p>
+<div class="trap">The tempting fix "change &lt; to ≤ so equal values get reversed, then the final reverse undoes it" does NOT work: equal values get swapped back and forth in different passes. Counterexample: $[2_a,2_b,0]$. Pass 1: swap $2_a,2_b$ → $[2_b,2_a,0]$. Pass 2: swap again → $[2_a,2_b,0]$. Reverse → $[0,2_b,2_a]$. Unstable. Test any fix on a 3-value example before writing it down.</div>
+</div></details>
+<details class="sol"><summary>Solution P1.3 and P1.4</summary><div>
+<p><b>Runtime:</b> round $i$ runs the while loop $N-i$ times: $\sum_{i=1}^{N-1}(N-i)=\frac{N(N-1)}{2}=\Theta(N^2)$ comparisons, plus $\Theta(N)$ for the reverse: $\Theta(N^2)$ in every case. <b>Not optimal:</b> the lower bound for comparison sorting is $\Omega(N\log N)$ and MergeSort achieves $\Theta(N\log N)$.</p>
+<p><b>Memory:</b> $\Theta(1)$: $i$, $j$, one temporary; reversing in place swaps $L[k]$ with $L[N-1-k]$ for $k&lt;N/2$, also $\Theta(1)$ extra.</p>
+</div></details>
+
+<div class="prob"><h3>Problem 2</h3>
+<p>Consider $L=[1,2,3,4,5,6,7,8,9,10]$.</p>
+<p><b>P2.1</b> When does a binary tree satisfy the max-heap property? Give a max-heap holding $L$.<br><b>P2.2</b> When does a binary tree satisfy the BST property? Give a BST holding $L$.<br><b>P2.3</b> What is a left-leaning red-black tree? Give one holding $L$ (introduce a clear notation for coloured parts).<br><b>P2.4</b> A new comparison-based method $M$ builds BSTs from any $N$ values. Give a strict lower bound on its comparisons and prove it.</p></div>
+<details class="sol"><summary>Solution P2.1 and P2.2</summary><div>
+<p><b>Max-heap:</b> complete binary tree, every node ≥ its children. The descending array $[10,9,8,7,6,5,4,3,2,1]$ is one: <code>10 (9 (7 (3 2) 6 (1 *)) 8 (5 4))</code>. (Index $i$'s children $2i+1,2i+2$ always hold smaller numbers.)</p>
+<p><b>BST:</b> for every node, everything in its left subtree is smaller and everything in its right subtree is larger. A balanced one: <code>5 (2 (1 3 (* 4)) 8 (6 (* 7) 9 (* 10)))</code>. (A chain 1 → 2 → … → 10 going right is also a valid BST.)</p>
+</div></details>
+<details class="sol"><summary>Solution P2.3</summary><div>
+<p>A <b>left-leaning red-black tree</b> is a BST whose links are coloured red or black such that: red links lean left; no node has two red links attached; every path from the root to a null link has the same number of black links (perfect black balance); the root is black. It represents a 2-3 tree: a red link glues a node to its parent to form a 3-node. Height $\le2\log_2N$.</p>
+<p><b>Notation:</b> I write $x^r$ for a node whose link from its parent is red. Inserting 1..10 in order gives:</p>
+<p><code>4 (2 (1 3) 8 (6ʳ (5 7) 10 (9ʳ *)))</code></p>
+<p>Check: reds 6 and 9 are left children, neither has a red child, and every root-to-null path has 3 black nodes. As a 2-3 tree: root [4], children [2] and [6 8], leaves [1] [3] [5] [7] [9 10].</p>
+<div data-viz="llrb" data-vals="1, 2, 3, 4, 5, 6, 7, 8, 9, 10" data-title="Replay the LLRB inserts"></div>
+</div></details>
+<details class="sol"><summary>Solution P2.4</summary><div>
+<p><b>Lower bound: $\Omega(N\log N)$ comparisons</b> in the worst case (at least $\log_2(N!)$).</p>
+<p><b>Proof (reduction from sorting).</b> Suppose $M$ builds a BST from any $N$ values using $o(N\log N)$ comparisons. An in-order traversal of a BST visits its values in sorted order, takes $\Theta(N)$ time, and makes <b>no comparisons</b>. So "run $M$, then traverse in order" is a comparison-based sorting algorithm using $o(N\log N)$ comparisons. That contradicts the proven lower bound: every comparison sort needs $\log_2(N!)=\Theta(N\log N)$ comparisons in the worst case (decision tree with $N!$ leaves). Hence $M$ needs $\Omega(N\log N)$.</p>
+<p><b>Strict (tight):</b> inserting the values one by one into a red-black tree uses $O(N\log N)$ comparisons, so the bound is achievable.</p>
+</div></details>
+
+<div class="prob"><h3>Problem 3</h3>
+<p>$L$ is ordered and $v\in L$. We want the first position $p$ with $L[p]=v$. LowerBound takes $\Theta(\log_2|L|)$, LinearSearch $\Theta(p)$; when $p$ is tiny, linear wins.</p>
+<p><b>P3.1</b> Give a search algorithm that finds $p$ in $\Theta(\log_2 p)$.<br><b>P3.2</b> Explain why it's correct and why the complexity is $\Theta(\log_2 p)$.</p></div>
+<details class="sol"><summary>Solution P3</summary><div>
+<pre class="algo">Algorithm FastSearch(L, v):
+1: if L[0] = v then return 0.
+2: k := 1.
+3: while k &lt; |L| and L[k] &lt; v do
+4:   k := 2 · k.
+5: end while
+6: return LowerBound(L, v, k div 2 + 1, min(k + 1, |L|)).</pre>
+<p><b>Correctness.</b> Since $L$ is ordered and $p$ is the first position holding $v$: $L[x]&lt;v$ exactly when $x&lt;p$. Line 1 handles $p=0$. Otherwise $L[0]&lt;v$, and the loop keeps the invariant "$L[k\,\text{div}\,2]&lt;v$", i.e. $p&gt;k\,\text{div}\,2$ (true for $k=1$ since $L[0]&lt;v$; preserved because we only double $k$ after seeing $L[k]&lt;v$). When the loop stops, either $k\ge|L|$ or $L[k]\ge v$; in both cases $p\le\min(k,|L|-1)$. So $p$ lies in $[k\,\text{div}\,2+1,\min(k+1,|L|))$, and LowerBound on that range returns the first position with $v\le L[r]$, which is $p$. The loop terminates: $k$ doubles and is bounded by $|L|$ (bound function: $|L|-k$, or $\lceil\log_2|L|\rceil-\log_2k$).</p>
+<p><b>Complexity.</b> The loop stops at the first power of two $k\ge p$, so it runs $\lceil\log_2p\rceil$ times and ends with $k&lt;2p$. The LowerBound range has at most $k/2&lt;p$ values, so it costs $O(\log_2p)$. Total $\Theta(\log_2p)$ (formally $\Theta(1+\log p)$ to cover $p=0$). This beats LinearSearch for large $p$ and LowerBound for small $p$, and is never worse than $O(\log|L|)$.</p>
+<div data-viz="binsearch" data-title="Replay: pick 'Exponential (galloping) search'"></div>
+</div></details>
+
+<div class="prob"><h3>Problem 4</h3>
+<p>A wrestling promotion wants two teams $T_1,T_2$: members within a team must all be on good terms, and every member must have an enemy on the other team. Wrestlers $G$ listed their enemies, on average four each, and enmity may be one-sided (A lists B, B forgot A). Build the teams or report that none exist.</p>
+<p><b>P4.1</b> Model it.<br><b>P4.2</b> Algorithm FindTeams in $\Theta(|G|)$. Why correct, why that complexity?<br><b>P4.3</b> Representation and why? Complexity with the other one?</p></div>
+<details class="sol"><summary>Solution P4</summary><div>
+<p><b>P4.1</b> Nodes: one per wrestler. Edges: an <b>undirected</b> edge $\{A,B\}$ if $A$ lists $B$ or $B$ lists $A$ as an enemy (they're not on good terms either way, so one-sided enmity still forbids being teammates). No weights. Problem: <b>two-color</b> the graph (is it bipartite?) so that every edge joins different colours, with the extra requirement that <b>every node has at least one edge</b> (so everyone has an enemy on the other team).</p>
+<p><b>P4.2</b> FindTeams:</p>
+<ol>
+<li>Build the adjacency list: for each claim "A lists B", add B to adj[A] and A to adj[B].</li>
+<li>If some wrestler has no edges, report "no grouping exists" (they have no enemy on either team).</li>
+<li>For every uncoloured wrestler $s$: give $s$ team 1 and run BFS (or DFS) from $s$; each newly discovered neighbour gets the <b>opposite</b> team of the node that discovered it. If an edge connects two wrestlers of the same team, report "no grouping exists".</li>
+<li>Otherwise return $T_1$ = colour 1, $T_2$ = colour 2.</li>
+</ol>
+<p><i>Correct:</i> enemies must be on different teams, so within a connected component, choosing one wrestler's team <b>forces</b> everyone else's team (alternating along paths). The traversal assigns exactly these forced teams, so if it finds two enemies with the same team, every valid assignment would too (there's an odd cycle): none exists. If not, every edge crosses the teams, so teams are conflict-free, and every wrestler has an edge, so each has an enemy on the other team. Components are independent, so coloring each separately is fine.</p>
+<p><i>Complexity:</i> on average 4 claims per wrestler, so $|E|\le4|G|$. Building the list is $\Theta(|G|+|E|)$, the degree check $\Theta(|G|)$, BFS over all components $\Theta(|G|+|E|)$. Total $\Theta(|G|+4|G|)=\Theta(|G|)$.</p>
+<p><b>P4.3</b> Adjacency list: BFS visits all neighbours of each node, $\Theta(\deg)$ per node, $\Theta(|G|+|E|)=\Theta(|G|)$ total, and memory $\Theta(|G|)$. With an adjacency matrix, building it and scanning each row costs $\Theta(|G|^2)$ even though there are only about $4|G|$ edges.</p>
+</div></details>
+</section>
+<section id="exam3" hidden>
+<h1>Mock exam 3</h1>
+<p class="lead">Try-out final 3. Last one: do this as a full dress rehearsal on Saturday morning.</p>
+<div class="timer" data-timer><b>2:30:00</b><button>Start 2:30 timer</button><button>Reset</button></div>
+
+<div class="prob"><h3>Problem 1</h3>
+<pre class="algo">Algorithm Sort(L[0...N)):
+1: for i := 0 upto N − 1 (excluding N − 1) do
+2:   for j := 0 upto N − 1 − i (excluding N − 1 − i) do
+3:     if L[j] ≥ L[j + 1] then
+4:       Exchange L[j] and L[j + 1].
+5:     end if
+6:   end for
+7: end for</pre>
+<p><b>P1.1</b> Correct? Invariants + bound functions, or a fix.<br><b>P1.2</b> Stable? If not, fix.<br><b>P1.3</b> Worst-case running time? Optimal?<br><b>P1.4</b> Worst-case memory?</p></div>
+<div data-viz="sort" data-alg="examBubble" data-vals="3, 1, 2, 3, 1, 2" data-title="Check your trace: this exam's algorithm"></div>
+<details class="sol"><summary>Solution P1.1</summary><div>
+<p><b>Yes, it sorts:</b> it's bubble sort. Each round $i$ carries a largest value of $L[0,N-i)$ to position $N-1-i$.</p>
+<p><b>Outer invariant</b> (line 1): $L$ holds the original values; $L[N-i,N)$ is sorted and holds the $i$ largest values; every value in $L[0,N-i)$ is ≤ every value in $L[N-i,N)$.</p>
+<p>Picture: <code>[ all ≤ the tail | i largest, sorted ]</code> split at $N-i$.</p>
+<p><b>Outer bound function:</b> $N-1-i$.</p>
+<p><b>Inner invariant</b> (line 2): the outer invariant holds; $0\le j\le N-1-i$; $L[j]$ is a maximum of $L[0,j]$ (≥ every value before it).</p>
+<p><b>Inner bound function:</b> $N-1-i-j$.</p>
+<p><b>Maintenance of the inner invariant:</b> line 3–4 make $L[j+1]=\max(L[j],L[j+1])$, and $L[j]$ was ≥ everything in $L[0,j)$, so $L[j+1]$ is a maximum of $L[0,j+1]$.</p>
+<p><b>Why it sorts:</b> when the inner loop ends, $j=N-1-i$, so $L[N-1-i]$ is a maximum of $L[0,N-i)$ and it's ≤ the tail (outer invariant): the sorted tail grows by one. When the outer loop ends, $i=N-1$: $L[1,N)$ is sorted with the $N-1$ largest values and $L[0]$ is ≤ all of them, so $L$ is sorted.</p>
+</div></details>
+<details class="sol"><summary>Solution P1.2</summary><div>
+<p><b>Not stable.</b> Line 3 uses ≥, so equal neighbours are exchanged. Counterexample: $[1_a,1_b]$: $1_a\ge1_b$ → exchange → $[1_b,1_a]$.</p>
+<p><b>Fix:</b> use strict &gt; on line 3. Then values only move by exchanging <i>neighbours</i>, and only when the left one is strictly larger, so two equal values are never exchanged and nothing jumps over an equal value: their relative order is preserved. (Correctness is unchanged: the inner invariant only needs $L[j+1]$ to become a maximum, and with &gt; on a tie we keep $L[j+1]$, which is equally a maximum.)</p>
+</div></details>
+<details class="sol"><summary>Solution P1.3 and P1.4</summary><div>
+<p><b>Runtime:</b> round $i$ does $N-1-i$ comparisons: $\sum_{i=0}^{N-2}(N-1-i)=\frac{N(N-1)}{2}=\Theta(N^2)$, in every case (no early exit). <b>Not optimal</b>: the comparison-sort lower bound is $\Omega(N\log N)$, reached by MergeSort.</p>
+<p><b>Memory:</b> $\Theta(1)$: in place, $i$, $j$ and one temporary.</p>
+</div></details>
+
+<div class="prob"><h3>Problem 2</h3>
+<p>$L=[10,80,41,9,19,77,76,35,50,37]$, $h(x)=(2x+3)\bmod10$.</p>
+<p><b>P2.1</b> 10-entry table, separate chaining: draw the table after adding $L$ in sequence.<br><b>P2.2</b> 10-entry table, linear probing: same.<br><b>P2.3</b> A table of length 26 for a small set of English words, $h(w)$ = index of the first letter. Argue why this is a bad design.<br><b>P2.4</b> A dictionary for 256-bit integers, all powers of two. Table size, hash function, collision handling? Explain.</p></div>
+<details class="sol"><summary>Solution P2.1 and P2.2</summary><div>
+<p>Hash values: 10→3, 80→3, 41→5, 9→1, 19→1, 77→7, 76→5, 35→3, 50→3, 37→7.</p>
+<p><b>Chaining:</b> <code>1: [9, 19] · 3: [10, 80, 35, 50] · 5: [41, 76] · 7: [77, 37]</code>, slots 0, 2, 4, 6, 8, 9 empty.</p>
+<p><b>Linear probing</b> (showing where each probe went): 10→3; 80→3✗→4; 41→5; 9→1; 19→1✗→2; 77→7; 76→5✗→6; 35→3✗4✗5✗6✗7✗→8; 50→3✗…8✗→9; 37→7✗8✗9✗→0 (wraps).</p>
+<p>Final: <code>[37, 9, 19, 10, 80, 41, 76, 77, 35, 50]</code> (index 0 to 9). The table is now full ($\alpha=1$).</p>
+<p><b>Bonus observation</b> worth a line: $2x+3$ is always odd, so $h$ only produces 1, 3, 5, 7, 9. Half the table can never be a home slot. A prime table size (or a multiplier coprime to $M$) avoids this.</p>
+<div data-viz="hash" data-title="Replay: switch between chaining and probing"></div>
+</div></details>
+<details class="sol"><summary>Solution P2.3</summary><div>
+<ul>
+<li>First letters of English words are <b>very unevenly distributed</b> (many words start with s, c, p, a, t; very few with q, x, z, y), so some slots get long chains/clusters while others stay empty: lookups are far from $O(1)$.</li>
+<li>It uses only <b>one character</b> of the key: words sharing a first letter ("do", "dog", "door", "does") always collide, and related words, which tend to be stored together, collide most.</li>
+<li>It can only ever produce <b>26 values</b>: growing the table to reduce collisions is impossible.</li>
+</ul>
+<p>A good hash uses all characters, e.g. $h(w)=\left(\sum_k w_k\cdot31^k\right)\bmod M$ with prime $M$.</p>
+</div></details>
+<details class="sol"><summary>Solution P2.4</summary><div>
+<p><b>Observation:</b> a 256-bit power of two is $2^e$ with $0\le e\le255$: there are only <b>256 possible keys</b>.</p>
+<p><b>Design:</b> table size 256, hash function $h(x)=\log_2 x=e$ (the position of the single 1-bit; count trailing zeros, $O(1)$ on fixed-width hardware, or $O(\text{number of machine words})$, a constant for 256 bits). Every possible key has its own slot, so <b>there are no collisions</b> and no collision strategy is needed. Each slot stores the associated value (or a present/absent flag for a set). Search, add, remove: worst case $O(1)$.</p>
+<p><b>Why not $x\bmod M$:</b> with $M$ a power of two, every $2^e\ge M$ is a multiple of $M$, so they'd all hash to slot 0. Even with other $M$, powers of two produce few distinct residues. If memory for 256 slots were somehow too much, use $h(x)=e\bmod M$ with prime $M$ and chaining.</p>
+</div></details>
+
+<div class="prob"><h3>Problem 3</h3>
+<p>$N$ events, each a pair (start-time, end-time), integer times. Build a representation $R$ (it may discard the individual events) to find the <b>next gap</b>: given $t$, the first $t'\ge t$ that no event includes.</p>
+<p><b>P3.1</b> Describe $R$ so that the next gap is found in $O(\log N)$.<br><b>P3.2</b> Compute $R$ in $O(N\log N)$; argue correctness and complexity.<br><b>P3.3</b> Find the next gap using $R$; argue correctness and $O(\log N)$.</p></div>
+<details class="sol"><summary>Solution P3</summary><div>
+<p>Assume an event $(s,e)$ covers the integer times $s,s+1,\dots,e$ (say so on the exam).</p>
+<p><b>P3.1 Representation $R$:</b> the <b>union</b> of all events as a sorted array of disjoint, non-touching intervals $[s_0,e_0],[s_1,e_1],\dots$ with $e_k+1&lt;s_{k+1}$. So every time between two stored intervals is a gap, and every time inside one is busy.</p>
+<p><b>P3.2 Building $R$:</b></p>
+<ol>
+<li>Sort the events by start time: $O(N\log N)$.</li>
+<li>Scan once with a current interval $[cs,ce]$ = the first event. For each next event $(s,e)$: if $s\le ce+1$ (overlaps or touches), extend: $ce:=\max(ce,e)$. Otherwise append $[cs,ce]$ to $R$ and start a new current interval $[s,e]$. Append the last one. $O(N)$.</li>
+</ol>
+<p><i>Correct:</i> invariant of the scan: $R$ + current interval is exactly the union of the events seen so far, as disjoint non-touching intervals sorted by start, and every later event starts at or after $cs$ (sorted). So a later event can only overlap/touch the <i>current</i> interval, never an earlier one in $R$: closing the current interval when a gap appears is safe. Total $O(N\log N)$.</p>
+<p><b>P3.3 Query NextGap($t$):</b> binary search in $R$ for the last interval with $s_k\le t$ (UpperBound on the starts, minus 1).</p>
+<ul>
+<li>No such interval, or $e_k&lt;t$: no event covers $t$, return $t$.</li>
+<li>Otherwise $s_k\le t\le e_k$: everything up to $e_k$ is covered, and $e_k+1$ is free because the next interval starts at $s_{k+1}&gt;e_k+1$. Return $e_k+1$.</li>
+</ul>
+<p><i>Correct:</i> the intervals are disjoint and sorted, so the only interval that can contain $t$ is the last one starting at or before $t$. <i>Complexity:</i> one binary search, $O(\log N)$ ($R$ has at most $N$ intervals).</p>
+<p><b>Numbers:</b> events (1,3), (2,5), (6,7), (10,12) → $R=[1,7],[10,12]$ ((6,7) touches 5, so it merges). NextGap(4) = 8. NextGap(9) = 9. NextGap(11) = 13.</p>
+</div></details>
+
+<div class="prob"><h3>Problem 4</h3>
+<p>A social network knows, for every pair of friends, how long it takes them to exchange a piece of gossip. We want to inform the one person from whom gossip spreads fastest through the whole network.</p>
+<p><b>P4.1</b> Model it.<br><b>P4.2</b> Algorithm FindCentralPerson; why correct, what complexity?<br><b>P4.3</b> Representation and why? Complexity with the other one?</p></div>
+<details class="sol"><summary>Solution P4</summary><div>
+<p><b>P4.1</b> Nodes: people. Edges: an <b>undirected</b> edge $\{u,v\}$ for each friendship (gossip flows both ways; if the times differ per direction, use two directed edges). Weights: the gossip time between $u$ and $v$, positive. Gossip spreads along all paths at once, so person $x$ hears it from source $s$ at time dist$(s,x)$, the shortest-path distance. The whole network knows at time $\max_x$ dist$(s,x)$, the <b>eccentricity</b> of $s$. Problem: find the node with the <b>minimum eccentricity</b> (the graph's center).</p>
+<p><b>P4.2</b> FindCentralPerson:</p>
+<pre class="algo">1: best, who := ∞, none.
+2: for each person s do
+3:   run Dijkstra from s.            // all dist(s, x)
+4:   ecc := max over x of dist(s, x).
+5:   if ecc &lt; best then best, who := ecc, s.
+6: end for
+7: return who.</pre>
+<p><i>Correct:</i> Dijkstra computes exact shortest-path distances because all weights are non-negative; line 4 is therefore exactly the time everyone has heard the gossip when starting at $s$; the loop keeps the invariant "who has the smallest eccentricity among the people checked so far", so at the end it's the overall minimum. (If the network is disconnected every eccentricity is ∞: report that no single person reaches everyone.)</p>
+<p><i>Complexity:</i> $|N|$ runs of Dijkstra, each $O(|N|\log|N|+|E|)$, plus $O(|N|)$ per run for the max: $O(|N|(|N|\log|N|+|E|))$.</p>
+<p><b>P4.3</b> Adjacency list: Dijkstra relaxes the outgoing edges of each node once, $\Theta(\deg)$ per node, giving the bound above. With an adjacency matrix, each node's neighbours cost $\Theta(|N|)$ to find, so one Dijkstra is $\Theta(|N|^2)$ (using a simple array instead of a heap) and the total is $\Theta(|N|^3)$. That's only competitive for dense networks where $|E|=\Theta(|N|^2)$; social networks are sparse.</p>
+</div></details>
+</section>
+<section id="practice" hidden>
+<h1>Practice bank</h1>
+<p class="lead">Original problems in the style of each exam problem, all with fresh numbers. Every answer is revealed one step at a time: write your answer to each step on paper before you press the button. When you can do a whole problem without opening a step, you're ready for that problem type.</p>
+
+<h2>Problem 1 type: analyse a sort</h2>
+<div class="prob"><h3>1a. A sort with a bug</h3>
+<pre class="algo">Algorithm Sort(L[0...N)):
+1: for i := 0 upto N − 1 (excluding N − 1) do
+2:   for j := 0 upto N − 2 − i (excluding N − 2 − i) do
+3:     if L[j] &gt; L[j + 1] then Exchange L[j] and L[j + 1].</pre></div>
+<div class="walk"><h4>does it sort?</h4>
+<div class="st"><p>Trace it on $[2,1]$ ($N=2$). How many times does the inner loop run?</p><div class="an">$i=0$: $j$ goes from 0 up to $N-2-0=0$, excluding 0: zero times. Nothing happens, it returns $[2,1]$. Not sorted.</div></div>
+<div class="st"><p>Compare with a correct bubble sort. What's the bug?</p><div class="an">A correct inner loop compares pairs $(j,j+1)$ for $j$ up to $N-2-i$ <i>inclusive</i>, i.e. "excluding $N-1-i$". This one stops one pair early, so the last pair of each round is never compared.</div></div>
+<div class="st"><p>Write the answer the way the exam wants it.</p><div class="an">"No. Counterexample: $L=[2,1]$: the inner loop never runs and $L$ is returned unsorted. Fix: change line 2's bound to <code>N − 1 − i (excluding N − 1 − i)</code>. Then it's bubble sort, with invariants: outer: $L[N-i,N)$ is sorted and holds the $i$ largest values, the rest are ≤; inner: $L[j]$ is a max of $L[0,j]$."</div></div>
+<div class="st"><p>After the fix: stable? Runtime? Memory?</p><div class="an">Stable: only neighbours swap, and only when strictly greater. $\Theta(N^2)$, not optimal. $\Theta(1)$.</div></div>
+</div>
+
+<div class="prob"><h3>1b. A selection sort that shifts</h3>
+<pre class="algo">Algorithm Sort(L[0...N)):
+1: for i := 0 upto N (excluding N) do
+2:   m := i.
+3:   for j := i + 1 upto N (excluding N) do
+4:     if L[j] &lt; L[m] then m := j.
+5:   x := L[m].
+6:   Move L[i...m) one position to the right.
+7:   L[i] := x.</pre></div>
+<div class="walk"><h4>full P1 analysis</h4>
+<div class="st"><p>Trace on $[3,1,2]$. List after each round.</p><div class="an">$i=0$: min is 1 at $m=1$; shift $[3]$ right, put 1 first → $[1,3,2]$. $i=1$: min of $[3,2]$ is 2 at $m=2$; shift $[3]$ right → $[1,2,3]$. $i=2$: nothing to do.</div></div>
+<div class="st"><p>Outer and inner invariants, with bound functions.</p><div class="an">Outer: $L$ holds the original values; $L[0,i)$ is sorted and holds the $i$ smallest; everything in $L[i,N)$ is ≥ them. Bound $N-i$. Inner: outer invariant; $i&lt;j\le N$; $L[m]$ is the <b>first</b> minimum of $L[i,j)$. Bound $N-j$.</div></div>
+<div class="st"><p>Stable? Test $[2_a,2_b,1]$ and explain.</p><div class="an">$i=0$: $m=2$; shift $[2_a,2_b]$ right → $[1,2_a,2_b]$. $i=1$: $2_b&lt;2_a$? no, $m=1$: nothing moves. Result $[1,2_a,2_b]$. Stable in general: strict &lt; picks the <i>first</i> minimum, and shifting keeps the order of everything it moves, so no value ever jumps over an equal one.</div></div>
+<div class="st"><p>Worst-case runtime and memory?</p><div class="an">Comparisons $\sum(N-1-i)=\Theta(N^2)$; shifting moves at most $N$ values per round, $O(N^2)$ total. $\Theta(N^2)$, not optimal. Memory $\Theta(1)$ (the shift is done in place, right to left).</div></div>
+</div>
+
+<h2>Problem 2 type: draw the structure</h2>
+<div class="prob"><h3>2a. Insert 60, 20, 70, 10, 30, 80, 25</h3><p>Draw (a) the max-heap, (b) the min-heap, (c) the BST, (d) the LLRB. Show the step where each structure changes shape.</p></div>
+<div class="walk"><h4>check each structure</h4>
+<div class="st"><p>(a) Max-heap: array and tree?</p><div class="an">$[80,30,70,10,20,60,25]$, <code>80 (30 (10 20) 70 (60 25))</code>. Key moments: 70 swims over 60; 30 swims over 20; 80 swims over 60, then over 70.</div></div>
+<div class="st"><p>(b) Min-heap?</p><div class="an">$[10,20,25,60,30,80,70]$, <code>10 (20 (60 30) 25 (80 70))</code>.</div></div>
+<div class="st"><p>(c) BST?</p><div class="an"><code>60 (20 (10 30 (25 *)) 70 (* 80))</code>.</div></div>
+<div class="st"><p>(d) LLRB?</p><div class="an"><code>60 (20ʳ (10 30 (25ʳ *)) 80 (70ʳ *))</code>. Check: every root-to-null path has 2 black nodes; all reds are left children; no red has a red child.</div></div>
+</div>
+<div data-viz="heap" data-vals="60, 20, 70, 10, 30, 80, 25" data-title="Replay (a)/(b)"></div>
+<div data-viz="bst" data-vals="60, 20, 70, 10, 30, 80, 25" data-title="Replay (c)/(d)"></div>
+
+<div class="prob"><h3>2b. $h(x)=(3x+1)\bmod 7$, $M=7$: insert 5, 12, 19, 2, 9, 16</h3><p>Draw the chaining table and the linear-probing table. Then comment on the hash function for these keys.</p></div>
+<div class="walk"><h4>tables and critique</h4>
+<div class="st"><p>Hash values?</p><div class="an">5→16→2, 12→37→2, 19→58→2, 2→7→0, 9→28→0, 16→49→0. Only two slots ever used!</div></div>
+<div class="st"><p>Chaining and probing tables?</p><div class="an">Chaining: 0: 2 → 9 → 16, 2: 5 → 12 → 19, rest empty. Probing: 5→2, 12→3, 19→4, 2→0, 9→1, 16→0,1,2,3,4 taken → 5. <code>[2, 9, 5, 12, 19, 16, ·]</code>.</div></div>
+<div class="st"><p>Why do they collide so much?</p><div class="an">The keys come in steps of 7: $5,12,19$ and $2,9,16$. If $x$ and $x+7$ differ by $M$, then $3x+1$ and $3x+22$ differ by $21$, a multiple of 7: same slot. Keys in an arithmetic progression whose step shares a factor with $M$ all pile up. A different (larger, prime, not dividing the step) $M$ spreads them out.</div></div>
+</div>
+
+<h2>Problem 3 type: design an algorithm</h2>
+<div class="prob"><h3>3a. First missing number in $O(\log N)$</h3><p>$L$ is sorted, distinct, non-negative integers, e.g. $[0,1,2,3,5,6,9]$. Find the smallest non-negative integer not in $L$.</p></div>
+<div class="walk"><h4>find the monotone question</h4>
+<div class="st"><p>Write $L[i]$ next to $i$ for the example. What pattern do you see?</p><div class="an">$i$: 0 1 2 3 4 5 6, $L[i]$: 0 1 2 3 5 6 9. $L[i]=i$ up to $i=3$, then $L[i]&gt;i$ forever after.</div></div>
+<div class="st"><p>Why is "$L[i]\ne i$?" monotone in general?</p><div class="an">Distinct sorted integers: $L[i+1]\ge L[i]+1$. So once $L[i]&gt;i$, then $L[i+1]\ge L[i]+1&gt;i+1$. It flips once from "no" to "yes".</div></div>
+<div class="st"><p>Algorithm and answer for the example?</p><div class="an">LowerBound skeleton with test "$L[\text{mid}]=\text{mid}$ → begin := mid+1, else end := mid". Returns the first $i$ with $L[i]\ne i$, which is the missing number: 4. (If none, it returns $|L|$, also right: $[0,1,2]$ → 3.) $\Theta(\log N)$.</div></div>
+</div>
+
+<div class="prob"><h3>3b. Running median</h3><p>Numbers arrive one at a time. After each, report the median of everything so far, in $O(\log N)$ per number.</p></div>
+<div class="walk"><h4>two heaps</h4>
+<div class="st"><p>What do you need to look at quickly to know the median?</p><div class="an">The largest of the smaller half and the smallest of the larger half.</div></div>
+<div class="st"><p>Which structures give those in $\Theta(1)$?</p><div class="an">A <b>max</b>-heap for the smaller half and a <b>min</b>-heap for the larger half. The median is a top of one of them.</div></div>
+<div class="st"><p>How do you insert a new number and keep the halves balanced?</p><div class="an">If it's ≤ the max-heap's top, add it there, else to the min-heap. If one heap now has 2 more than the other, move its top to the other heap. Each step is a constant number of heap operations: $O(\log N)$.</div></div>
+<div class="st"><p>Invariant to state for correctness?</p><div class="an">Every value in the max-heap ≤ every value in the min-heap, and their sizes differ by at most 1. Then the median is the top of the bigger heap (or either top when equal, depending on the definition).</div></div>
+</div>
+
+<div class="prob"><h3>3c. Merge $k$ sorted lists ($N$ values total) in $O(N\log k)$</h3></div>
+<div class="walk"><h4>heap of fronts</h4>
+<div class="st"><p>Merging two lists compares two fronts. With $k$ lists, what do you need each step?</p><div class="an">The smallest of the $k$ fronts.</div></div>
+<div class="st"><p>Algorithm and cost?</p><div class="an">Min-heap of (value, list id) holding each list's front. Repeat $N$ times: DelMin, output it, add the next value from that list. The heap never holds more than $k$ items: $O(\log k)$ per value, $O(N\log k)$ total. (Pairwise merging in rounds, like MergeSort's levels, also gives $O(N\log k)$.)</div></div>
+</div>
+
+<h2>Problem 4 type: graph modelling</h2>
+<div class="prob"><h3>4a. Grid islands</h3><p>An $m\times n$ map of land and water cells. Count the islands (groups of land cells connected up/down/left/right) in $O(mn)$.</p></div>
+<div class="walk"><h4>model, algorithm, representation</h4>
+<div class="st"><p>Model it.</p><div class="an">Nodes: land cells. Undirected edges between land cells that share a side. No weights. Problem: count the connected components.</div></div>
+<div class="st"><p>Algorithm, correctness, cost.</p><div class="an">For each unmarked land cell: count++, DFS from it marking every land cell it reaches. Each DFS marks exactly one component, so the count is the number of components. $\le mn$ nodes and $\le 4mn$ edges: $O(mn)$.</div></div>
+<div class="st"><p>Representation?</p><div class="an">Implicit adjacency list: compute a cell's ≤ 4 neighbours on the fly from its coordinates, $O(1)$ each. A matrix would have $(mn)^2$ entries: $O((mn)^2)$ just to scan.</div></div>
+</div>
+
+<div class="prob"><h3>4b. Unlocking levels</h3><p>A game has $N$ levels. Some levels must be finished before others unlock ($P$ such rules). Decide whether all levels can be finished, and if so give a valid order.</p></div>
+<div class="walk"><h4>model, algorithm, representation</h4>
+<div class="st"><p>Model it.</p><div class="an">Nodes: levels. Directed edge $u\to v$ if $u$ must be finished before $v$. No weights. Problem: is the graph a DAG? If yes, give a topological order.</div></div>
+<div class="st"><p>Algorithm and why it's correct.</p><div class="an">DFS from every unvisited node. If DFS finds an edge to a node still on the call stack (a back edge), there's a cycle: those levels block each other, impossible. Otherwise output the nodes in reverse finishing order: when a level finishes, all levels it unlocks have already finished, so reversing puts it before them.</div></div>
+<div class="st"><p>Cost and representation.</p><div class="an">Adjacency list: $\Theta(N+P)$. Matrix: $\Theta(N^2)$.</div></div>
+</div>
+
+<div class="prob"><h3>4c. Currency loops</h3><p>Exchange rates $r(a,b)$ between currencies. Is there a loop of trades that ends with more money than you started with?</p></div>
+<div class="walk"><h4>weight transformation</h4>
+<div class="st"><p>A loop of trades multiplies your money by $r_1r_2\cdots r_k$. When is it profitable? Turn that into a sum.</p><div class="an">Profitable if $\prod r_i&gt;1$, i.e. $\sum\log r_i&gt;0$, i.e. $\sum(-\log r_i)&lt;0$.</div></div>
+<div class="st"><p>So what graph problem is it?</p><div class="an">Directed graph, currencies as nodes, edge $a\to b$ with weight $-\log r(a,b)$. A profitable loop is a <b>negative cycle</b>.</div></div>
+<div class="st"><p>Algorithm? Why not Dijkstra?</p><div class="an">Weights can be negative, so Dijkstra is invalid. Bellman-Ford: $|N|-1$ rounds of relaxing all edges; if a $|N|$-th round still improves something, there's a negative cycle. $O(|N||E|)$.</div></div>
+</div>
+</section>
+<section id="refsheet" hidden>
+<h1>The reference sheet</h1>
+<p class="lead">This is what the exam staples to the back, so you don't need it in your two pages of notes. Use it (and only it) when you do the mock exams. Spend your own notes on templates, invariants and traps instead: lesson 12 is a good start.</p>
+<div class="cols">
+<div class="panel"><b>Logs</b><br>$a^b=c\Rightarrow\log_a c=b$; $\log_a a=1$, $\log_a1=0$; $a^{\log_a n}=n$; $\log_a(nm)=\log_a n+\log_a m$; $\log_a\frac nm=\log_a n-\log_a m$; $\log_a(n^b)=b\log_a n$; $\log_a n=\frac{\log_b n}{\log_b a}$.</div>
+<div class="panel"><b>Sums and products</b><br>Gauss $\sum_{i=0}^n i=\frac{n(n+1)}2$. Geometric $\sum_{i=0}^n ac^i=a\frac{c^{n+1}-1}{c-1}$; $c&lt;1$: $\sum_{i\ge0}ac^i=\frac a{1-c}$. $\sum_{i=0}^n2^i=2^{n+1}-1$, $\sum_{i=0}^n(\frac12)^i=2-(\frac12)^n$, $\sum_{i\ge0}(\frac12)^i=2$. $a!=\prod_{i=1}^a i$.</div>
+<div class="panel"><b>Master Theorem</b> for $T(N)=aT(N/b)+f(N)$: (1) $f=O(N^{\log_b a-\epsilon})\Rightarrow\Theta(N^{\log_b a})$; (2) $f=\Theta(N^{\log_b a}\log^kN)\Rightarrow\Theta(N^{\log_b a}\log^{k+1}N)$; (3) $f=\Omega(N^{\log_b a+\epsilon})$ and $af(N/b)\le cf(N)$, $c&lt;1$ $\Rightarrow\Theta(f(N))$.</div>
+</div>
+<table>
+<tr><th>Data structure</th><th>Queue</th><th>Stack</th><th>Deque</th><th>Random access</th><th>Memory ($M$ values of size $T$)</th></tr>
+<tr><td>Ring buffer</td><td>Θ(1)</td><td>Θ(1)</td><td>Θ(1)</td><td>Θ(1)</td><td>always $NT$</td></tr>
+<tr><td>Singly linked list</td><td>Θ(1)</td><td>Θ(1)</td><td></td><td></td><td>$T+P$ per value</td></tr>
+<tr><td>Doubly linked list</td><td>Θ(1)</td><td>Θ(1)</td><td>Θ(1)</td><td></td><td>$T+2P$ per value</td></tr>
+<tr><td>Dynamic array</td><td></td><td>Θ(1) amortized</td><td></td><td>Θ(1)</td><td>≤ $2TM$ (+$3TM$ in resize)</td></tr>
+</table>
+<table>
+<tr><th>Sort</th><th>Comparisons</th><th>Changes</th><th>Memory</th><th>Stable (per sheet)</th></tr>
+<tr><td>SelectionSort</td><td>Θ(N²)</td><td>O(N)</td><td>Θ(1)</td><td>yes*</td></tr>
+<tr><td>InsertionSort</td><td>O(N²)</td><td>O(N²)</td><td>Θ(1)</td><td>yes</td></tr>
+<tr><td>MergeSort</td><td>Θ(N log N)</td><td>Θ(N log N)</td><td>Θ(N)</td><td>yes</td></tr>
+<tr><td>QuickSort</td><td>Θ(N log N) exp.</td><td>Θ(N log N) exp.</td><td>Θ(log N) exp.</td><td>no</td></tr>
+<tr><td>HeapSort</td><td>Θ(N log N)</td><td>Θ(N log N)</td><td>1</td><td>no</td></tr>
+</table>
+<p class="ds">* Only true for a shifting (not swapping) selection sort. See lesson 5.</p>
+<table>
+<tr><th>Dictionary / set</th><th>Search</th><th>Add, remove</th><th>Ordered</th></tr>
+<tr><td>List, dynamic array</td><td>O(N)</td><td>Θ(N)</td><td>no</td></tr>
+<tr><td>Ordered dynamic array</td><td>O(log N)</td><td>O(N)</td><td>yes</td></tr>
+<tr><td>BST</td><td colspan="2">O(log N) expected</td><td>yes</td></tr>
+<tr><td>Balanced BST (red-black)</td><td colspan="2">O(log N)</td><td>yes</td></tr>
+<tr><td>Hash table, chaining</td><td colspan="2">O(1 + α) expected</td><td>no</td></tr>
+<tr><td>Hash table, linear probing</td><td colspan="2">O(1/(1−α)) or O((1/α) ln(1/(1−α))) expected</td><td>no</td></tr>
+</table>
+<table>
+<tr><th>Graph algorithm</th><th>Solves</th><th>Cost</th></tr>
+<tr><td>DFS</td><td>undirected: components, two-colorability; directed: cycles, topological order, SCCs</td><td>Θ(|N|+|E|)</td></tr>
+<tr><td>BFS</td><td>single-source shortest paths without weights</td><td>Θ(|N|+|E|)</td></tr>
+<tr><td>Transitive closure</td><td>who reaches whom</td><td>Θ(|N|(|N|+|E|))</td></tr>
+<tr><td>Kruskal</td><td>MST (undirected)</td><td>O(|E| log |N|)</td></tr>
+<tr><td>Prim</td><td>MST (undirected)</td><td>O(|N| log |N| + |E|)</td></tr>
+<tr><td>Dijkstra</td><td>SSSP (directed)</td><td>O(|N| log |N| + |E|)</td></tr>
+<tr><td>Bellman-Ford</td><td>SSSP (directed)</td><td>O(|N||E|)</td></tr>
+</table>
+<p>Also on the sheet: max-heap gives max in Θ(1), add and remove-max in Θ(log N). MergeSort uses Merge (variants do set operations). QuickSort uses Partition (also used by Select).</p>
+</section>
+</main>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script src="algos.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
