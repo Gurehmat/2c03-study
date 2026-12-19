@@ -372,12 +372,32 @@ $\log(n!)=\Theta(n\log n)$</div>
 <div class="trap">$\sqrt{n^4}$ is $n^2$, not $n^{1.5}$. $-\ln(1/n)=\ln n$ (the minus cancels the reciprocal). $\frac{n}{\log_n 12}=\frac{n\log_2 n}{\log_2 12}$ (flip the log base), which is $\Theta(n\log n)$, not $\Theta(n)$. Read every sign and exponent twice.</div>
 
 <h2>Step 5: best, worst, expected, and memory</h2>
-<p>A complexity is always <b>about a case</b>. LinearSearch for $v$: best case $\Theta(1)$ ($v$ is first), worst case $\Theta(N)$ ($v$ absent). QuickSort: worst $\Theta(N^2)$, expected $\Theta(N\log N)$. On the exam, if asked for "worst-case", give the bound for the worst input and say what that input looks like.</p>
-<p><b>Memory complexity</b> counts extra memory: local variables, new arrays, and <b>recursion depth</b> (each call that hasn't returned yet keeps its variables on the call stack). A loop with a few counters is $\Theta(1)$. A recursion $N$ levels deep is $\Theta(N)$ even if each call uses constant memory.</p>
+<p>A complexity is always <b>about a case</b>. Take LinearSearch: check $L[0]$, then $L[1]$, then $L[2]$… until you find $v$.</p>
+<ul>
+<li><b>Best case</b>: $v$ is the very first value. 1 check: $\Theta(1)$.</li>
+<li><b>Worst case</b>: $v$ isn't in the list at all. You check all $N$ values: $\Theta(N)$.</li>
+<li><b>Expected case</b>: the average. Some algorithms you'll meet later (QuickSort) are usually fast, $\Theta(N\log N)$, but have a rare bad input that makes them $\Theta(N^2)$. Then "expected" and "worst" differ.</li>
+</ul>
+<p>On the exam, if asked for "worst-case", give the bound for the worst input and say what that input looks like ("when $v$ is not in $L$").</p>
+
+<h3>Memory</h3>
+<p><b>Memory complexity</b> counts <b>extra</b> memory: memory the algorithm creates while it runs. The input list itself doesn't count. Ask two questions:</p>
+<ol>
+<li><b>Does it create something that grows with $N$?</b> A new array of size $N$ is $\Theta(N)$. A few variables like <code>i</code> and <code>c</code> are $\Theta(1)$, no matter how long the list is.</li>
+<li><b>Does it call itself (recursion)? How deep?</b> When a function calls itself, the first call has to wait for the second to finish, which waits for the third… Every waiting call keeps its own variables in memory (on the "call stack"). So if the calls go $N$ deep, that's $\Theta(N)$ memory, even if each call only has one variable.</li>
+</ol>
+
 <div class="walk"><h4>memory</h4>
-<div class="st"><p>MergeSort makes a new result array in each Merge. Memory?</p><div class="an">$\Theta(N)$: the merge buffer. (The recursion is only $\log N$ deep, which is smaller.)</div></div>
-<div class="st"><p>A recursive function calls itself once on a list one shorter. Memory?</p><div class="an">$\Theta(N)$: $N$ nested calls are waiting at the deepest point.</div></div>
-<div class="st"><p>Binary search written with a while loop. Memory?</p><div class="an">$\Theta(1)$: just begin, end, mid. (The recursive version would be $\Theta(\log N)$.)</div></div>
+<div class="st"><p>Count (top of this lesson) only uses <code>i</code> and <code>c</code>. Memory, for a list of 10 values? Of a million?</p><div class="an">Two numbers either way: $\Theta(1)$. Nothing grows with $N$.</div></div>
+<div class="st"><p>This algorithm makes a reversed copy of $L$:</p><pre class="algo">R := a new array of size |L|.
+for i := 0 upto |L| (excluding |L|) do
+  R[i] := L[|L| − 1 − i].
+return R.</pre><p>Memory?</p><div class="an">$\Theta(N)$: the new array R has $N$ slots. (The loop variable is just $\Theta(1)$ on top.)</div></div>
+<div class="st"><p>This one counts down by calling itself:</p><pre class="algo">CountDown(n):
+  if n &gt; 0 then
+    print n.
+    CountDown(n − 1).</pre><p>Each call only stores <code>n</code>. Memory for CountDown(1000)?</p><div class="an">CountDown(1000) waits for CountDown(999), which waits for 998, … down to 0. At the deepest point 1001 calls are waiting, each holding its own <code>n</code>. So $\Theta(N)$, not $\Theta(1)$. Recursion depth counts.</div></div>
+<div class="st"><p>Same idea, but each call halves: <code>Half(n): if n &gt; 1 then Half(n div 2)</code>. How deep for $n=1024$? Memory?</p><div class="an">1024 → 512 → 256 → … → 1: about 10 calls deep, which is $\log_2 1024$. Memory $\Theta(\log N)$. (You'll see this again with binary search in lesson 4: the loop version is $\Theta(1)$, the recursive version $\Theta(\log N)$.)</div></div>
 </div>
 
 <h2>Check yourself</h2>
@@ -473,6 +493,10 @@ Post: returns X^Y.</pre>
 <h2>Sort algorithms: two loops, two invariants</h2>
 <p>This is exactly Problem 1. For a nested loop you give <b>one invariant per loop</b>, and the inner one <b>includes the outer one</b> plus what the inner loop is building. Always also say "$L$ holds the same values as the original" (we only swap, never lose values). Draw the picture: graders like the visual invariant.</p>
 
+<div class="tip"><b>The three basic sorts in one line each</b> (lesson 5 goes deeper, and has a visualizer):<br>
+<b>Selection sort:</b> find the smallest value in the unsorted part, put it at the front, repeat. On $[3,1,2]$: pick 1 → $[1,3,2]$, then pick 2 → $[1,2,3]$.<br>
+<b>Bubble sort:</b> walk left to right swapping neighbours that are out of order; the biggest value "bubbles" to the end each pass. $[3,1,2]$ → $[1,3,2]$ → $[1,2,3]$.<br>
+<b>Insertion sort:</b> take the next value and slide it left until it's in place, like sorting cards in your hand.</div>
 <h3>Selection-style (smallest values collect at the front)</h3>
 <p><b>Outer</b> (over $i$): $L$ is a permutation of the input; $L[0,i)$ is sorted and holds the $i$ smallest values; every value in $L[i,N)$ is ≥ every value in $L[0,i)$.</p>
 <div class="inv"><div class="s" style="flex:3">sorted, the $i$ smallest</div><div class="u" style="flex:5">all ≥ the left part, any order</div></div><div class="invl"><span>0</span><span>i</span><span>N</span></div>
@@ -525,6 +549,9 @@ Post: returns X^Y.</pre>
 
 <div class="goals"><b>By the end you can:</b><ul><li>turn recursive code into a recurrence</li><li>prove a closed form by induction</li><li>solve a recurrence with a recursion tree</li><li>apply the Master Theorem, and recognize when it doesn't apply</li></ul></div>
 <h2>Step 1: write the recurrence</h2>
+<p>A <b>recursive</b> algorithm solves a problem by calling itself on smaller pieces. Two you'll meet properly in lessons 4 and 5, in one line each:</p>
+<ul><li><b>Binary search</b>: in a sorted list, look at the middle value; if what you want is bigger, search only the right half, otherwise only the left half. One call on half the list.</li>
+<li><b>MergeSort</b>: split the list in two halves, sort each half (by calling itself), then merge the two sorted halves by repeatedly taking the smaller front value. Two calls on half the list, plus $n$ steps of merging.</li></ul>
 <p>Ask three questions about the code: <b>how many</b> recursive calls, <b>on what size</b>, and <b>how much work</b> outside them?</p>
 <table>
 <tr><th>Algorithm</th><th>Calls × size</th><th>Local work</th><th>Recurrence</th><th>Answer</th></tr>
