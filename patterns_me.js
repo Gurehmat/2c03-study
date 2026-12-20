@@ -277,5 +277,51 @@ Coffee c = new MilkDecorator(new SugarDecorator(new Espresso()));`, a:"Decorator
     ...
     for (Chart ch : charts) ch.update();
   }
-}`, a:"Observer", why:"One subject keeps a list of dependents and notifies all of them when its state changes."}
+}`, a:"Observer", why:"One subject keeps a list of dependents and notifies all of them when its state changes."},
+  {code:`class Character {
+  private Weapon weapon = new Fists();
+  void setWeapon(Weapon w) { weapon = w; }
+  void attack() { weapon.hit(); }
+}
+interface Weapon { void hit(); }
+class Sword implements Weapon { public void hit() { ... } }
+class Bow   implements Weapon { public void hit() { ... } }`, a:"Strategy", why:"The context holds an interface-typed algorithm object and swaps it with a setter at run time. (Extra, from older offerings.)"},
+  {code:`class EnemySpawner implements Spawner {
+  public Enemy spawn() {
+    double k = Math.random();
+    if (k < 0.7) return new Grunt();
+    if (k < 0.95) return new Captain();
+    return new Dragon();
+  }
+}
+// game code only ever calls spawner.spawn()`, a:"Factory Method", why:"Creation is hidden behind a create/spawn method that returns the abstract type; a different Spawner subclass can make different enemies. (Extra, older-offering style.)"},
+  {code:`class PizzaTopping implements Pizza {
+  protected Pizza base;
+  PizzaTopping(Pizza p) { base = p; }
+  public double price() { return base.price(); }
+}
+class Olives extends PizzaTopping {
+  Olives(Pizza p) { super(p); }
+  public double price() { return base.price() + 1.25; }
+}
+Pizza p = new Olives(new Cheese(new PlainPizza()));`, a:"Decorator", why:"Wrappers with the same interface that add to the result, stacked at run time. (Extra, older-offering style.)"},
+  {code:`class SmartRemote {
+  private Stack<Command> history = new Stack<>();
+  void press(Command c) { c.execute(); history.push(c); }
+  void undo() { if (!history.isEmpty()) history.pop().undo(); }
+}
+class LightOn implements Command {
+  private Light light;
+  LightOn(Light l) { light = l; }
+  public void execute() { light.on(); }
+  public void undo()    { light.off(); }
+}`, a:"Command", why:"Requests are objects with execute/undo; the remote (invoker) keeps a history stack for undo. (Extra, older-offering style.)"},
+  {code:`class ModeratedChat implements ChatServer {
+  private ChatServer real;
+  private User user;
+  public void ban(String name) {
+    if (!user.isAdmin()) { System.out.println("Not allowed"); return; }
+    real.ban(name);
+  }
+}`, a:"Proxy", why:"Same interface as the real server, holds it, and checks permissions before forwarding: a protection proxy. (Extra, older-offering style.)"},
 ];

@@ -90,6 +90,8 @@ main{padding:10px clamp(16px,4vw,48px) 80px;max-width:900px}
 <a href="#me-templates">15. Short-answer templates</a>
 <a href="#me-mock">Mock final (2 hrs)</a>
 <a href="#me-cheat">Cheat sheet</a>
+<h4>Bonus</h4>
+<a href="#me-extra">16. Extra: older offerings</a>
 </nav>
 <main>
 <style>
@@ -283,7 +285,7 @@ svg.growth .fl{font:700 13px "Schibsted Grotesk",system-ui,sans-serif}
 <h1>Study repo</h1>
 <p class="lead">One place for every final. Pick a course; each has its own lessons, practice and mock exams, and your progress is saved in this browser.</p>
 <div class="hubg">
-<a class="hubc" href="#me-home"><h3>2ME3</h3><p>Intro to Software Development</p><p><b>Final: 2 hours</b>, 20 MCQ + 5 short answers · 1 double-sided cheat sheet</p><p>15 lessons from zero: Java, OOP, UML, process, requirements, 14 design patterns with a code drill, architecture, testing, evolution. Mock final + cheat sheet.</p><p><b class="pr" id="hub-me3"></b></p></a>
+<a class="hubc" href="#me-home"><h3>2ME3</h3><p>Intro to Software Development</p><p><b>Final: 2 hours</b>, 20 MCQ + 5 short answers · 1 double-sided cheat sheet</p><p>16 lessons from zero: Java, OOP, UML, process, requirements, 14 design patterns with a code drill, architecture, testing, evolution. Mock final + cheat sheet.</p><p><b class="pr" id="hub-me3"></b></p></a>
 <a class="hubc" href="#home"><h3>2C03</h3><p>Data Structures &amp; Algorithms</p><p>12 lessons with step-through visualizers, 3 mock exams with solutions, practice bank and reference sheet.</p><p><b class="pr" id="hub-c03"></b></p></a>
 </div>
 <div class="tip">Switch courses any time with the 2C03 / 2ME3 buttons in the top bar. "Mark this lesson as understood" at the end of each lesson fills in the progress here.</div>
@@ -1943,11 +1945,12 @@ Algorithm Median(A, B):
 
 <h2>The plan (two study days)</h2>
 <ol class="steps">
-<li><b>Day 1 morning (3 hrs):</b> Lessons 7, 8, 9, 10 (design patterns). This is the biggest topic. Do the code drill in lesson 10 until you get 15/15.</li>
+<li><b>Day 1 morning (3 hrs):</b> Lessons 7, 8, 9, 10 (design patterns). This is the biggest topic. Do the code drill in lesson 10 until you get a perfect round.</li>
 <li><b>Day 1 early afternoon (1.5 hrs):</b> Lesson 11 (architecture). Draw each of the 5 diagrams from memory.</li>
 <li><b>Day 1 late afternoon (2 hrs):</b> Lessons 6 (requirements) and 13 (testing).</li>
 <li><b>Day 1 evening (1.5 hrs):</b> Lessons 5 (process + agile), 12 (design and implementation), 14 (evolution). Start your cheat sheet from the "Cheat sheet" page.</li>
 <li><b>Day 2 morning (2.5 hrs):</b> Lessons 1 to 4 (pre-midterm: SE basics, Java, OOP, UML). Then the timed mock final.</li>
+<li><b>Only if you have time left:</b> lesson 16 (bonus topics from older offerings: SOLID, Strategy/Observer code, test coverage).</li>
 <li><b>Two hours before the exam:</b> Redo any mock questions you missed, finish the cheat sheet, eat, go.</li>
 </ol>
 <div class="tip">How each lesson works: read the explanation (with concrete examples), do the "Talk it through" steps (try to answer in your head before you reveal), then the "Check yourself" questions. Underlined words can be tapped for a definition.</div>
@@ -3652,6 +3655,135 @@ void interestForTwoYears() {
 <input id="me-glossFind" type="search" placeholder="Search terms" aria-label="Search 2ME3 glossary" style="width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--panel)">
 <dl id="me-glossList"></dl>
 </section>
+<section id="me-extra" data-course="me3" hidden>
+<h1>16. Extra: topics from older offerings</h1>
+<p class="lead">These come from a past 2ME3 student's cheat sheet on the <a href="https://github.com/mac-egirls/oscs/tree/main/COMPSCI-2ME3">OSCS repo</a>. That course had a different prof and a different version of the course, so treat this as <b>bonus</b>. Do lessons 1 to 15 first. If anything here disagrees with your own slides, your slides win.</p>
+<div class="tip">The code below is written fresh for this site in the same style as those notes. The notes repo is GPL-licensed, so copying it word for word would force this site to be GPL too (that's the "reciprocal" license from lesson 12).</div>
+
+<h2>What's outdated or different in the old notes</h2>
+<div class="scroll"><table>
+<tr><th>Old notes say</th><th>What to use for your exam</th></tr>
+<tr><td>"Interfaces can only have abstract methods"</td><td>Since Java 8, interfaces can also have <code>default</code> and <code>static</code> methods with bodies (lesson 3's <code>Drawable</code> example)</td></tr>
+<tr><td>40% of cost is initial development, 60% maintenance</td><td>Your slides: <b>60 to 90%</b> of software costs are evolution costs</td></tr>
+<tr><td>Maintenance split 20 / 20 / 20</td><td>Your slides: corrective 24%, adaptive 19%, <b>perfective 57%</b></td></tr>
+<tr><td>"Statement coverage ⇔ edge coverage"</td><td>Wrong: edge coverage implies statement coverage, but <b>not</b> the other way (see the coverage section below)</td></tr>
+<tr><td>Factory, Decorator, Strategy, Observer, Command, Adapter, Proxy, Singleton only</td><td>Your course covered 14 patterns (lessons 7 to 9), and Strategy/Observer were only mentioned</td></tr>
+</table></div>
+
+<h2>Design principles and SOLID</h2>
+<p>These explain <b>why</b> patterns look the way they do. Easy MCQ material if your prof brings them up.</p>
+<div class="scroll"><table>
+<tr><th>Principle</th><th>Meaning</th><th>Example</th></tr>
+<tr><td><b>S</b>ingle responsibility</td><td>Each class should have one job (one reason to change)</td><td>A <code>Report</code> class shouldn't also email itself; put that in <code>ReportMailer</code></td></tr>
+<tr><td><b>O</b>pen/closed</td><td>Open for extension, closed for modification: add new behaviour with new classes, without editing tested code</td><td>New shipping carrier = new <code>ShippingProvider</code> class, no edits to checkout (Factory Method, Strategy, Decorator all do this)</td></tr>
+<tr><td><b>L</b>iskov substitution</td><td>Anywhere a parent is expected, a child must work without breaking anything</td><td>If <code>Penguin extends Bird</code> and <code>fly()</code> throws an error, code that takes any Bird breaks, so that hierarchy is wrong</td></tr>
+<tr><td><b>I</b>nterface segregation</td><td>Many small, specific interfaces beat one giant one</td><td><code>Printable</code> and <code>Scannable</code> instead of one <code>Machine</code> interface that forces a basic printer to implement scan()</td></tr>
+<tr><td><b>D</b>ependency inversion</td><td>Depend on abstractions (interfaces), not concrete classes ("design for interfaces")</td><td><code>Checkout</code> holds a <code>PaymentProcessor</code> interface, not a <code>StripeProcessor</code></td></tr>
+</table></div>
+<p><b>Information hiding:</b> a class's public interface should be independent of how it's implemented, so changing the inside has minimal impact elsewhere. This is basically encapsulation. <b>Modularity:</b> build programs from independent, interchangeable parts.</p>
+<p><b>Old-notes class relationships</b>, as a quick way to remember them: inheritance = <b>is-a</b>; aggregation = <b>has-a</b>; composition = <b>part-of</b> (can't exist without the whole); dependency/association = <b>uses-a</b> (e.g. it creates or receives the other object inside a method).</p>
+
+<h2>Strategy (behavioral), with code</h2>
+<div class="panel"><b>Intent:</b> Define a family of algorithms, put each in its own class, and make them interchangeable at run time.</div>
+<pre class="jv">interface RouteStrategy { int minutes(String from, String to); }     // Strategy
+class DriveRoute implements RouteStrategy { public int minutes(String a, String b) { return 12; } }
+class WalkRoute  implements RouteStrategy { public int minutes(String a, String b) { return 45; } }
+class BusRoute   implements RouteStrategy { public int minutes(String a, String b) { return 25; } }
+
+class MapsApp {                                         // Context
+  private RouteStrategy strategy = new DriveRoute();    // default
+  void setStrategy(RouteStrategy s) { strategy = s; }   // swap at run time
+  void showEta(String a, String b) {
+    System.out.println(strategy.minutes(a, b) + " min");
+  }
+}
+MapsApp app = new MapsApp();
+app.showEta("Home", "Mac");        // 12 min
+app.setStrategy(new WalkRoute());
+app.showEta("Home", "Mac");        // 45 min</pre>
+<p><b>Spot it:</b> a context holds an interface-typed field with a <code>setStrategy()</code>, and calls through it. <b>Pros:</b> open/closed (new algorithm = new class), swap at run time. <b>Cons:</b> overkill for 2 algorithms; the client has to know the differences to pick one.</p>
+<div class="trap"><b>Strategy vs State:</b> same shape. In Strategy, the <b>client</b> picks the algorithm. In State, the <b>object switches its own</b> state object as things happen.</div>
+
+<h2>Observer (behavioral), with push vs pull</h2>
+<div class="panel"><b>Intent:</b> When one object (the subject/publisher) changes, all its dependents (observers/subscribers) are notified automatically. One-to-many.</div>
+<pre class="jv">interface Observer { void update(String news); }          // PUSH: data passed in update()
+
+class CourseFeed {                                         // Subject / publisher
+  private List&lt;Observer&gt; subs = new ArrayList&lt;&gt;();
+  void subscribe(Observer o)   { subs.add(o); }
+  void unsubscribe(Observer o) { subs.remove(o); }
+  void post(String news) {
+    for (Observer o : subs) o.update(news);                // notify everyone
+  }
+}
+class StudentPhone implements Observer {                   // Concrete observer
+  private String name;
+  StudentPhone(String n) { name = n; }
+  public void update(String news) { System.out.println(name + " got: " + news); }
+}
+CourseFeed feed = new CourseFeed();
+feed.subscribe(new StudentPhone("Ana"));
+feed.subscribe(new StudentPhone("Raj"));
+feed.post("Final is Monday");   // Ana got: Final is Monday / Raj got: Final is Monday</pre>
+<div class="scroll"><table>
+<tr><th></th><th>Push model</th><th>Pull model</th></tr>
+<tr><td>How</td><td>The subject sends the changed data inside <code>update(data)</code></td><td><code>update()</code> has no data; each observer calls back, e.g. <code>subject.getState()</code>, to fetch what it needs</td></tr>
+<tr><td>Good when</td><td>All observers want the same small piece of data</td><td>Observers want different parts, or the data is large</td></tr>
+<tr><td>Cost</td><td>Subject has to know what observers need</td><td>Observers need a reference to the subject; extra calls</td></tr>
+</table></div>
+<p><b>Pros:</b> open/closed (add subscribers without changing the publisher), relationships set up at run time. <b>Cons:</b> subscribers are notified in no guaranteed order. MVC's "change notification" from Model to View is Observer.</p>
+
+<h2>White-box testing and coverage</h2>
+<div class="scroll"><table>
+<tr><th>Black-box</th><th>White-box</th></tr>
+<tr><td>Tests from the <b>spec</b> only, without looking at the code (functionality, partitions, edge cases). Release testing is black-box.</td><td>Tests designed <b>with knowledge of the code</b>, to exercise its statements and branches</td></tr>
+</table></div>
+<p><b>Static testing</b> = check without running (reading code, inspections). <b>Dynamic testing</b> = run it (unit tests). Same idea as inspections vs testing in lesson 13.</p>
+<p>A <b>code graph</b> (control-flow graph) has a node for each statement/block and an edge for each possible jump (each branch of an if or loop).</p>
+<pre class="jv">int fee(int age, boolean student) {
+  int f = 20;                  // A
+  if (age &lt; 12)  f = 10;       // B (if true)
+  if (student)   f = f - 5;    // C (if true)
+  return f;                    // D
+}</pre>
+<div class="scroll"><table>
+<tr><th>Coverage</th><th>Every ___ runs at least once</th><th>Minimum tests here</th></tr>
+<tr><td><b>Statement</b></td><td>statement</td><td><b>1</b>: (age 10, student true) runs A, B, C, D</td></tr>
+<tr><td><b>Edge / branch</b></td><td>edge: the true AND false side of every decision</td><td><b>2</b>: (10, true) takes both trues; (30, false) takes both falses</td></tr>
+<tr><td><b>Path</b></td><td>complete path: every combination of branches</td><td><b>4</b>: TT, TF, FT, FF (2 ifs = 2 × 2 paths)</td></tr>
+</table></div>
+<div class="key">Path ⊇ edge ⊇ statement. Edge coverage guarantees statement coverage, but not the reverse: here one test gave full statement coverage but never took a false branch. Loops make full path coverage impossible in general (every number of iterations is a different path).</div>
+
+<h2>Estimating how many bugs are left</h2>
+<p>Rule of thumb from the old notes: about 15 to 50 bugs per 1000 lines of code.</p>
+<p><b>Fault seeding:</b> deliberately plant S known bugs, then test. If testers find s of the seeded bugs and r real bugs, assume they catch real bugs at the same rate:</p>
+<pre class="jv">estimated real bugs N ≈ r × (S / s)
+
+Example: plant S = 20 bugs. Testing finds s = 15 seeded + r = 30 real.
+Catch rate 15/20 = 75%, so N ≈ 30 / 0.75 = 40 real bugs, about 10 still hidden.</pre>
+<p><b>Two independent teams</b> (capture-recapture): team 1 finds M bugs, team 2 finds C, and S of them are the same. Then N ≈ M × C / S. Example: M = 25, C = 20, S = 10 gives N ≈ 50.</p>
+<div class="trap">The weakness of both: seeded bugs are often easier to find than real ones, so the estimate tends to come out too low.</div>
+
+<h2>Formal specification (you know this from 2LC3)</h2>
+<p>Old offerings wrote MIS semantics with quantifiers: <code>(∀ x : T | range : body)</code>, <code>(∃ ...)</code>, <code>(Σ ...)</code>.</p>
+<pre class="jv">L contains x:          (∃ i | 0 ≤ i &lt; |L| : L[i] = x)
+count of x in L:       (Σ i | 0 ≤ i &lt; |L| ∧ L[i] = x : 1)
+L is sorted:           (∀ i | 0 ≤ i &lt; |L| − 1 : L[i] ≤ L[i+1])
+every team has 4 to 6: (∀ t : Team | t ∈ Teams : 4 ≤ |t| ≤ 6)
+every student in a team: (∀ s | s ∈ Classlist : (∃ t | t ∈ Teams : s ∈ t))</pre>
+<p><b>Spec vs implementation:</b> spec says <b>what</b> (math: ℕ, ℝ, sets, sequences); implementation says <b>how</b> (int, double, collections, arrays/lists).</p>
+
+<h2>Check yourself</h2>
+<div class="q"><p>Adding a new payment type without editing existing, tested classes follows which principle?</p><button data-c>Open/closed</button><button>Liskov substitution</button><button>Interface segregation</button><button>Single responsibility</button><div class="ex">Open for extension, closed for modification.</div></div>
+<div class="q"><p><code>Square extends Rectangle</code>, but setting a Square's width also changes its height, breaking code that expects a Rectangle. Which principle is violated?</p><button data-c>Liskov substitution</button><button>Dependency inversion</button><button>Open/closed</button><button>Single responsibility</button><div class="ex">The child can't safely stand in for the parent.</div></div>
+<div class="q"><p>A method has 3 independent if statements (no else). Minimum tests for full path coverage?</p><button data-c>8</button><button>3</button><button>2</button><button>6</button><div class="ex">2 × 2 × 2 = 8 paths.</div></div>
+<div class="q"><p>Same method (3 ifs). Minimum tests for edge (branch) coverage?</p><button data-c>2</button><button>1</button><button>3</button><button>8</button><div class="ex">One test with all true, one with all false.</div></div>
+<div class="q"><p>Which statement is true?</p><button data-c>Edge coverage implies statement coverage</button><button>Statement coverage implies edge coverage</button><button>Statement and edge coverage are equivalent</button><button>Path coverage is weaker than edge coverage</button><div class="ex">Path ⊇ edge ⊇ statement.</div></div>
+<div class="q"><p>20 bugs are seeded. Testing finds 10 of them plus 40 real bugs. Estimated total real bugs?</p><button data-c>80</button><button>40</button><button>50</button><button>60</button><div class="ex">Catch rate 10/20 = 50%, so 40 / 0.5 = 80.</div></div>
+<div class="q"><p>A context class with a <code>setX()</code> that swaps an interface-typed algorithm object at run time is:</p><button data-c>Strategy</button><button>Observer</button><button>Decorator</button><button>Command</button><div class="ex">Interchangeable algorithms chosen by the client.</div></div>
+<div class="q"><p>In the pull model of Observer:</p><button data-c>update() carries no data; observers fetch it from the subject</button><button>The subject sends all data in update()</button><button>Observers poll on a timer</button><button>There is no subject</button><div class="ex">Push sends the data, pull makes observers ask for it.</div></div>
+<button class="done-btn" data-done="me-extra"></button>
+</section>
 </main>
 </div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
@@ -3659,7 +3791,7 @@ void interestForTwoYears() {
 <script src="glossary.js?v=aabbe8b9"></script>
 <script src="algos.js?v=9ce80134"></script>
 <script src="glossary_me.js?v=bd0926a0"></script>
-<script src="patterns_me.js?v=17833d9a"></script>
+<script src="patterns_me.js?v=8f0d794e"></script>
 <script src="me3.js?v=a313743e"></script>
 <script src="app.js?v=93e874f9"></script>
 </body>
