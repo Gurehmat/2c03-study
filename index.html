@@ -72,6 +72,7 @@ main{padding:10px clamp(16px,4vw,48px) 80px;max-width:900px}
 <a href="#me-basics">1. Software engineering basics</a>
 <a href="#me-java">2. Java basics &amp; exceptions</a>
 <a href="#me-oop">3. OOP &amp; OOP in Java</a>
+<a href="#me-gym">Code gym: trace + write</a>
 <a href="#me-uml">4. Modeling &amp; UML</a>
 <h4>Part 2: process &amp; requirements</h4>
 <a href="#me-process">5. Processes &amp; agile</a>
@@ -125,6 +126,11 @@ pre.jv{background:var(--panel);border:1px solid var(--line);border-radius:8px;pa
 .pcard dl{margin:0;padding:4px 16px 12px;border-top:1px solid var(--line)}.pcard dt{font-weight:700;margin-top:8px}.pcard dd{margin:2px 0 0}
 .tag{display:inline-block;font-size:12.5px;padding:1px 8px;border-radius:10px;border:1px solid var(--line);margin-left:4px;vertical-align:2px}
 .t-Creational{background:var(--bluebg)}.t-Structural{background:var(--okbg)}.t-Behavioral{background:var(--acc2)}
+.codebox{width:100%;font:14px/1.45 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;padding:10px 12px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);tab-size:4;margin-top:6px}
+.codebox:focus{outline:2px solid var(--ink)}
+.gymbtns{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.gymbtns button{min-height:44px;padding:0 16px;border-radius:8px;border:1.5px solid var(--ink);background:var(--panel);color:var(--ink);cursor:pointer;font-weight:600}.gymbtns button.pri{background:var(--ink);color:var(--bg)}
+.filt select{min-height:40px;font-size:16px;padding:0 8px;border-radius:8px;border:1.5px solid var(--ink);background:var(--bg);color:var(--ink)}
+.chk{list-style:none;padding:0}.chk li{padding:3px 0}.chk li.y::before{content:'¹3  ';color:var(--ok);font-weight:700}.chk li.n::before{content:'¹7  ';color:var(--bad,#c0392b);font-weight:700}
 .spotq .opts{grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr))}.spotex{margin-top:10px;padding:10px 12px;border-radius:8px;background:var(--bg)}
 </style>
 <style>
@@ -1970,6 +1976,7 @@ Algorithm Median(A, B):
 <li><b>Day 1 early afternoon (1.5 hrs):</b> Lesson 11 (architecture). Draw each of the 5 diagrams from memory.</li>
 <li><b>Day 1 late afternoon (2 hrs):</b> Lessons 6 (requirements) and 13 (testing).</li>
 <li><b>Day 1 evening (1.5 hrs):</b> Lessons 5 (process + agile), 12 (design and implementation), 14 (evolution). Start your cheat sheet from the "Cheat sheet" page.</li>
+<li><b>Any time you have 20 minutes:</b> the <b>Code gym</b> (trace + write drills). Doing beats reading for the Java questions.</li>
 <li><b>Day 2 morning (2.5 hrs):</b> Lessons 1 to 4 (pre-midterm: SE basics, Java, OOP, UML). Then the timed mock final.</li>
 <li><b>Must do before the exam:</b> the Prof's final practice questions page (try each on paper, then reveal) and the Slido bank.</li>
 <li><b>Only if you have time left:</b> lesson 16 (bonus topics from older offerings: SOLID, Strategy/Observer code, test coverage).</li>
@@ -4130,6 +4137,29 @@ void rateMovie_updatesExistingRating() {
 <div class="q"><p>PRIMARY difference between refactoring and re-engineering:</p><button data-c>Refactoring is continuous preventive maintenance; re-engineering happens after costs increase</button><button>Refactoring changes functionality, re-engineering doesn't</button><button>Refactoring is more expensive</button><button>Refactoring needs automated tools, re-engineering is manual</button><div class="ex">Neither changes functionality.</div></div>
 <button class="done-btn" data-done="me-slido"></button>
 </section>
+<section id="me-gym" data-course="me3" hidden>
+<h1>Code gym: trace it, then write it</h1>
+<p class="lead">Reading code isn't enough; you learn it by doing it. Two drills. <b>Trace:</b> random Java every time, you type exactly what it prints and it checks you. <b>Write:</b> exam-style "write the code" tasks that check for the key pieces and show a model answer.</p>
+<div class="tip">How to trace without panicking: keep a little table of every variable on paper, go one line at a time, and update the table after each line. Write the output as you go. Ctrl+Enter checks your answer.</div>
+
+<h2>Drill 1: what does it print?</h2>
+<p>14 kinds of code, all from the course: division and casting, ++/--, String +, if/else, for, while with continue/break, do-while, switch fall-through, try/catch/finally, overloading vs overriding, static vs instance, arrays, nested loops, polymorphism. Pick a topic or leave it on All. Aim for a streak of 5 on each topic.</p>
+<div id="me-trace"></div>
+<p class="mute" style="font-size:14px">Every generator was checked by compiling and running its code in real Java.</p>
+
+<h2>Drill 2: write it yourself</h2>
+<p>12 tasks: try-catch (the midterm question), throws, a class with encapsulation, abstract class + inheritance, interface + polymorphism, then Singleton, Composite, Decorator, Command, Adapter, Factory, and a JUnit test. Write on paper first if you want exam practice, then type it here to check.</p>
+<div id="me-write"></div>
+
+<h2>Exam habits for code questions</h2>
+<ul>
+<li><b>Output questions:</b> one line per <code>println</code>; <code>print</code> stays on the same line. Doubles print with a decimal (<code>3.0</code>).</li>
+<li><b>try-catch questions:</b> only put the risky line(s) in try, catch the specific exception, and show the code after the try-catch still runs.</li>
+<li><b>"Write a class" questions:</b> private fields, constructor using <code>this.x = x</code>, public methods. Don't forget <code>extends</code> / <code>implements</code> and <code>super(...)</code>.</li>
+<li><b>Pattern code questions:</b> write the interface first, then the classes that implement it, then 2 lines showing the client using it. Label the roles in comments.</li>
+</ul>
+<button class="done-btn" data-done="me-gym"></button>
+</section>
 </main>
 </div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
@@ -4138,7 +4168,8 @@ void rateMovie_updatesExistingRating() {
 <script src="algos.js?v=9ce80134"></script>
 <script src="glossary_me.js?v=bd0926a0"></script>
 <script src="patterns_me.js?v=8f0d794e"></script>
-<script src="me3.js?v=a313743e"></script>
+<script src="codegym_me.js?v=e40ec91f"></script>
+<script src="me3.js?v=7c7f56fe"></script>
 <script src="app.js?v=93e874f9"></script>
 </body>
 </html>

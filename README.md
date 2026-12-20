@@ -8,6 +8,7 @@ A free study site for two McMaster Computing and Software finals, Fall 2026. Swi
 - Bonus lesson with topics from older offerings (SOLID, Strategy and Observer code, white-box coverage, bug estimation), drawn from the [OSCS](https://github.com/mac-egirls/oscs) 2ME3 notes; code examples are original
 - A pattern drill: name the pattern from code based on the lecture examples, a filterable table of all 23 patterns, pick-the-pattern scenarios, and model short answers
 - The prof's final practice questions solved (patterns on the A1 shape system with UML, architecture with quality attributes, test-case design), every lecture Slido question as a quiz, the official topic list with how deep to go
+- Code gym: random Java "what does it print?" drills (checked against real Java) and write-it-yourself exercises with key-piece checks and model answers
 - Short-answer templates, a 2-hour mock final (20 MCQ + 5 short answers with model answers), a cheat-sheet starter and a glossary with tap-to-define terms
 
 ## 2C03: Data Structures and Algorithms
@@ -20,6 +21,6 @@ A free study site for two McMaster Computing and Software finals, Fall 2026. Swi
 
 ## Use it
 
-Open the site and pick a course. Everything runs in the browser, no build step: `index.html`, `app.js`, `algos.js`, `glossary.js` (2C03), `glossary_me.js`, `patterns_me.js`, `me3.js` (2ME3). Progress is saved in your own browser.
+Open the site and pick a course. Everything runs in the browser, no build step: `index.html`, `app.js`, `algos.js`, `glossary.js` (2C03), `glossary_me.js`, `patterns_me.js`, `codegym_me.js`, `me3.js` (2ME3). Progress is saved in your own browser.
 
 Everything is written for studying and isn't official course material. If something looks wrong, check it against the course slides and open an issue.
