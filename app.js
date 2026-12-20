@@ -11,14 +11,25 @@
 
   // ---------------- routing ----------------
   const views = $$('main > section[id]');
+  const courseOf = (s) => s.dataset.course || 'c03';
+  const COURSES = {
+    hub: { t: 'Study repo', s: 'Fall 2026 finals' },
+    c03: { t: '2C03 Final', s: 'Data Structures &amp; Algorithms · Fall 2026 final' },
+    me3: { t: '2ME3 Final', s: 'Intro to Software Development · Fall 2026 final' },
+  };
   const show = () => {
-    const id = (location.hash || '#home').slice(1);
+    const id = (location.hash || '#hub').slice(1);
     const v = views.find((s) => s.id === id) || views[0];
     views.forEach((s) => (s.hidden = s !== v));
+    const c = courseOf(v);
+    document.body.dataset.course = c;
+    $$('nav[data-course]').forEach((n) => (n.hidden = n.dataset.course !== c));
+    $$('.top .cs a').forEach((a) => a.classList.toggle('on', a.dataset.c === c));
+    $('#topT').innerHTML = COURSES[c].t; $('#topS').innerHTML = COURSES[c].s;
     $$('nav a').forEach((a) => a.classList.toggle('on', a.getAttribute('href') === '#' + v.id));
     document.body.classList.remove('menu');
     window.scrollTo(0, 0);
-    renderMath(v);
+    if (c === 'c03') renderMath(v);
     defineTerms(v);
     v.querySelectorAll('[data-viz]').forEach(initViz);
   };
@@ -43,13 +54,18 @@
 
   // ---------------- glossary: tap-to-define ----------------
   const GL = window.GLOSSARY || [];
-  const alias = new Map();
-  GL.forEach(([t, al, d]) => al.forEach((a) => alias.set(a.toLowerCase(), { t, d })));
-  const keys = [...alias.keys()].sort((a, b) => b.length - a.length).map((k) => k.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
-  const termRe = keys.length ? new RegExp('(^|[^\\w-])(' + keys.join('|') + ')(?![\\w-])', 'i') : null;
+  const matcher = (list) => {
+    const alias = new Map();
+    list.forEach(([t, al, d]) => al.forEach((a) => alias.set(a.toLowerCase(), { t, d })));
+    const keys = [...alias.keys()].sort((a, b) => b.length - a.length).map((k) => k.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
+    return { alias, re: keys.length ? new RegExp('(^|[^\\w-])(' + keys.join('|') + ')(?![\\w-])', 'i') : null };
+  };
+  const M = { c03: matcher(GL), me3: matcher(window.GLOSSARY_ME || []) };
   const defDone = new WeakSet();
   function defineTerms(sec) {
-    if (!termRe || defDone.has(sec) || sec.id === 'glossary') return;
+    const m = M[courseOf(sec)];
+    if (!m || !m.re || defDone.has(sec) || sec.id === 'glossary' || sec.id === 'me-glossary') return;
+    const termRe = m.re, alias = m.alias;
     defDone.add(sec);
     const used = new Set();
     const skip = ['CODE', 'PRE', 'BUTTON', 'A', 'SUMMARY', 'H1', 'H2', 'H3', 'H4', 'SCRIPT', 'STYLE', 'LABEL', 'SELECT', 'OPTION', 'TEXTAREA'];
@@ -124,8 +140,12 @@
   });
   function paintNav() {
     $$('nav a').forEach((a) => a.classList.toggle('ok', !!prog[a.getAttribute('href').slice(1)]));
-    const n = Object.values(prog).filter(Boolean).length, t = $$('[data-done]').length;
-    const bar = $('#progbar'); if (bar) { bar.style.width = (100 * n) / t + '%'; $('#progtxt').textContent = `${n} of ${t} lessons marked understood`; }
+    [['c03', '#progbar', '#progtxt'], ['me3', '#me-progbar', '#me-progtxt']].forEach(([c, b, tx]) => {
+      const ks = $$('[data-done]').filter((x) => courseOf(x.closest('section')) === c).map((x) => x.dataset.done);
+      const n = ks.filter((k) => prog[k]).length, t = ks.length;
+      const bar = $(b); if (bar && t) { bar.style.width = (100 * n) / t + '%'; $(tx).textContent = `${n} of ${t} lessons marked understood`; }
+      const hb = $('#hub-' + c); if (hb && t) hb.textContent = `${n} of ${t} lessons done`;
+    });
   }
 
   // ---------------- quizzes ----------------
@@ -165,7 +185,8 @@
 
   // ---------------- exam timers ----------------
   $$('[data-timer]').forEach((el) => {
-    let left = 150 * 60, id = null;
+    const mins = +el.dataset.timer || 150, lbl = `Start ${Math.floor(mins / 60)}:${String(mins % 60).padStart(2, '0')} timer`;
+    let left = mins * 60, id = null;
     const fmt = () => { const h = Math.floor(left / 3600), m = Math.floor((left % 3600) / 60), s = left % 60; el.querySelector('b').textContent = `${h}:${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`; };
     const btn = el.querySelector('button'), rst = el.querySelectorAll('button')[1];
     btn.addEventListener('click', () => {
@@ -173,7 +194,7 @@
       btn.textContent = 'Pause';
       id = setInterval(() => { left = Math.max(0, left - 1); fmt(); if (!left) { clearInterval(id); el.classList.add('over'); } }, 1000);
     });
-    rst.addEventListener('click', () => { clearInterval(id); id = null; left = 150 * 60; btn.textContent = 'Start 2:30 timer'; el.classList.remove('over'); fmt(); });
+    rst.addEventListener('click', () => { clearInterval(id); id = null; left = mins * 60; btn.textContent = lbl; el.classList.remove('over'); fmt(); });
     fmt();
   });
 
