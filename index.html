@@ -87,6 +87,8 @@ main{padding:10px clamp(16px,4vw,48px) 80px;max-width:900px}
 <a href="#me-test">13. Software testing</a>
 <a href="#me-evo">14. Evolution &amp; maintenance</a>
 <h4>Test yourself</h4>
+<a href="#me-official">Prof's final practice (solved)</a>
+<a href="#me-slido">Every lecture Slido question</a>
 <a href="#me-templates">15. Short-answer templates</a>
 <a href="#me-mock">Mock final (2 hrs)</a>
 <a href="#me-cheat">Cheat sheet</a>
@@ -1932,6 +1934,25 @@ Algorithm Median(A, B):
 </table>
 </div>
 
+<h2>Official topic list: how deep to go</h2>
+<p>The prof's "Final Topics" sheet splits topics into two levels (bold on the sheet = higher level). <b>Higher level</b> = expect to <b>apply, evaluate and design</b> (pick a pattern, draw it, justify it, write and trace code). <b>Lower level</b> = <b>remember and understand</b>, and at most recognize it in a scenario.</p>
+<div class="scroll"><table>
+<tr><th>Topic</th><th>Level</th><th>Lesson</th></tr>
+<tr><td>Software engineering basics (ch. 1)</td><td>Lower</td><td>1</td></tr>
+<tr><td><b>Java basics</b>: data types, operations, logic, exception handling</td><td><b>Higher</b></td><td>2</td></tr>
+<tr><td><b>OOP concepts</b>: encapsulation, inheritance, polymorphism, abstraction</td><td><b>Higher</b></td><td>3</td></tr>
+<tr><td><b>OOP in Java</b>: class, abstract class, interface</td><td><b>Higher</b></td><td>3</td></tr>
+<tr><td><b>Software and system modeling</b> (ch. 5): UML</td><td><b>Higher</b></td><td>4</td></tr>
+<tr><td>Software processes + agile (ch. 2, 3)</td><td>Lower</td><td>5</td></tr>
+<tr><td><b>OO design patterns</b> (Gang of Four book)</td><td><b>Higher</b></td><td>7 to 10, prof's practice</td></tr>
+<tr><td><b>Software architectural design</b> (ch. 6)</td><td><b>Higher</b></td><td>11, prof's practice</td></tr>
+<tr><td><b>Requirements engineering</b> (ch. 4)</td><td><b>Higher</b></td><td>6</td></tr>
+<tr><td>Design and implementation (ch. 7)</td><td>Lower</td><td>12</td></tr>
+<tr><td><b>Software testing</b> (ch. 8)</td><td><b>Higher</b></td><td>13, prof's practice</td></tr>
+<tr><td>Software evolution (ch. 9)</td><td>Lower</td><td>14</td></tr>
+</table></div>
+<div class="key">The prof's note: "the harder exam questions will come from" making and justifying design decisions. Do the <b>Prof's final practice questions</b> page (under Test yourself): it's the closest thing to the real short answers.</div>
+
 <h2>What the prof told you to focus on</h2>
 <ul>
 <li><b>Final announcement:</b> the exam is <b>comprehensive</b>. Java basics (types, control logic, exceptions), OOP and OOP in Java <b>will</b> appear, and the structure is similar to the midterm. Use the review slides, lecture and tutorial examples, and assignments. If you feel like you "can't code": you only need to <b>read and trace</b> short Java and write a few lines (like a try-catch). Lessons 2 and 3 teach exactly that from zero.</li>
@@ -1950,6 +1971,7 @@ Algorithm Median(A, B):
 <li><b>Day 1 late afternoon (2 hrs):</b> Lessons 6 (requirements) and 13 (testing).</li>
 <li><b>Day 1 evening (1.5 hrs):</b> Lessons 5 (process + agile), 12 (design and implementation), 14 (evolution). Start your cheat sheet from the "Cheat sheet" page.</li>
 <li><b>Day 2 morning (2.5 hrs):</b> Lessons 1 to 4 (pre-midterm: SE basics, Java, OOP, UML). Then the timed mock final.</li>
+<li><b>Must do before the exam:</b> the Prof's final practice questions page (try each on paper, then reveal) and the Slido bank.</li>
 <li><b>Only if you have time left:</b> lesson 16 (bonus topics from older offerings: SOLID, Strategy/Observer code, test coverage).</li>
 <li><b>Two hours before the exam:</b> Redo any mock questions you missed, finish the cheat sheet, eat, go.</li>
 </ol>
@@ -3198,6 +3220,7 @@ class BookStore {                               // main: demo
 <tr><td>"steps", "stages", "transform the data", "processing pipeline", batch</td><td>Pipe and filter</td></tr>
 <tr><td>"build on top of existing", "multi-level security", "replace a layer", "separate teams per level"</td><td>Layered</td></tr>
 </table></div>
+<div class="tip">On the exam, also name the <b>quality attribute</b> that motivates your pick: MVC = modifiability/reusability, layered = maintainability/security, repository = maintainability/data sharing, client-server = availability/scalability, pipe &amp; filter = modifiability/reuse and performance. The prof's practice page drills this.</div>
 <p><b>Slido:</b> a system that must support multiple user interfaces (web, mobile, desktop) showing the same data, where presentation changes often → <b>MVC</b>.</p>
 <p><b>Review Example #3:</b> an online bookstore like Amazon where users browse and buy books. The review slide's answer: <b>MVC</b>: Model = books, carts, orders, users; View = the web/mobile pages showing listings and the cart; Controller = handles clicks like search, add to cart, checkout and updates the model. Real e-commerce is a <b>multi-tier client-server</b> system whose server side is <b>layered</b> (lecture 11-1), so mentioning that combination earns credit too.</p>
 
@@ -3636,6 +3659,7 @@ void interestForTwoYears() {
 <tr><td>Client-server</td><td>Shared data accessed from many locations</td><td>Servers distributed</td><td>Network-dependent; SPOF/DoS</td></tr>
 <tr><td>Pipe &amp; filter</td><td>Data processing in stages</td><td>Reuse; easy to add stages</td><td>Agreed data format; parse overhead</td></tr>
 </table></div>
+<p><b>Quality attribute per pattern:</b> MVC = modifiability/reusability · layered = maintainability/security · repository = maintainability/data sharing · client-server = availability/scalability · pipe &amp; filter = modifiability/reuse + performance.</p>
 <p><b>NFR → arch:</b> performance = large components, less comms · security = layered, assets inside · safety = few components · availability = redundancy · maintainability = fine-grain.</p>
 <p><b>Views:</b> logical (classes) · process (runtime processes) · development (components for devs) · physical (hardware).</p>
 <p><b>RE:</b> user (high level) vs system (detailed). Functional (service) vs NFR (constraint): product / organizational / external. Elicitation: interviews, ethnography, stories/scenarios. Spec: natural, structured (template: inputs, outputs, action, pre/post), graphical, math, MIS (uses/syntax/semantics). Validation checks: validity, consistency, completeness, realism, verifiability. Techniques: reviews, prototyping, test-case generation.</p>
@@ -3783,6 +3807,328 @@ every student in a team: (∀ s | s ∈ Classlist : (∃ t | t ∈ Teams : s ∈
 <div class="q"><p>A context class with a <code>setX()</code> that swaps an interface-typed algorithm object at run time is:</p><button data-c>Strategy</button><button>Observer</button><button>Decorator</button><button>Command</button><div class="ex">Interchangeable algorithms chosen by the client.</div></div>
 <div class="q"><p>In the pull model of Observer:</p><button data-c>update() carries no data; observers fetch it from the subject</button><button>The subject sends all data in update()</button><button>Observers poll on a timer</button><button>There is no subject</button><div class="ex">Push sends the data, pull makes observers ask for it.</div></div>
 <button class="done-btn" data-done="me-extra"></button>
+</section>
+<section id="me-official" data-course="me3" hidden>
+<h1>Prof's final practice questions, solved</h1>
+<p class="lead">These are the official practice questions. The prof says the harder exam questions come from exactly this kind of thing: <b>apply a pattern, draw the UML, explain how the client uses it, and weigh pros and cons</b>. Try each one on paper first, then open the model answer.</p>
+<div class="key"><b>How to draw a pattern UML fast:</b> (1) box for the interface/abstract class at the top, (2) concrete classes under it with a hollow triangle pointing up, (3) a "has-a" line with a diamond where one class holds another, (4) write the pattern role in «guillemets» or brackets under each class name: [Component], [Leaf], [Composite]. Roles are what get marks.</div>
+
+<h2>Part 1: patterns on the shape system (from Assignment 1)</h2>
+<p>Setup: <code>Point</code>, <code>LineSeg</code>, <code>Circle</code>, <code>Rectangle</code> extend the abstract shape class (called <code>AbstractElement</code> in A1, <code>AbstractShape</code> in the questions) and implement <code>CollisionDetector</code>, which declares the <code>intersect(...)</code> overloads (one per shape type). All the diagrams below use <code>AbstractShape</code>.</p>
+
+<h3>Q1. Composite: CompShape</h3>
+<p>A compound shape built from primitives and other CompShapes, usable exactly like a primitive shape.</p>
+<details class="sol"><summary>Model answer Q1</summary><div>
+<pre class="jv">            «interface» CollisionDetector
+            + intersect(p: Point): boolean
+            + intersect(l: LineSeg): boolean
+            + intersect(c: Circle): boolean
+            + intersect(r: Rectangle): boolean
+                        △  (dashed: realizes)
+            AbstractShape {abstract}            [Component]
+                        △  (solid: inherits)
+   ┌─────────┬─────────┬──────────┬───────────────────────┐
+ Point    LineSeg    Circle    Rectangle            CompShape          [Composite]
+ [Leaf]   [Leaf]     [Leaf]    [Leaf]       - parts: List&lt;AbstractShape&gt;
+                                            + add(s: AbstractShape)
+                                            + remove(s: AbstractShape)
+                                            + intersect(...): boolean
+                                     CompShape ◇────────── AbstractShape
+                                               1        0..*   (parts)</pre>
+<p><b>How the client uses it:</b> the client holds everything as an <code>AbstractShape</code> and calls <code>s.intersect(other)</code>. For a CompShape, intersect loops over its parts and returns true if <b>any</b> part intersects <code>other</code>. If a part is itself a CompShape, the same call recurses down the tree. The client never needs to know whether a shape is primitive or compound, because both are AbstractShapes with the same intersect methods.</p>
+<pre class="jv">public boolean intersect(Circle c) {
+  for (AbstractShape part : parts)
+    if (part.intersect(c)) return true;   // works for leaves AND nested CompShapes
+  return false;
+}</pre>
+<p><b>Advantage:</b> clients treat single and compound shapes uniformly, and new compound structures need no client changes. <b>Awkward when:</b> you want to restrict what a CompShape may contain (e.g. "only circles") since everything is just an AbstractShape; also, <code>intersect</code> is overloaded per type, so the CollisionDetector interface needs an extra <code>intersect(CompShape)</code> overload, and every new shape type means updating every class.</p>
+</div></details>
+
+<h3>Q2. Iterator over a CompShape</h3>
+<p>Visit each component in the order added, without exposing how they're stored.</p>
+<details class="sol"><summary>Model answer Q2</summary><div>
+<pre class="jv">«interface» ShapeIterator  [Iterator]         «interface» ShapeCollection  [Aggregate]
++ hasNext(): boolean                          + createIterator(): ShapeIterator
++ next(): AbstractShape                                  △
+          △                                              │
+CompShapeIterator  [ConcreteIterator]  ───────────▶  CompShape  [ConcreteAggregate]
+- shape: CompShape                    iterates over  - parts: List&lt;AbstractShape&gt;
+- index: int = 0                                     + createIterator(): ShapeIterator
++ hasNext(): boolean                                   { return new CompShapeIterator(this); }
++ next(): AbstractShape</pre>
+<pre class="jv">ShapeIterator it = comp.createIterator();
+while (it.hasNext()) {
+  AbstractShape s = it.next();     // in insertion order
+  ...
+}</pre>
+<p><b>Client methods:</b> <code>createIterator()</code> on the CompShape, then <code>hasNext()</code> / <code>next()</code> in a loop. (In Java you'd implement <code>Iterable&lt;AbstractShape&gt;</code> and <code>Iterator&lt;AbstractShape&gt;</code>, so a for-each loop works.)</p>
+<p><b>Advantage of separating traversal:</b> CompShape can switch its storage (array, ArrayList, tree) without changing any client code; you can have several traversals going at once (each iterator keeps its own index); and CompShape keeps a single responsibility. You could also add a second iterator (e.g. depth-first through nested CompShapes) without touching CompShape's logic.</p>
+</div></details>
+
+<h3>Q3. Singleton: one shared Drawing</h3>
+<details class="sol"><summary>Model answer Q3</summary><div>
+<pre class="jv">Drawing  [Singleton]
+- instance: Drawing  {static}        (underlined in UML = static)
+- current: AbstractShape
+- Drawing()                          (private constructor)
++ getInstance(): Drawing  {static}
++ getShape(): AbstractShape
++ setShape(s: AbstractShape)</pre>
+<pre class="jv">public class Drawing {
+  private static Drawing instance;
+  private AbstractShape current;
+  private Drawing() {}
+  public static Drawing getInstance() {
+    if (instance == null) instance = new Drawing();
+    return instance;
+  }
+}
+// any part of the program:
+Drawing.getInstance().setShape(new Circle(...));</pre>
+<p><b>How a client gets it:</b> <code>Drawing.getInstance()</code>. <b>Why no public constructor:</b> anyone could call <code>new Drawing()</code>, so different parts of the program would end up with different drawings and disagree about the current shape. The private constructor makes getInstance() the only way in.</p>
+<p><b>Risk:</b> it's global state: hidden dependencies, hard to unit test (you can't swap in a fresh or fake Drawing between tests), and with multiple threads two could both see <code>null</code> and create two instances unless getInstance is synchronized.</p>
+</div></details>
+
+<h3>The other patterns on the shape system</h3>
+<p>Same task each time: draw the main participants with their roles, and say how the client uses it.</p>
+
+<details class="sol"><summary>Factory Method: shapes from a one-letter code ('C', 'R'...)</summary><div>
+<pre class="jv">ShapeLoader [Client] ───uses───▶ ShapeCreator {abstract}  [Creator]
+                                 + createShape(code: char, data: String[]): AbstractShape
+                                              △
+                                 FileShapeCreator  [ConcreteCreator]
+                                 + createShape(code, data): switch(code)
+                                     'P' → new Point(..)  'L' → new LineSeg(..)
+                                     'C' → new Circle(..) 'R' → new Rectangle(..)
+                                  - - creates - - ▶ AbstractShape [Product]
+                                                    △ Point, LineSeg, Circle, Rectangle [ConcreteProducts]</pre>
+<p><b>Client:</b> reads a line, calls <code>creator.createShape(code, fields)</code>, and gets back an AbstractShape. It never calls a shape constructor. Adding a shape type changes only the creator (or a new creator subclass), not the loader.</p>
+</div></details>
+
+<details class="sol"><summary>Abstract Factory: screen family vs printer family</summary><div>
+<pre class="jv">«interface» RenderFactory  [AbstractFactory]
++ createShapeRenderer(): ShapeRenderer
++ createTextRenderer(): TextRenderer
+            △                               △
+ScreenRenderFactory               PrinterRenderFactory     [ConcreteFactories]
+  makes ScreenShapeRenderer,        makes PrinterShapeRenderer,
+        ScreenTextRenderer                PrinterTextRenderer
+
+«interface» ShapeRenderer [AbstractProduct]   «interface» TextRenderer [AbstractProduct]
+   △ ScreenShapeRenderer, PrinterShapeRenderer   △ ScreenTextRenderer, PrinterTextRenderer</pre>
+<p><b>Client:</b> at start-up picks <code>RenderFactory f = printing ? new PrinterRenderFactory() : new ScreenRenderFactory();</code>, then only calls <code>f.createShapeRenderer()</code> etc. It always gets a matching set (never a screen shape renderer with a printer text renderer).</p>
+</div></details>
+
+<details class="sol"><summary>Builder: CompShape built step by step</summary><div>
+<pre class="jv">Client/ShapeEditor [Director] ◇────▶ CompShapeBuilder  [Builder]
+                                     + setName(n: String): CompShapeBuilder
+                                     + setBoundingBox(b: Rectangle): CompShapeBuilder
+                                     + setLocked(l: boolean): CompShapeBuilder
+                                     + addComponent(s: AbstractShape): CompShapeBuilder
+                                     + build(): CompShape
+                                          - - creates - - ▶ CompShape [Product]</pre>
+<pre class="jv">CompShape house = new CompShapeBuilder()
+    .setName("house").addComponent(new Rectangle(...)).addComponent(roof)
+    .setLocked(true).build();      // object exists only once it's complete</pre>
+<p><b>Why:</b> lots of optional settings + many parts. Avoids a giant constructor and half-configured CompShapes floating around.</p>
+</div></details>
+
+<details class="sol"><summary>Decorator: border, shadow, fill, in any combination</summary><div>
+<pre class="jv">                 AbstractShape {abstract}   [Component]
+                 + draw(), intersect(...)
+                    △                        △
+   Circle, Rectangle... [ConcreteComponents]   ShapeDecorator {abstract}  [Decorator]
+                                               - inner: AbstractShape  ◇──▶ AbstractShape
+                                               + draw() { inner.draw(); }
+                                               + intersect(x) { return inner.intersect(x); }
+                                                        △
+                                 BorderDecorator, ShadowDecorator, FillDecorator  [ConcreteDecorators]
+                                 + draw() { inner.draw(); drawBorder(); }</pre>
+<p><b>Client:</b> <code>AbstractShape s = new ShadowDecorator(new BorderDecorator(new Circle(...)));</code> and uses <code>s</code> anywhere an AbstractShape is expected; collision still works because intersect is forwarded to the wrapped shape.</p>
+</div></details>
+
+<details class="sol"><summary>Adapter: third-party Polygon with overlaps()</summary><div>
+<pre class="jv">CollisionClient [Client] ──▶ AbstractShape / CollisionDetector  [Target]
+                                      △
+                             PolygonAdapter  [Adapter]  ◇────▶  lib.Polygon  [Adaptee]
+                             - poly: Polygon                    + overlaps(other: Polygon): boolean
+                             + intersect(c: Circle): boolean
+                               { return poly.overlaps(toPolygon(c)); }</pre>
+<p><b>Client:</b> treats <code>new PolygonAdapter(libPolygon)</code> as an ordinary shape and calls intersect; the adapter converts the argument and translates the call into <code>overlaps</code>.</p>
+</div></details>
+
+<details class="sol"><summary>Bridge: shapes × rendering engines</summary><div>
+<pre class="jv">AbstractShape {abstract}  [Abstraction]  ◇───renderer───▶  «interface» Renderer  [Implementor]
++ draw()                                                   + drawLine(a, b)
+      △                                                    + drawCircle(center, r)
+Circle, Rectangle, LineSeg  [RefinedAbstractions]                  △
+  Circle.draw() { renderer.drawCircle(center, r); }   AsciiRenderer, PixelRenderer  [ConcreteImplementors]</pre>
+<p><b>Client:</b> <code>new Circle(c, r, new PixelRenderer()).draw()</code>. 4 shapes + 2 renderers = 6 classes instead of 8 combinations, and adding an SVG renderer is one class.</p>
+</div></details>
+
+<details class="sol"><summary>Proxy: bitmap loaded on first draw</summary><div>
+<pre class="jv">                 AbstractShape  [Subject]
+                 + draw(), intersect(...)
+                 △                     △
+BitmapShape  [RealSubject]        BitmapShapeProxy  [Proxy]  ◇──▶ BitmapShape
+(loads big bitmap from disk       - real: BitmapShape = null
+ in its constructor)              - file: String;  - bounds: Rectangle
+                                  + draw() { if (real == null) real = new BitmapShape(file);
+                                             real.draw(); }
+                                  + intersect(x) { return bounds.intersect(x); }  // no load needed</pre>
+<p><b>Client:</b> creates and uses <code>BitmapShapeProxy</code> as a normal shape; the expensive load happens only on the first draw (a <b>virtual proxy</b>).</p>
+</div></details>
+
+<details class="sol"><summary>Command: undo/redo for add, remove, move</summary><div>
+<pre class="jv">Editor  [Invoker]                         «interface» Command  [Command]
+- undo: Stack&lt;Command&gt;   ◇──────────▶      + execute()
+- redo: Stack&lt;Command&gt;                     + undo()
++ run(c), undo(), redo()                           △
+                              AddShapeCmd, RemoveShapeCmd, MoveShapeCmd  [ConcreteCommands]
+                              - drawing: CompShape (receiver), - shape, - dx, dy
+                                         │
+                                         ▼
+                              CompShape / Drawing  [Receiver]: add(), remove(), move()</pre>
+<pre class="jv">void run(Command c) { c.execute(); undo.push(c); redo.clear(); }
+void undo() { Command c = undo.pop(); c.undo(); redo.push(c); }
+void redo() { Command c = redo.pop(); c.execute(); undo.push(c); }
+// MoveShapeCmd.undo() moves the shape by (-dx, -dy)</pre>
+</div></details>
+
+<details class="sol"><summary>Chain of Responsibility: click goes front to back</summary><div>
+<pre class="jv">Canvas [Client] ──▶ ClickHandler {abstract}  [Handler]
+                    - next: ClickHandler  ◇──▶ ClickHandler   (successor)
+                    + handleClick(p: Point)
+                             △
+                    ShapeClickHandler  [ConcreteHandler]
+                    - shape: AbstractShape
+                    + handleClick(p) { if (shape.intersect(p) &amp;&amp; canHandle()) handle();
+                                       else if (next != null) next.handleClick(p); }</pre>
+<p><b>Client:</b> the canvas builds the chain in z-order (frontmost first) and calls <code>front.handleClick(p)</code>. If nobody handles it, it falls off the end (CoR's known drawback).</p>
+</div></details>
+
+<h2>Part 2: identify the architecture (with quality attribute)</h2>
+<p>The prof's version adds one thing to lesson 11: name the <b>quality attribute</b> that motivates the choice.</p>
+<div class="scroll"><table>
+<tr><th>Pattern</th><th>Main quality attributes</th><th>Example systems</th></tr>
+<tr><td>MVC</td><td><b>Modifiability &amp; reusability</b> (many views, presentation changes often)</td><td>Same data via web, mobile, desktop</td></tr>
+<tr><td>Layered</td><td><b>Maintainability &amp; security</b> (replace whole layers; critical assets inside)</td><td>Information systems; multi-platform systems</td></tr>
+<tr><td>Repository</td><td><b>Maintainability &amp; data sharing</b></td><td>CAD, IDEs</td></tr>
+<tr><td>Client-server</td><td><b>Availability &amp; scalability</b></td><td>Web and e-commerce; multi-tier information systems</td></tr>
+<tr><td>Pipe &amp; filter</td><td><b>Modifiability/reuse &amp; performance</b> (filters reordered/reused; can run in parallel)</td><td>Compilers, data processing, signal/medical image pipelines</td></tr>
+</table></div>
+<div class="walk"><h4>Try each, then reveal</h4>
+<div class="st"><p>1. Tax app: same return data in an editable form and a live summary, both in sync as the user types.</p><div class="an"><b>MVC</b>, for <b>modifiability</b>. One Model (the return data) with two Views (form, summary); edits go through the Controller to the Model, which notifies both views (Observer-style change notification), so they stay in sync.</div></div>
+<div class="st"><p>2. Online multiplayer chess: thousands of players connect to a central service holding the authoritative game state.</p><div class="an"><b>Client-server</b>, for <b>availability and scalability</b> (and consistency: one authoritative state on the server). Clients send moves over the network; servers validate them and can be replicated to handle load. Drawback: server is a single point of failure and lag depends on the network.</div></div>
+<div class="st"><p>3. Genomics: raw reads → alignment → variant calling → annotation → report, steps reorderable/reusable.</p><div class="an"><b>Pipe and filter</b>, for <b>modifiability/reuse</b> (and performance via parallel filters). Each step is an independent filter; pipes pass data along. Drawback: all filters must agree on a data format.</div></div>
+<div class="st"><p>4. Expense system: web/mobile front end, business-rules tier, relational database; each tier replaceable.</p><div class="an"><b>Layered</b> (presentation / business rules / data), for <b>maintainability</b>: a tier can be replaced as long as its interface stays the same. It's reasonably <b>two patterns</b>: layered tiers that also form a <b>multi-tier client-server</b> system (browser/mobile clients talking to servers over a network).</div></div>
+<div class="st"><p>5. Quality platform: linter, formatter, metrics, security scanner all read/write one common project model.</p><div class="an"><b>Repository</b>, for <b>maintainability and data sharing</b>. Tools never talk to each other, only through the shared model, so tools can be added or changed independently. Drawback: the repository is a single point of failure/bottleneck.</div></div>
+</div>
+
+<h2>Part 3: design test cases (movie recommender)</h2>
+<p>For every test give: <b>ID, input/setup, expected result, and the situation it targets</b>. Here's the format, then full answers.</p>
+<pre class="jv">@Test  // U-R2: updating an existing rating
+void rateMovie_updatesExistingRating() {
+  Recommender r = new Recommender(testMoviesFile);  // setup: movie 1 exists
+  r.rateMovie(1, 4);
+  r.rateMovie(1, 2);                                // call
+  assertEquals(2, r.getRating(1));                  // expected: new value replaces old
+  assertEquals(1, linesFor(1, "my_ratings.txt"));   // only one line for movie 1
+}</pre>
+
+<h3>Unit tests</h3>
+<details class="sol"><summary>parseMovies(path)</summary><div><div class="scroll"><table>
+<tr><th>ID</th><th>Input / setup</th><th>Expected</th><th>Targets</th></tr>
+<tr><td>P1</td><td>File with 2 valid lines, one with genres <code>Drama;Crime</code></td><td>2 movies; fields parsed correctly; genres = [Drama, Crime]</td><td>Well-formed file (normal case)</td></tr>
+<tr><td>P2</td><td>3 lines; line 2 has only 6 fields</td><td>Returns the 2 valid movies; warning mentions line 2; no exception</td><td>Malformed line is skipped, parsing continues</td></tr>
+<tr><td>P3</td><td>Line with year <code>19x4</code> or rating <code>abc</code></td><td>That line skipped and logged; others returned</td><td>Wrong data type in a field</td></tr>
+<tr><td>P4</td><td>Empty file (0 lines)</td><td>Empty list, no crash</td><td>Edge: zero-length input</td></tr>
+<tr><td>P5</td><td>Line with empty genre field <code>...,1994,,8.9,...</code></td><td>Assumption: movie kept with an empty genre list (state it)</td><td>Boundary: empty genre list</td></tr>
+<tr><td>P6</td><td>Fields with extra spaces <code> 1 , The Matrix , ...</code></td><td>Values trimmed, movie parsed</td><td>Whitespace robustness</td></tr>
+</table></div></div></details>
+
+<details class="sol"><summary>rateMovie(movieId, rating)</summary><div><div class="scroll"><table>
+<tr><th>ID</th><th>Input / setup</th><th>Expected</th><th>Targets</th></tr>
+<tr><td>R1</td><td>Movie 1 exists, never rated; <code>rateMovie(1, 4)</code></td><td>Rating 4 stored; my_ratings.txt has a line for movie 1 with 4</td><td>First-time rating</td></tr>
+<tr><td>R2</td><td><code>rateMovie(1, 4)</code> then <code>rateMovie(1, 2)</code></td><td>Stored rating is 2; file has exactly one line for movie 1</td><td>Updating an existing rating</td></tr>
+<tr><td>R3</td><td><code>rateMovie(1, 6)</code> and <code>rateMovie(1, 0)</code></td><td>Rejected (exception or error message); stored rating and file unchanged</td><td>Invalid value (just outside 1 to 5)</td></tr>
+<tr><td>R4</td><td><code>rateMovie(1, 1)</code> and <code>rateMovie(1, 5)</code></td><td>Both accepted</td><td>Boundary values</td></tr>
+<tr><td>R5</td><td><code>rateMovie(999, 3)</code>, no movie 999</td><td>Rejected with "movie not found"; file unchanged</td><td>Non-existent movie id</td></tr>
+</table></div></div></details>
+
+<details class="sol"><summary>similarity(userA, userB)</summary><div>
+<p><b>Assumption (state it first!):</b> score in [0, 1] computed only over movies both users rated; higher = more alike; no overlap → <b>undefined</b>, returned as 0 (or NaN) without crashing.</p>
+<div class="scroll"><table>
+<tr><th>ID</th><th>Input</th><th>Expected</th><th>Targets</th></tr>
+<tr><td>S1</td><td>A = {m1:5, m2:3, m3:1}, B = {m1:5, m2:3, m3:1}</td><td>Maximum score (1.0): most similar</td><td>Identical ratings</td></tr>
+<tr><td>S2</td><td>A = {m1:5, m2:4}, B = {m3:5, m4:2}</td><td>Undefined → 0 per assumption; no divide-by-zero crash</td><td>No movies in common</td></tr>
+<tr><td>S3</td><td>A = {m1:5, m2:4, m3:1}, B = {m1:5, m2:4, m4:2}, C = {m1:1, m2:2, m3:5}</td><td>sim(A,B) &gt; sim(A,C); m4 is ignored for (A,B)</td><td>Partial overlap, and a meaningful comparison</td></tr>
+<tr><td>S4</td><td>sim(A,B) vs sim(B,A)</td><td>Equal</td><td>Symmetry</td></tr>
+</table></div></div></details>
+
+<h3>System tests</h3>
+<details class="sol"><summary>"Recommends relevant movies the user has not already rated"</summary><div>
+<p><b>Setup:</b> movies.txt with M1 Drama (avg 9.0), M2 Drama (avg 8.5), M3 Drama (avg 6.0), M4 Comedy (avg 9.5), M5 Drama (avg 8.0). Assumption: relevance = shares a genre with movies the user rated highly, then higher average rating first.</p>
+<p><b>User actions:</b> start the app, rate M1 = 5 and M5 = 2, then request recommendations.</p>
+<p><b>Expected:</b> M1 and M5 do <b>not</b> appear (already rated). Drama movies come first, in order M2 then M3; M4 (Comedy) after them. <b>This catches</b> a rated movie leaking into the list, and a wrong ordering (e.g. M4 first just because its average is highest).</p>
+</div></details>
+<details class="sol"><summary>Missing or malformed movies.txt handled gracefully</summary><div>
+<p><b>Test A (missing):</b> setup: remove/rename movies.txt. Action: launch the app. Expected: message "movies.txt file not found", program ends cleanly (no stack trace, no crash).</p>
+<p><b>Test B (malformed):</b> setup: movies.txt with 3 valid lines, one line with 6 fields, one with a non-numeric year. Action: launch, browse movies, rate one. Expected: warnings naming the 2 bad line numbers, the 3 valid movies are listed and can be rated, the app keeps running.</p>
+</div></details>
+<button class="done-btn" data-done="me-official"></button>
+</section>
+
+<section id="me-slido" data-course="me3" hidden>
+<h1>Every Slido question from lecture</h1>
+<p class="lead">The prof collected all the in-lecture Slido questions. These are the closest thing to the real MCQs. "Select all" questions are turned into single choices listing the full correct set.</p>
+
+<h2>Software engineering basics</h2>
+<div class="q"><p>What type of application is Netflix?</p><button data-c>Interactive transaction-based application</button><button>Stand-alone application</button><button>Embedded control system</button><button>Batch processing system</button><div class="ex">Runs on remote servers, accessed by users from their own devices.</div></div>
+<div class="q"><p>Your car's anti-lock braking system (ABS) software is an example of:</p><button data-c>Embedded control system</button><button>Entertainment system</button><button>Data collection system</button><button>System of systems</button><div class="ex">Software controlling a hardware device.</div></div>
+<div class="q"><p>A university's monthly billing system that processes thousands of tuition payments overnight is:</p><button data-c>Batch processing system</button><button>Stand-alone application</button><button>Interactive transaction-based application</button><button>System for modeling and simulation</button><div class="ex">Large batches processed together without user interaction.</div></div>
+<div class="q"><p>Which are the (four essential) attributes of good software?</p><button data-c>Acceptability, dependability and security, efficiency, maintainability</button><button>All five, including usability</button><button>Usability, efficiency, maintainability</button><button>Acceptability and usability only</button><div class="ex">Usability is part of acceptability, not a separate one of the four.</div></div>
+
+<h2>Software processes and agile</h2>
+<div class="q"><p>Which scenarios fit the Waterfall model?</p><button data-c>Medical device system and aircraft control software</button><button>Campus social networking app and prototyping a new video game</button><button>All four scenarios</button><button>Only prototyping a new video game</button><div class="ex">Stable requirements, safety-critical, heavy documentation and verification.</div></div>
+<div class="q"><p>Checking that a system meets user needs and performs as intended is:</p><button data-c>Software validation</button><button>Software specification</button><button>Software development</button><button>Software evolution</button><div class="ex">Validation.</div></div>
+<div class="q"><p>Modifying the system for new requirements or user feedback is:</p><button data-c>Software evolution</button><button>Software validation</button><button>Software specification</button><button>Software development</button><div class="ex">Evolution.</div></div>
+<div class="q"><p>Defining what services the system should provide and its constraints is:</p><button data-c>Software specification</button><button>Software development</button><button>Software validation</button><button>Software evolution</button><div class="ex">Specification = what + constraints.</div></div>
+<div class="q"><p>Designing the database structure and UI layout belongs to:</p><button data-c>Software development</button><button>Software specification</button><button>Software validation</button><button>Software evolution</button><div class="ex">Design is part of development.</div></div>
+<div class="q"><p>A manager from another department keeps interrupting developers mid-sprint with urgent requests not in the sprint backlog. Who handles this?</p><button data-c>Scrum Master</button><button>Product Owner</button><button>Development Team</button><button>The developers individually</button><div class="ex">The Scrum Master shields the team and removes blockers (and points the manager to the Product Owner to get it into the backlog).</div></div>
+<div class="q"><p>The team must choose React or Angular for the frontend. Who decides?</p><button data-c>Development Team</button><button>Product Owner</button><button>Scrum Master</button><button>Stakeholders</button><div class="ex">HOW to build is the self-organizing team's call.</div></div>
+
+<h2>Requirements</h2>
+<div class="q"><p>Which is a functional requirement (AR escape room)?</p><button data-c>Detect the user's location in the room to display the right clues</button><button>Loading time under 5 seconds</button><button>Maintain high-resolution graphics</button><button>Compatible with iOS and Android</button><div class="ex">A service the system provides. The rest are constraints.</div></div>
+<div class="q"><p>Which is a non-functional requirement?</p><button data-c>Load each AR scene in under 3 seconds</button><button>Provide clues based on physical location</button><button>Support multiplayer in the same escape room</button><button>Let players tap virtual objects to interact</button><div class="ex">Performance constraint.</div></div>
+
+<h2>OOP and UML</h2>
+<div class="q"><p>Which Derived extends Base pairs make sense?</p><button data-c>Car extends Vehicle, and Tennis extends Sport</button><button>Lion extends Dog, and Car extends Vehicle</button><button>Book extends Textbook, and Tennis extends Sport</button><button>All four</button><div class="ex">"is-a" must hold: a Car is a Vehicle. A Book isn't necessarily a Textbook (it's the other way round), and a Lion isn't a Dog.</div></div>
+<div class="q"><p>Which best demonstrates polymorphism?</p><button data-c>The same method name in different classes, each implementing it differently</button><button>Creating three int variables</button><button>A subclass with exactly its parent's methods</button><button>Declaring a variable final</button><div class="ex">Same interface, different behaviour.</div></div>
+<div class="q"><p>Course registration system: which should be INSIDE the system boundary?</p><button data-c>Student login verification</button><button>Financial aid calculations</button><button>Classroom scheduling</button><button>Grade processing from other courses</button><div class="ex">Registration needs to know who the student is. The others belong to other systems (financial aid, facilities, records) that the registration system may talk to, so they're outside the boundary. This is a judgment call, so explain your reasoning on the exam.</div></div>
+<div class="q"><p>A class uses another class as a method parameter but doesn't store it as a field:</p><button data-c>Dependency</button><button>Association</button><button>Aggregation</button><button>Composition</button><div class="ex">Temporary "uses" = dependency (dashed arrow).</div></div>
+<div class="q"><p>What does <code>#</code> mean for a class member's visibility?</p><button data-c>Protected</button><button>Public</button><button>Private</button><button>Package</button><div class="ex">+ public, - private, # protected, ~ package.</div></div>
+<div class="q"><p>Composition vs aggregation, the key difference:</p><button data-c>Both: composition uses a solid diamond, and its part can't exist without the whole</button><button>Only the diamond style differs</button><button>Aggregation is stronger than composition</button><button>Only the lifetime differs</button><div class="ex">Answer "Both A and B" on the slide.</div></div>
+<div class="q"><p>Trip app: user enters a name, system checks if it's taken, then either asks for another name OR continues to details and save. Best UML diagram?</p><button data-c>Activity diagram</button><button>Use case diagram</button><button>Sequence diagram</button><button>State chart diagram</button><div class="ex">A workflow with a decision branch = activity diagram.</div></div>
+
+<h2>Design patterns</h2>
+<div class="q"><p>Notification system: email now, SMS and push coming; add types without modifying existing code.</p><button data-c>Factory Method</button><button>Builder</button><button>Decorator</button><button>Command</button><div class="ex">Delegate creation to subclasses; new type = new subclass.</div></div>
+<div class="q"><p>Drawing app: shapes rarely change, new operations (area, JSON/XML export, rendering) added often. Appropriate pattern(s)?</p><button data-c>Visitor</button><button>Visitor and Chain of Responsibility</button><button>Command and Factory Method</button><button>Factory Method</button><div class="ex">New operations without changing element classes.</div></div>
+<div class="q"><p>Which are structural patterns?</p><button data-c>Adapter, Composite, Proxy</button><button>Adapter, Iterator, Composite</button><button>Composite, Proxy, Visitor</button><button>All five listed</button><div class="ex">Iterator and Visitor are behavioral.</div></div>
+<div class="q"><p>Use the Visitor pattern when:</p><button data-c>Many classes with operations by concrete class; the structure rarely changes; new operations are added often</button><button>You need to support undo</button><button>The structure classes change often</button><button>Only when you need undo and new classes often</button><div class="ex">Undo is Command.</div></div>
+
+<h2>Architecture</h2>
+<div class="q"><p>Multiple UIs (web, mobile, desktop) showing the same data; presentation changes often.</p><button data-c>MVC: separates data management from presentation, allowing multiple views</button><button>Repository: all interfaces access a central store</button><button>Layered: each interface is a separate layer</button><div class="ex">Multiple views of the same model.</div></div>
+<div class="q"><p>University LMS: gradebook, submission tool, content editor, analytics, mobile app all use one central database and never talk to each other directly.</p><button data-c>Repository</button><button>MVC</button><button>Layered</button><button>Client-server</button><button>Pipe and filter</button><div class="ex">Shared central data, independent tools.</div></div>
+<div class="q"><p>Medical imaging: raw MRI → remove noise → enhance contrast → edge detection → compress; steps reusable in different orders.</p><button data-c>Pipe and filter</button><button>Client-server</button><button>MVC</button><button>Layered</button><div class="ex">Pipeline of independent transformations.</div></div>
+
+<h2>Testing and evolution</h2>
+<div class="q"><p>Perfect spell-checker, but users needed a grammar checker. This shows:</p><button data-c>Verification passed, validation failed</button><button>Validation passed, verification failed</button><button>Both failed</button><button>A coverage problem, not V&amp;V</button><div class="ex">Built the product right, but not the right product.</div></div>
+<div class="q"><p>Shipping: $5 under $50, $2 for $50 to $100, free over $100. Best partition test set?</p><button data-c>$0, $25, $50, $75, $100, $125, $200</button><button>$25, $75, $125</button><button>$49, $50, $100, $101</button><button>$1, $50, $100</button><div class="ex">It has values in the middle of every partition plus the boundaries (0, 50, 100), which is the slide's rule: boundaries plus mid-points. $49/$101 alone miss the mid-points.</div></div>
+<div class="q"><p>Legacy system with LOW quality and HIGH business value:</p><button data-c>Re-engineer or replace it</button><button>Scrap it</button><button>Continue normal maintenance</button><button>Phase it out immediately</button><div class="ex">Too valuable to drop, too poor to just patch.</div></div>
+<div class="q"><p>Largest share of maintenance (about 57%):</p><button data-c>Perfective (adding new features)</button><button>Corrective (fixing bugs)</button><button>Adaptive (new platforms)</button><button>Preventive (refactoring)</button><div class="ex">Corrective 24, adaptive 19, perfective 57.</div></div>
+<div class="q"><p>PRIMARY difference between refactoring and re-engineering:</p><button data-c>Refactoring is continuous preventive maintenance; re-engineering happens after costs increase</button><button>Refactoring changes functionality, re-engineering doesn't</button><button>Refactoring is more expensive</button><button>Refactoring needs automated tools, re-engineering is manual</button><div class="ex">Neither changes functionality.</div></div>
+<button class="done-btn" data-done="me-slido"></button>
 </section>
 </main>
 </div>

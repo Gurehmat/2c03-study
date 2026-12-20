@@ -7,6 +7,7 @@ A free study site for two McMaster Computing and Software finals, Fall 2026. Swi
 - 16 lessons that start from zero: software engineering basics, Java basics and exceptions, OOP and OOP in Java, UML, software processes and agile (Scrum), requirements engineering (incl. MIS), design patterns (intro + creational, structural, behavioral), architectural design (MVC, layered, repository, client-server, pipe and filter, with diagrams), design and implementation (reuse, configuration management, open source licenses), testing, and evolution/maintenance
 - Bonus lesson with topics from older offerings (SOLID, Strategy and Observer code, white-box coverage, bug estimation), drawn from the [OSCS](https://github.com/mac-egirls/oscs) 2ME3 notes; code examples are original
 - A pattern drill: name the pattern from code based on the lecture examples, a filterable table of all 23 patterns, pick-the-pattern scenarios, and model short answers
+- The prof's final practice questions solved (patterns on the A1 shape system with UML, architecture with quality attributes, test-case design), every lecture Slido question as a quiz, the official topic list with how deep to go
 - Short-answer templates, a 2-hour mock final (20 MCQ + 5 short answers with model answers), a cheat-sheet starter and a glossary with tap-to-define terms
 
 ## 2C03: Data Structures and Algorithms
