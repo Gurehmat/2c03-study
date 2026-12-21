@@ -165,3 +165,12 @@
     load(0);
   }
 }
+
+// in-page jumps on the Exam path (hash routing owns location.hash)
+document.addEventListener('click', (e) => {
+  const a = e.target.closest('[data-jump]');
+  if (!a) return;
+  e.preventDefault();
+  const t = document.getElementById(a.dataset.jump);
+  if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' });
+});

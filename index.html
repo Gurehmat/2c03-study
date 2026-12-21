@@ -66,7 +66,8 @@ main{padding:10px clamp(16px,4vw,48px) 80px;max-width:900px}
 <a href="#refsheet">The reference sheet</a>
 </nav>
 <nav aria-label="2ME3 lessons" data-course="me3" hidden>
-<a href="#me-home">Start here: exam plan</a>
+<a href="#me-path"><b>Exam path: start here</b></a>
+<a href="#me-home">Exam info &amp; plan</a>
 <a href="#me-glossary">Glossary</a>
 <h4>Part 1: before the midterm (35 to 40%)</h4>
 <a href="#me-basics">1. Software engineering basics</a>
@@ -293,7 +294,7 @@ svg.growth .fl{font:700 13px "Schibsted Grotesk",system-ui,sans-serif}
 <h1>Study repo</h1>
 <p class="lead">One place for every final. Pick a course; each has its own lessons, practice and mock exams, and your progress is saved in this browser.</p>
 <div class="hubg">
-<a class="hubc" href="#me-home"><h3>2ME3</h3><p>Intro to Software Development</p><p><b>Final: 2 hours</b>, 20 MCQ + 5 short answers · 1 double-sided cheat sheet</p><p>16 lessons from zero: Java, OOP, UML, process, requirements, 14 design patterns with a code drill, architecture, testing, evolution. Mock final + cheat sheet.</p><p><b class="pr" id="hub-me3"></b></p></a>
+<a class="hubc" href="#me-path"><h3>2ME3</h3><p>Intro to Software Development</p><p><b>Final: 2 hours</b>, 20 MCQ + 5 short answers · 1 double-sided cheat sheet</p><p>16 lessons from zero: Java, OOP, UML, process, requirements, 14 design patterns with a code drill, architecture, testing, evolution. Mock final + cheat sheet.</p><p><b class="pr" id="hub-me3"></b></p></a>
 <a class="hubc" href="#home"><h3>2C03</h3><p>Data Structures &amp; Algorithms</p><p>12 lessons with step-through visualizers, 3 mock exams with solutions, practice bank and reference sheet.</p><p><b class="pr" id="hub-c03"></b></p></a>
 </div>
 <div class="tip">Switch courses any time with the 2C03 / 2ME3 buttons in the top bar. "Mark this lesson as understood" at the end of each lesson fills in the progress here.</div>
@@ -1920,10 +1921,262 @@ Algorithm Median(A, B):
 <label style="display:block;margin:8px 0 12px">Search <input id="glossFind" type="search" placeholder="e.g. amortized" style="min-height:44px;padding:6px 10px;border:1px solid var(--line);border-radius:7px;background:var(--panel);width:min(100%,320px)"></label>
 <dl id="glossList" class="gl-list"></dl>
 </section>
+<section id="me-path" data-course="me3" hidden>
+<h1>Exam path: just go top to bottom</h1>
+<p class="lead">One page, built straight from the prof's three final review lectures (weeks 13 and 14). Each part is: <b>what the prof said you must know</b>, the facts in plain words, the review's own example questions answered, then a few quick checks. Ignore the rest of the site unless a part here confuses you.</p>
+<div class="key"><b>How to use it:</b> read each part, answer its quick checks, and only open a numbered lesson if a part confuses you. Rough timing: parts 1 and 2 (patterns + architecture) about 75 minutes, parts 3 to 8 about 15 to 20 minutes each.</div>
+<div class="scroll"><p>
+<a href="#me-path" data-jump="mp-p1">1. Design patterns</a> · <a href="#me-path" data-jump="mp-p2">2. Architecture</a> · <a href="#me-path" data-jump="mp-p3">3. Requirements</a> · <a href="#me-path" data-jump="mp-p4">4. Testing</a> · <a href="#me-path" data-jump="mp-p5">5. Evolution</a> · <a href="#me-path" data-jump="mp-p6">6. Design &amp; implementation</a> · <a href="#me-path" data-jump="mp-p7">7. Process &amp; agile</a> · <a href="#me-path" data-jump="mp-p8">8. Pre-midterm (Java, OOP, UML)</a> · <a href="#me-path" data-jump="mp-p9">9. Exam-room plan</a></p></div>
+
+<h2 id="mp-p1">Part 1. Design patterns (the biggest part)</h2>
+<div class="panel"><b>Prof's checklist (review slide):</b> what a design pattern is · the 3 types and how they differ · for each pattern: its <b>intent</b>, <b>when to use it</b>, <b>recognize it from code</b>, describe its <b>structure</b>. "The most important thing is knowing the intent with each pattern." Code you're asked to identify will be the same or similar to lecture/tutorial examples.</div>
+<p><b>Design pattern</b> = a reusable, proven solution to a common design problem (a description of the problem and the essence of its solution), usually using inheritance and polymorphism.</p>
+<p><b>3 types:</b> <b>Creational</b> = how objects get <i>made</i>. <b>Structural</b> = how objects are <i>put together / wrapped</i>. <b>Behavioral</b> = how objects <i>talk to each other</i> and split responsibilities.</p>
+
+<h3>The 14 you were taught, one row each</h3>
+<p>Read the "plain words" column, then the "spot it" column. That's 80% of what you need.</p>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Pattern</th><th>Plain words (intent)</th><th>Spot it in code</th><th>Lecture example</th><th>Drawback</th></tr></thead><tbody>
+<tr><td colspan="5"><b>Creational</b></td></tr>
+<tr><td><b>Factory Method</b></td><td>The class has a "make" method; <b>subclasses override it</b> to decide what gets made</td><td><code>makeRoom()</code> in the class itself; a subclass overrides it</td><td>MazeGame / BombedMazeGame; Application / Document</td><td>A new subclass for every kind of product</td></tr>
+<tr><td><b>Abstract Factory</b></td><td>A factory <b>object</b> that makes a whole <b>matching family</b> (all Mac widgets, all enchanted parts)</td><td>factory passed in as a parameter: <code>createMaze(MazeFactory f)</code>, <code>f.makeRoom()</code></td><td>MazeFactory / EnchantedMazeFactory; WidgetFactory (Mac vs MS)</td><td>Adding a new kind of product means changing every factory</td></tr>
+<tr><td><b>Builder</b></td><td>A <b>director</b> calls steps in order on a <b>builder</b>, then asks for the finished product. Same steps, different results.</td><td>lots of <code>builder.addX()</code> calls, then <code>getResult()</code></td><td>ConstructionApp + ConstructionWorker (review Example #1); MazeBuilder; RTF converter</td><td>Extra classes; overkill for simple objects</td></tr>
+<tr><td><b>Singleton</b></td><td><b>Only one</b> instance ever, reachable from anywhere</td><td>private constructor + <code>static instance()</code> + <code>if (x == null)</code></td><td>MazeFactory.instance()</td><td>Global state: hidden dependencies, hard to test</td></tr>
+<tr><td colspan="5"><b>Structural</b></td></tr>
+<tr><td><b>Adapter</b></td><td>A <b>translator</b> so an existing class fits the interface you need (plug adapter)</td><td>implements A, holds a <b>different</b> type B, translates each call</td><td>TextShape adapts TextView to Shape</td><td>Extra layer of indirection</td></tr>
+<tr><td><b>Bridge</b></td><td>Split into <b>two separate hierarchies</b> joined by a reference, so both can grow without a class for every combo</td><td>abstraction holds an "Imp" field; two inheritance trees</td><td>Window + WindowImp (Mac / MS)</td><td>More complex up front</td></tr>
+<tr><td><b>Composite</b></td><td><b>Tree</b> of parts and wholes; treat one item and a group <b>the same way</b> (folders and files)</td><td>implements A, holds a <b>list</b> of A, loops calling the same method</td><td>Picture of Graphics; Article of Paragraphs (In-Class Ex 6)</td><td>Hard to restrict what a group may contain</td></tr>
+<tr><td><b>Decorator</b></td><td><b>Wrap</b> an object to <b>add</b> features at run time, stackable</td><td>implements A, holds <b>one</b> A, calls it and adds something; <code>new X(new Y(new Z()))</code></td><td>TextView + Border + Scroll decorators</td><td>Many small look-alike objects; wrap order matters</td></tr>
+<tr><td><b>Proxy</b></td><td>A <b>stand-in</b> that <b>controls access</b> (lazy load, permissions, remote)</td><td>implements A, holds one A, checks/loads first, then forwards</td><td>ImageProxy loads Image on first draw</td><td>Extra layer can slow things down</td></tr>
+<tr><td colspan="5"><b>Behavioral</b></td></tr>
+<tr><td><b>Chain of Responsibility</b></td><td>Pass a request <b>down a chain</b> until someone handles it (support tiers)</td><td><code>successor</code> field; "if I can, handle; else successor.handle()"</td><td>Help request: PrintButton → PrintDialog → Application</td><td>Request might never be handled</td></tr>
+<tr><td><b>Command</b></td><td>Turn an <b>action into an object</b>, so you can queue, log and <b>undo</b> it</td><td><code>execute()</code> / <code>undo()</code>; invoker just calls execute</td><td>MenuItem + PasteCommand / OpenCommand</td><td>A class for every action</td></tr>
+<tr><td><b>Iterator</b></td><td>Walk through a collection <b>without knowing how it's stored</b></td><td><code>hasNext()</code> / <code>next()</code>, <code>createIterator()</code></td><td>List and SkipList iterators</td><td>Overkill for simple collections</td></tr>
+<tr><td><b>Mediator</b></td><td>A <b>central hub</b>; objects talk to it, not to each other (air traffic control)</td><td>widgets call <code>director.widgetChanged(this)</code></td><td>FontDialogDirector</td><td>The hub can become huge and complex</td></tr>
+<tr><td><b>Visitor</b></td><td>Add <b>new operations</b> without changing the element classes</td><td><code>accept(visitor)</code> + <code>visitX(this)</code></td><td>Compiler syntax tree: TypeCheckingVisitor</td><td>Adding a new element class means changing every visitor</td></tr>
+</tbody></table></div>
+<p><b>The other 9</b> (just know the category): Prototype = creational. Facade, Flyweight = structural. Interpreter, Template Method, Memento, Observer, State, Strategy = behavioral.</p>
+<div class="trap"><b>The 4 look-alikes:</b> Adapter, Decorator, Proxy and Composite all "hold another object". Ask: <b>holds a different type</b> and translates = Adapter. <b>Holds one of the same type and adds</b> = Decorator. <b>Holds one of the same type and controls access</b> = Proxy. <b>Holds a list of the same type</b> = Composite.</div>
+
+<h3>Review Example #1 (the one they showed)</h3>
+<pre class="jv">class ConstructionApp {
+  Construction createConstruction(ConstructionWorker worker) {
+    worker.initConstruction();
+    worker.addFloor();  worker.addRoom();  worker.addWall();  worker.addRoom();
+    return worker.getFinalConstruction();
+  }
+}</pre>
+<p><b>Answer: Builder.</b> ConstructionApp = director (decides the order of steps). ConstructionWorker = builder (does each step). getFinalConstruction() = get the product. Hand in a different worker and the same steps build something different. The prof said: if you can recognize this one, practise recognizing every pattern the same way.</p>
+
+<h3>How to write a "which pattern?" short answer</h3>
+<div class="panel"><b>1.</b> Name + category. <b>2.</b> The problem, in the intent's words. <b>3.</b> Map the roles to the scenario's classes (or draw a small UML box diagram with roles). <b>4.</b> One drawback. If two patterns could fit, say why yours fits better.</div>
+<details class="sol"><summary>Worked example: "A text editor needs undo for typing, deleting and formatting. Which pattern?"</summary><div><p><b>Command</b> (behavioral). Its intent is to encapsulate a request as an object so it can be queued, logged and undone. Each action becomes a command object: TypeCommand, DeleteCommand, FormatCommand, each with <code>execute()</code> and <code>undo()</code>, holding the Document (the receiver). The editor (invoker) runs a command and pushes it on a history stack; undo pops the last one and calls its <code>undo()</code>. Drawback: a separate class for every action.</p></div></details>
+
+<h3>Quick checks</h3>
+<div class="q"><p>A class's constructor is private and it has <code>static Logger getInstance()</code>.</p><button data-c>Singleton</button><button>Factory Method</button><button>Proxy</button><button>Builder</button><div class="ex">Private constructor + static access method.</div></div>
+<div class="q"><p><code>class Folder implements Item { List&lt;Item&gt; items; int size() { loop: total += i.size(); } }</code></p><button data-c>Composite</button><button>Decorator</button><button>Iterator</button><button>Observer</button><div class="ex">Same type inside and out, a list, the same method looped.</div></div>
+<div class="q"><p><code>class Milk implements Coffee { Coffee inner; double cost() { return inner.cost() + 0.5; } }</code></p><button data-c>Decorator</button><button>Adapter</button><button>Proxy</button><button>Composite</button><div class="ex">Holds ONE of the same type and ADDS something.</div></div>
+<div class="q"><p><code>class StripeAdapter implements Payment { StripeAPI api; void pay(double x) { api.makeCharge(x*100); } }</code></p><button data-c>Adapter</button><button>Bridge</button><button>Decorator</button><button>Proxy</button><div class="ex">Holds a DIFFERENT type and translates the call.</div></div>
+<div class="q"><p><code>Maze createMaze(MazeFactory factory) { Room r = factory.makeRoom(1); ... }</code></p><button data-c>Abstract Factory</button><button>Factory Method</button><button>Builder</button><button>Singleton</button><div class="ex">The factory object is passed in.</div></div>
+<div class="q"><p>Each handler has a <code>successor</code> and calls <code>successor.handleHelp()</code> if it can't handle the request.</p><button data-c>Chain of Responsibility</button><button>Mediator</button><button>Command</button><button>Observer</button><div class="ex">Pass it down the chain.</div></div>
+<div class="q"><p>Shapes rarely change, but you keep adding operations (area, export to JSON).</p><button data-c>Visitor</button><button>Factory Method</button><button>Command</button><button>Bridge</button><div class="ex">New operations without touching element classes.</div></div>
+<div class="q"><p>Which are ALL structural?</p><button data-c>Adapter, Composite, Proxy</button><button>Adapter, Iterator, Composite</button><button>Builder, Bridge, Proxy</button><button>Composite, Visitor, Decorator</button><div class="ex">Iterator and Visitor are behavioral; Builder is creational.</div></div>
+<p>More practice: the <a href="#me-drill">pattern code drill</a> (20 snippets) and the <a href="#me-official">prof's practice questions</a>.</p>
+
+<h2 id="mp-p2">Part 2. Architectural design</h2>
+<div class="panel"><b>Prof's checklist:</b> what architectural design is and why it matters · design decisions, and how <b>non-functional requirements</b> affect architecture · for each architectural pattern: describe it, recognize an example, when to use it, <b>pros and cons</b> · <b>recommend a pattern for a scenario</b> and draw it · application architectures.</div>
+<p><b>Architectural design</b> = deciding how the whole system is organized: its major components and how they connect. It's the link between requirements and design. <b>Why it matters:</b> communication with stakeholders, analysis of whether it can meet the NFRs, and reuse across similar systems. Do it early, even in agile, because changing an architecture later affects many components.</p>
+<p><b>NFRs drive the architecture:</b> performance → a few large components, little communication · security → layered, critical stuff in the inner layer · safety → safety features in a few components · availability → redundant components · maintainability → small replaceable components.</p>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Pattern</th><th>What it is</th><th>Use when</th><th>Pros</th><th>Cons</th><th>Quality attribute</th></tr></thead><tbody>
+<tr><td><b>MVC</b></td><td>Model (data), View (display), Controller (user input)</td><td>Many ways to view/interact with the same data; UI changes often</td><td>Data and views change independently</td><td>Extra complexity for simple apps</td><td>Modifiability, reusability</td></tr>
+<tr><td><b>Layered</b></td><td>Stacked layers; each uses only the one below</td><td>Building on existing systems; multi-level security; a team per layer</td><td>Replace a whole layer if the interface stays the same</td><td>Performance (every request goes through layers); clean split is hard</td><td>Maintainability, security</td></tr>
+<tr><td><b>Repository</b></td><td>All components share one central data store, never talk directly</td><td>Lots of data stored long-term and shared (IDE, CAD)</td><td>Components independent; data managed in one place</td><td>Single point of failure; bottleneck</td><td>Maintainability, data sharing</td></tr>
+<tr><td><b>Client-server</b></td><td>Services on separate servers; clients reach them over a network</td><td>Shared data accessed from many locations</td><td>Servers can be distributed and replicated</td><td>Depends on the network; each server is a single point of failure</td><td>Availability, scalability</td></tr>
+<tr><td><b>Pipe &amp; filter</b></td><td>Data flows through a chain of transformations</td><td>Data processing in stages (batch, compilers, image processing)</td><td>Easy to understand; reuse and add stages</td><td>Stages must agree on a data format; parsing overhead</td><td>Modifiability/reuse, performance</td></tr>
+</tbody></table></div>
+<p><b>How to draw them</b> (boxes and arrows, label with the scenario's names):</p>
+<pre class="jv">MVC:            [View] &lt;-&gt; [Controller] -&gt; [Model] --notifies--&gt; [View]
+Layered:        [ UI ]
+                [ Business logic ]
+                [ Data access / database ]
+Repository:     [Tool A]   [Tool B]
+                     \       /
+                  [ Central repository ]
+                     /       \
+                [Tool C]   [Tool D]
+Client-server:  [Client] [Client] [Client]
+                      \     |     /
+                     ( Internet )
+                      /     |     \
+               [Server] [Server] [Server]
+Pipe & filter:  [input] -&gt; (step 1) -&gt; (step 2) -&gt; (step 3) -&gt; [output]</pre>
+<h3>Review Examples #2 and #3</h3>
+<details class="sol"><summary>#2: a system like Spotify / Apple Music that distributes music on the Internet</summary><div><p><b>Client-server.</b> Draw many clients (phone app, desktop app, web) connected over the Internet to servers (catalogue server, music streaming server, user account server). Why: lots of users in many locations need access to shared music data; servers can be distributed and replicated to handle load (availability/scalability). Con: depends on the network, and if a server goes down that service is unavailable.</p></div></details>
+<details class="sol"><summary>#3: an online bookstore like Amazon where users browse and buy books</summary><div><p><b>MVC</b> (the review's answer). Model = books, carts, orders, users. View = web/mobile pages showing listings and the cart. Controller = handles clicks like search, add to cart, checkout, and updates the model. Why: the same data is shown in many ways (web, mobile, search results, cart), and the UI changes often. Also fine to add: real e-commerce is multi-tier client-server with a layered server side.</p></div></details>
+<p><b>Application architectures (one line each):</b> data processing → pipe and filter · transaction processing (ATM) → input / process / output · information systems → layered (UI, communication, information retrieval, database) · web/e-commerce → multi-tier client-server · language processing (compilers) → pipe and filter, or repository inside an IDE.</p>
+<h3>Quick checks</h3>
+<div class="q"><p>Several tools (linter, formatter, scanner) all read and write one shared project model and never talk to each other.</p><button data-c>Repository</button><button>Client-server</button><button>MVC</button><button>Pipe and filter</button><div class="ex">Shared central data.</div></div>
+<div class="q"><p>Raw MRI → remove noise → enhance contrast → compress, steps reusable in any order.</p><button data-c>Pipe and filter</button><button>Layered</button><button>Repository</button><button>MVC</button><div class="ex">A chain of transformations.</div></div>
+<div class="q"><p>Same data shown in web, mobile and desktop UIs that change often.</p><button data-c>MVC</button><button>Repository</button><button>Layered</button><button>Client-server</button><div class="ex">Many views of one model.</div></div>
+<div class="q"><p>The most important NFR is security. The architecture should be:</p><button data-c>Layered, with critical assets in the inner layers</button><button>A few large components</button><button>Lots of small replaceable components</button><button>Redundant servers</button><div class="ex">Large = performance; small = maintainability; redundant = availability.</div></div>
+<div class="q"><p>A disadvantage of the repository pattern:</p><button data-c>The repository is a single point of failure</button><button>Components must talk to each other directly</button><button>Hard to add new tools</button><button>Data format must be agreed between stages</button><div class="ex">The last one is pipe and filter.</div></div>
+
+<h2 id="mp-p3">Part 3. Requirements engineering</h2>
+<div class="panel"><b>Prof's checklist:</b> what RE and a requirement are · user vs system requirements · functional vs non-functional · the 3 key activities (elicitation, specification, validation): for each, the process and techniques.</div>
+<p><b>Requirement</b> = a service the system must provide, or a constraint on how it works. <b>RE</b> = finding out, writing down and checking the requirements.</p>
+<div class="scroll"><table>
+<tr><th>User requirement</th><th>System requirement</th></tr>
+<tr><td>High level, plain language, for customers. "Generate monthly reports of supplier costs."</td><td>Detailed and precise, for developers. "Generate the report for printing after 17:30 on the last working day of the month."</td></tr>
+</table></div>
+<div class="scroll"><table>
+<tr><th>Functional</th><th>Non-functional</th></tr>
+<tr><td>A <b>service</b> the system does. "Generate a daily list of patients expected at each clinic."</td><td>A <b>constraint</b> on the whole system: speed, security, reliability, laws, standards. "Load in under 2 seconds."</td></tr>
+</table></div>
+<p><b>3 kinds of NFR:</b> <b>product</b> (how the product behaves: speed, usability, reliability) · <b>organizational</b> (company rules: which language or process to use) · <b>external</b> (laws, regulations, ethics, e.g. privacy law).</p>
+<div class="scroll"><table>
+<tr><th>Activity</th><th>What it is</th><th>Process / techniques</th></tr>
+<tr><td><b>Elicitation</b></td><td>Finding out what stakeholders need</td><td>Process: discovery → classification and organization → prioritization and negotiation. Techniques: <b>interviews</b>, <b>observation / ethnography</b>, <b>stories and scenarios</b></td></tr>
+<tr><td><b>Specification</b></td><td>Writing the requirements down in a document</td><td>Structured spec fields: <b>function name, inputs, outputs, info needed for the computation, action taken, pre- and post-conditions</b>. Use cases describe interactions.</td></tr>
+<tr><td><b>Validation</b></td><td>Showing the requirements define what the customer <b>really</b> wants</td><td>Checks: <b>validity, consistency, completeness, realism, verifiability</b>. Techniques: <b>reviews, prototyping, test-case generation</b></td></tr>
+</table></div>
+<h3>Review Examples #4.1 and #4.2</h3>
+<details class="sol"><summary>#4.1: which is the user requirement and which is the system requirement?</summary><div><p>"Generate monthly reports showing the costs of all suppliers for a specific month" = <b>user</b> requirement (high level, no precise details). "Generate the report for printing after 17:30 on the last working day of the month" = <b>system</b> requirement (precise time and day).</p></div></details>
+<details class="sol"><summary>#4.2: which is functional and which is non-functional?</summary><div><p>"Implement patient privacy provisions as set out in HStan-03-2006-priv" = <b>non-functional</b> (an external/legislative constraint on the whole system). "Generate each day, for each clinic, a list of patients expected to attend appointments" = <b>functional</b> (a service it provides).</p></div></details>
+<h3>Quick checks</h3>
+<div class="q"><p>"The app must work on iOS and Android."</p><button data-c>Non-functional</button><button>Functional</button><div class="ex">A constraint (portability), not a service.</div></div>
+<div class="q"><p>"Players can create a room and invite friends with a code."</p><button data-c>Functional</button><button>Non-functional</button><div class="ex">A service the system provides.</div></div>
+<div class="q"><p>Checking that two requirements don't contradict each other is the:</p><button data-c>Consistency check</button><button>Completeness check</button><button>Realism check</button><button>Verifiability check</button><div class="ex">Consistency = no conflicts.</div></div>
+<div class="q"><p>Which is an elicitation technique (not a validation technique)?</p><button data-c>Ethnography / observation</button><button>Requirements reviews</button><button>Test-case generation</button><button>Prototyping to check requirements</button><div class="ex">Elicitation: interviews, ethnography, stories and scenarios.</div></div>
+
+<h2 id="mp-p4">Part 4. Software testing</h2>
+<div class="panel"><b>Prof's checklist:</b> goals of testing (validation vs defect testing) · verification vs validation · testing vs inspection · the stages (development, release, user; unit, component, system) · partition and guideline-based testing · types: unit, component, system, release, alpha, beta, acceptance · test-first development.</div>
+<ul>
+<li><b>Validation testing</b> shows the software meets its requirements. <b>Defect testing</b> tries to find bugs (a successful test makes it fail).</li>
+<li><b>Verification</b> = "built the product right?" (matches the spec). <b>Validation</b> = "built the right product?" (what users actually need).</li>
+<li><b>Inspection</b> = static (read the code, don't run it). <b>Testing</b> = dynamic (run it). They complement each other; inspections can't check performance or usability.</li>
+<li>Testing shows bugs are there, <b>never that there are none</b>.</li>
+</ul>
+<h3>Review Example #5: the 3 stages (memorize this table)</h3>
+<div class="scroll"><table>
+<tr><th></th><th>Development</th><th>Release</th><th>User</th></tr>
+<tr><td><b>Who</b></td><td>The development team</td><td>A separate testing team</td><td>Users / customers</td></tr>
+<tr><td><b>When</b></td><td>During development</td><td>Before release of a complete version</td><td>After release testing, in the user's environment</td></tr>
+<tr><td><b>Goal</b></td><td>Find bugs (defect testing)</td><td>Show it meets requirements and is ready (validation, black-box)</td><td>Check it works in real conditions; decide whether to accept it</td></tr>
+</table></div>
+<div class="scroll"><table>
+<tr><th>Type</th><th>Trigger words in a scenario</th></tr>
+<tr><td><b>Unit</b></td><td>one method/class, "tested independently", "in isolation"</td></tr>
+<tr><td><b>Component</b></td><td>several units combined, testing their <b>interfaces</b></td></tr>
+<tr><td><b>System</b></td><td>all components integrated, "works in its entirety", interactions</td></tr>
+<tr><td><b>Release</b></td><td>separate team, before release, meets requirements</td></tr>
+<tr><td><b>Alpha</b></td><td>users test with the developers, at the developer's site</td></tr>
+<tr><td><b>Beta</b></td><td>released to many users in many different settings</td></tr>
+<tr><td><b>Acceptance</b></td><td>the customer tests in their own environment to decide whether to accept it</td></tr>
+</table></div>
+<p><b>Partition testing:</b> group inputs that behave the same; test a value from each group plus the <b>boundaries</b>. Accepts 18 to 65 → test 17, 18, 40, 65, 66. <b>Guideline-based:</b> force every error message, overflow buffers, repeat inputs, try too-big/too-small results, and for lists test empty, one item, first/middle/last.</p>
+<p><b>Test-first (TDD):</b> write a test → run it, it fails → write the code → it passes → next small piece. Benefits: every bit of code has a test, a regression suite builds up, easier debugging, tests act as documentation.</p>
+<h3>Review Examples #6.1 and #6.2</h3>
+<details class="sol"><summary>#6.1: video-conferencing app on many platforms, many integrated components, must work "in its entirety"</summary><div><p><b>System testing.</b> The streaming, chat, file sharing and screen sharing components have to be integrated and tested together, focusing on how they interact, on every platform. "Works correctly in its entirety" is the giveaway.</p></div></details>
+<details class="sol"><summary>#6.2: banking app's calculateInterest() must be tested independently</summary><div><p><b>Unit testing.</b> One method tested in isolation. Use partition testing: normal values, zero principal/rate/years, very large values, negative inputs (should be rejected).</p></div></details>
+<h3>Quick checks</h3>
+<div class="q"><p>A perfect spell-checker, but users needed a grammar checker:</p><button data-c>Verification passed, validation failed</button><button>Validation passed, verification failed</button><button>Both failed</button><button>A coverage problem</button><div class="ex">Built it right, built the wrong thing.</div></div>
+<div class="q"><p>Release testing is done by:</p><button data-c>A separate testing team, usually black-box</button><button>The programmers who wrote the code</button><button>The customer in their own environment</button><button>Random users in many settings</button><div class="ex">Customer env = acceptance; many users = beta.</div></div>
+<div class="q"><p>Component testing focuses on:</p><button data-c>Interfaces between combined units</button><button>A single method</button><button>The user's environment</button><button>Load beyond the limits</button><div class="ex">Unit = method, component = interfaces, system = interactions.</div></div>
+
+<h2 id="mp-p5">Part 5. Software evolution</h2>
+<div class="panel"><b>Prof's checklist:</b> what evolution is · legacy systems: how to assess them (business value + system quality) and the 4 strategies · types of maintenance · re-engineering vs refactoring.</div>
+<ul>
+<li><b>Evolution</b> = changing software after it's in use, for new requirements. Change is inevitable; 60 to 90% of software cost is evolution.</li>
+<li><b>Maintenance types:</b> <b>corrective</b> = fix bugs (24%) · <b>adaptive</b> = new platform/OS (19%) · <b>perfective</b> = add features (<b>57%, the biggest</b>).</li>
+<li><b>Maintenance prediction:</b> changes depend on interface complexity, volatile requirements and business processes; maintainability depends on component complexity. <b>Process metrics</b> (if these go up, maintainability is declining): number of corrective requests, average time to implement a change, number of outstanding change requests, average impact analysis time.</li>
+<li><b>Re-engineering</b> = restructure/rewrite a <b>legacy</b> system <b>without changing what it does</b>, done <b>later</b> when maintenance costs are rising, often with tools. Cost factors: software quality, tool support, amount of data conversion, expert staff available.</li>
+<li><b>Refactoring</b> = small <b>continuous</b> improvements during development, "preventative maintenance" (extract method, pull up method, consolidate conditional).</li>
+<li><b>Bad smells:</b> duplicate code, long methods, switch statements (use polymorphism), data clumping (make an object), speculative generality (delete it).</li>
+</ul>
+<div class="quad">
+<div class="qc"><small>High value, LOW quality</small><b>Re-engineer</b> or replace</div>
+<div class="qc"><small>High value, HIGH quality</small><b>Keep</b>, normal maintenance</div>
+<div class="qc"><small>Low value, LOW quality</small><b>Scrap</b> it</div>
+<div class="qc"><small>Low value, HIGH quality</small><b>Keep</b> maintaining; replace or scrap if changes get expensive</div>
+</div>
+<h3>Quick checks</h3>
+<div class="q"><p>Largest share of maintenance (~57%):</p><button data-c>Perfective (new features)</button><button>Corrective (bug fixes)</button><button>Adaptive (new platforms)</button><button>Preventive</button><div class="ex">Perfective.</div></div>
+<div class="q"><p>Primary difference between refactoring and re-engineering:</p><button data-c>Refactoring is continuous preventive work; re-engineering happens after maintenance costs rise</button><button>Refactoring changes functionality</button><button>Refactoring is more expensive</button><button>Re-engineering is always manual</button><div class="ex">Neither changes functionality.</div></div>
+<div class="q"><p>Legacy system: low quality, high business value.</p><button data-c>Re-engineer or replace</button><button>Scrap</button><button>Normal maintenance</button><button>Phase out now</button><div class="ex">Too valuable to scrap, too poor to just patch.</div></div>
+
+<h2 id="mp-p6">Part 6. Design and implementation</h2>
+<div class="panel"><b>Prof's checklist:</b> the OO design process · design patterns and design problems · Module Interface Specification · implementation issues (reuse, configuration management, host-target) · open source and the GPL / LGPL / BSD licenses.</div>
+<ul>
+<li><b>OO design process:</b> (1) define the system boundary/context, (2) design the architecture, (3) identify the object classes (nouns = classes, verbs = methods), (4) make design models (structural + dynamic), (5) specify interfaces.</li>
+<li><b>Design problems → patterns:</b> tell several objects another's state changed = Observer · access a collection the same way regardless of how it's stored = Iterator · extend a class's functionality at run time = Decorator.</li>
+<li><b>MIS</b> (Module Interface Specification): a precise template of what a module does: <b>uses</b> (imports), <b>syntax</b> (exported constants, types, routine names with inputs/outputs/exceptions), <b>semantics</b> (state variables, state invariant, what each routine does).</li>
+<li><b>Reuse</b> levels: abstraction (patterns), object, component, system. Costs: finding it, buying it, adapting it, integrating it.</li>
+<li><b>Configuration management:</b> version management (Git), system integration/building (Make), problem tracking (Bugzilla), release management.</li>
+<li><b>Host-target:</b> develop on one machine (host), run on another (target). High-availability systems deploy on more than one platform; components that talk a lot go close together.</li>
+<li><b>Licenses:</b> <b>GPL</b> = reciprocal: use it and your code must be open source too. <b>LGPL</b> = you can <b>link</b> to it without opening your code, but changes to the library itself must be published. <b>BSD</b> = non-reciprocal: use it in closed products freely.</li>
+</ul>
+<div class="q"><p>You want to use an open source library inside a closed-source product you sell, modifying the library, without releasing anything.</p><button data-c>BSD</button><button>GPL</button><button>LGPL</button><div class="ex">Only BSD has no obligation to republish.</div></div>
+<div class="q"><p>Git is a tool for which configuration management activity?</p><button data-c>Version management</button><button>System integration</button><button>Problem tracking</button><button>Release management</button><div class="ex">Tracks versions of components.</div></div>
+
+<h2 id="mp-p7">Part 7. Software process and agile (week 14 review)</h2>
+<ul>
+<li><b>4 activities in every process:</b> <b>specification</b> (what it should do) · <b>development</b> (design + implementation) · <b>validation</b> (check it's what the customer wants) · <b>evolution</b> (change it for new needs).</li>
+<li><b>Plan-driven</b>: plan everything first, measure progress against the plan. <b>Agile</b>: plan incrementally, easy to change. Shift: follow the plan → adapt to change; big delivery → iterative releases; heavy documentation → working software; predict and control → inspect and adapt.</li>
+<li><b>Waterfall</b>: sequential phases, each signed off before the next (requirements → design → implementation and unit testing → integration and system testing → operation and maintenance). Problem: inflexible, hard to change once underway. Good for stable, safety-critical projects (medical devices, aircraft).</li>
+<li><b>Incremental</b>: specification, development and validation interleaved. <b>Integration &amp; configuration</b>: built from existing COTS components.</li>
+<li><b>Scrum:</b> <b>Product Owner</b> = WHAT (owns and prioritizes the backlog) · <b>Scrum Master</b> = HOW (removes blockers, runs ceremonies, can't assign tasks) · <b>Dev team</b> = BUILD (3 to 9, self-organizing). Artifacts: product backlog, sprint backlog, sprint (2 to 4 weeks), user stories. Ceremonies: sprint planning, daily standup, sprint <b>review</b> (demo the product), sprint <b>retrospective</b> (improve the process), backlog grooming.</li>
+</ul>
+<div class="q"><p>A manager keeps interrupting developers mid-sprint with new requests. Who deals with it?</p><button data-c>Scrum Master</button><button>Product Owner</button><button>Development team</button><button>Each developer</button><div class="ex">Shields the team, removes blockers.</div></div>
+<div class="q"><p>Who picks React vs Angular?</p><button data-c>Development team</button><button>Product Owner</button><button>Scrum Master</button><button>Stakeholders</button><div class="ex">HOW to build = the team.</div></div>
+<div class="q"><p>Designing the database and UI layout is which activity?</p><button data-c>Development</button><button>Specification</button><button>Validation</button><button>Evolution</button><div class="ex">Design is part of development.</div></div>
+
+<h2 id="mp-p8">Part 8. Before the midterm (35 to 40% of the exam)</h2>
+<p><b>SE basics:</b> 4 attributes of good software: <b>maintainability, dependability &amp; security, efficiency, acceptability</b>. Generic vs customized product: the difference is <b>who owns the specification</b> (developer vs customer). Application types: stand-alone, interactive transaction-based (Netflix, Amazon), embedded control (ABS brakes, Fitbit), batch processing (payroll, billing), entertainment, modeling and simulation, data collection (sensors), systems of systems.</p>
+<p><b>Java basics</b> (the prof's bolded list says these WILL appear):</p>
+<ul>
+<li><code>int / int</code> drops the decimal: <code>7 / 2</code> is 3. <code>%</code> is the remainder. <code>(int) 9.9</code> is 9. A <code>double</code> prints with a decimal (<code>3.0</code>).</li>
+<li><code>i++</code> uses then adds; <code>++i</code> adds then uses. <code>&amp;&amp;</code> before <code>||</code>, left to right; assignment goes right to left.</li>
+<li>do-while runs at least once. switch without <code>break</code> falls through into the next cases.</li>
+<li><b>try-catch</b> handles an exception right there; the rest of the try is skipped, then code after the try-catch keeps running. <code>finally</code> always runs. <b>throws</b> in the header passes the exception to the caller.</li>
+</ul>
+<pre class="jv">try {
+    int result = numerator / denominator;          // risky line(s) only
+    System.out.println("Result: " + result);
+} catch (ArithmeticException e) {
+    System.out.println("Error: Division by zero is not allowed.");
+}
+System.out.println("Program continues...");         // still runs</pre>
+<p><b>OOP:</b> <b>encapsulation</b> = bundle data + methods, control visibility (private fields) · <b>inheritance</b> = reuse a parent's stuff (<code>extends</code>) · <b>polymorphism</b> = same method name, different behaviour per class · <b>abstraction</b> = generalize the common parts.</p>
+<div class="scroll"><table>
+<tr><th></th><th>Class</th><th>Abstract class</th><th>Interface</th></tr>
+<tr><td>Can <code>new</code> it?</td><td>Yes</td><td>No</td><td>No</td></tr>
+<tr><td>Methods</td><td>All with bodies</td><td>Mix of abstract and with bodies</td><td>Abstract, plus <code>default</code>/static ones</td></tr>
+<tr><td>Fields</td><td>Any</td><td>Any</td><td>Only constants (public static final)</td></tr>
+<tr><td>How many?</td><td colspan="2">extend only ONE class</td><td>implement MANY</td></tr>
+</table></div>
+<p><b>Which method runs?</b> Overloading (same name, different parameters) is picked at compile time from the <b>declared</b> types. Overriding (subclass rewrites it) is picked at run time from the <b>real object</b>. <code>Pet p = new Dog(); owner.care(p);</code> picks <code>care(Pet)</code>.</p>
+<p><b>UML:</b> structural model = <b>class diagram</b> · interaction = <b>use case</b> and <b>sequence</b> diagrams · behavioral = <b>activity</b> (a workflow with decisions) and <b>state</b> diagrams (one object's states). Visibility: + public, - private, # protected. Arrows: hollow triangle = inheritance, dashed hollow triangle = implements, hollow diamond = aggregation (part can exist alone), filled diamond = composition (part dies with the whole), dashed arrow = dependency (used as a parameter only). Sequence diagram: objects across the top, dashed lifelines down, time goes down, X = destroyed.</p>
+<div class="q"><p><code>double d = 9 / 2;</code> What is d?</p><button data-c>4.0</button><button>4.5</button><button>4</button><button>5.0</button><div class="ex">Int division first, then stored as a double.</div></div>
+<div class="q"><p>A class uses another only as a method parameter. UML relationship?</p><button data-c>Dependency</button><button>Association</button><button>Aggregation</button><button>Composition</button><div class="ex">Dashed arrow.</div></div>
+<div class="q"><p>Best diagram for "enter a trip name, check if taken, then either re-enter or continue":</p><button data-c>Activity diagram</button><button>Sequence diagram</button><button>Use case diagram</button><button>State diagram</button><div class="ex">A workflow with a decision.</div></div>
+<div class="q"><p>The ABS brake software in a car is a:</p><button data-c>Embedded control system</button><button>Data collection system</button><button>Batch processing system</button><button>System of systems</button><div class="ex">Software controlling hardware.</div></div>
+<p>To actually practise the Java, do a few rounds of the <a href="#me-gym">Code gym</a> (try/catch, switch, overloading).</p>
+
+<h2 id="mp-p9">Part 9. In the exam room</h2>
+<ol class="steps">
+<li><b>Do the 20 multiple choice first</b>, quickly. Most come straight from the tables on this page and the Slido questions.</li>
+<li><b>Short answers:</b> for "which pattern" use the 4 steps (name + category, intent, roles, drawback). For architecture: name it, draw the boxes, one pro, one con, the quality attribute. For testing: name the type and quote the trigger words from the scenario.</li>
+<li><b>Never leave one blank.</b> Name a pattern and say what problem it solves, and you usually get part marks even if it's not the expected one.</li>
+<li><b>Cheat sheet:</b> copy the Part 1 pattern table, the Part 2 architecture table, the Part 4 stages table, and the try-catch template.</li>
+</ol>
+<button class="done-btn" data-done="me-path"></button>
+</section>
 <section id="me-home" data-course="me3" hidden>
 <h1>Ace the 2ME3 final.</h1>
 <p class="lead">Two hours, <b>20 multiple choice + 5 short answers</b>, one double-sided cheat sheet. It covers the whole course, with about <b>60 to 65% on stuff after the midterm</b> (design patterns, architecture, requirements, testing, evolution). Every lesson here starts from zero, so you don't need to remember anything.</p>
 
+<div class="key"><b>Short on time? Use the <a href="#me-path">Exam path</a>:</b> one page that follows the prof's final review lectures top to bottom, with every review example answered. Come back to the numbered lessons only when something there doesn't click.</div>
 <div class="panel">
 <b id="me-progtxt">0 lessons marked understood</b>
 <div style="height:10px;background:var(--bg);border-radius:6px;margin-top:8px;overflow:hidden"><div id="me-progbar" style="height:100%;width:0;background:var(--ok)"></div></div>
@@ -4169,7 +4422,7 @@ void rateMovie_updatesExistingRating() {
 <script src="glossary_me.js?v=bd0926a0"></script>
 <script src="patterns_me.js?v=8f0d794e"></script>
 <script src="codegym_me.js?v=e40ec91f"></script>
-<script src="me3.js?v=7c7f56fe"></script>
+<script src="me3.js?v=0c8f3893"></script>
 <script src="app.js?v=93e874f9"></script>
 </body>
 </html>
