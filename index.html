@@ -92,7 +92,9 @@ main{padding:10px clamp(16px,4vw,48px) 80px;max-width:900px}
 <a href="#me-official">Prof's final practice (solved)</a>
 <a href="#me-slido">Every lecture Slido question</a>
 <a href="#me-templates">15. Short-answer templates</a>
-<a href="#me-mock">Mock final (2 hrs)</a>
+<a href="#me-mock">Mock final 1 (2 hrs)</a>
+<a href="#me-mock2">Mock final 2 (2 hrs)</a>
+<a href="#me-mock3">Mock final 3 (2 hrs)</a>
 <a href="#me-cheat">Cheat sheet</a>
 <h4>Bonus</h4>
 <a href="#me-extra">16. Extra: older offerings</a>
@@ -4412,6 +4414,159 @@ void rateMovie_updatesExistingRating() {
 <li><b>Pattern code questions:</b> write the interface first, then the classes that implement it, then 2 lines showing the client using it. Label the roles in comments.</li>
 </ul>
 <button class="done-btn" data-done="me-gym"></button>
+</section>
+<section id="me-mock2" data-course="me3" hidden>
+<h1>Mock final 2 (2 hours)</h1>
+<p class="lead">Same format as the real exam: 20 multiple choice + 5 short answers, about 60% after-midterm content. Use only your cheat sheet. Write the short answers on paper, then compare with the model answers.</p>
+<div class="timer" data-timer="120"><b>2:00:00</b><button>Start 2:00 timer</button><button>Reset</button></div>
+
+<h2>Part A: Multiple choice (20)</h2>
+<div class="q"><p>1. Which pattern provides an interface for creating families of related objects without naming their concrete classes?</p><button data-c>Abstract Factory</button><button>Factory Method</button><button>Builder</button><button>Prototype</button><div class="ex">"Families of related objects" is the Abstract Factory intent.</div></div>
+<div class="q"><p>2. <code>class TaxReport implements Report { Report inner; String text() { return inner.text() + "\nTax: 13%"; } }</code> Which pattern?</p><button data-c>Decorator</button><button>Adapter</button><button>Proxy</button><button>Composite</button><div class="ex">Holds ONE of its own type and ADDS to the result.</div></div>
+<div class="q"><p>3. Which pattern's main drawback is that a request might reach the end without being handled?</p><button data-c>Chain of Responsibility</button><button>Command</button><button>Mediator</button><button>Iterator</button><div class="ex">The request is passed along until someone handles it, or nobody does.</div></div>
+<div class="q"><p>4. Which pair is in the right category?</p><button data-c>Bridge: structural, Mediator: behavioral</button><button>Builder: structural, Visitor: behavioral</button><button>Singleton: behavioral, Proxy: structural</button><button>Iterator: structural, Adapter: structural</button><div class="ex">Builder and Singleton are creational; Iterator is behavioral.</div></div>
+<div class="q"><p>5. In the Command pattern, the object that actually knows how to do the work (e.g. Document for paste) is the:</p><button data-c>Receiver</button><button>Invoker</button><button>Client</button><button>ConcreteCommand</button><div class="ex">The invoker (MenuItem) calls execute; the command calls the receiver.</div></div>
+<div class="q"><p>6. A dialog has a list box, a text field and an OK button that all affect each other. To stop them referring to each other directly, use:</p><button data-c>Mediator</button><button>Observer</button><button>Composite</button><button>Chain of Responsibility</button><div class="ex">A central director coordinates the widgets (FontDialogDirector).</div></div>
+<div class="q"><p>7. Which architecture best fits a compiler: lexer → parser → semantic analysis → code generation?</p><button data-c>Pipe and filter</button><button>Repository</button><button>MVC</button><button>Client-server</button><div class="ex">A sequence of transformations.</div></div>
+<div class="q"><p>8. "If one layer's interface changes, only the adjacent layer is affected" is an advantage of:</p><button data-c>Layered architecture</button><button>Repository</button><button>Pipe and filter</button><button>Client-server</button><div class="ex">Straight from the layered pattern table.</div></div>
+<div class="q"><p>9. The architectural view that shows how the system is broken into components for developers to build is the:</p><button data-c>Development view</button><button>Logical view</button><button>Process view</button><button>Physical view</button><div class="ex">Physical = hardware, process = runtime, logical = classes.</div></div>
+<div class="q"><p>10. "Staff shall be able to use all functions after 4 hours of training" is:</p><button data-c>A non-functional (usability) requirement</button><button>A functional requirement</button><button>An organizational requirement</button><button>A user story</button><div class="ex">It constrains how usable the system is, and it's measurable.</div></div>
+<div class="q"><p>11. Which validation check asks "can this actually be built with the budget and technology we have?"</p><button data-c>Realism</button><button>Validity</button><button>Consistency</button><button>Verifiability</button><div class="ex">Realism.</div></div>
+<div class="q"><p>12. A structured specification of a function typically includes:</p><button data-c>Inputs, outputs, action, pre- and post-conditions</button><button>The source code</button><button>Only a user story</button><button>The UI mockups</button><div class="ex">Plus function name, information needed, side effects.</div></div>
+<div class="q"><p>13. Static verification of code by reading it, without running it, is:</p><button data-c>Inspection</button><button>Unit testing</button><button>Regression testing</button><button>Beta testing</button><div class="ex">Testing is dynamic; inspection is static.</div></div>
+<div class="q"><p>14. A function accepts quantities 1 to 99. Which set is best for partition testing?</p><button data-c>0, 1, 50, 99, 100</button><button>10, 20, 30</button><button>1, 99</button><button>-100, 0, 1000</button><div class="ex">Each boundary on both sides plus a middle value.</div></div>
+<div class="q"><p>15. A company releases a game to 10,000 players worldwide to find problems on many different devices. This is:</p><button data-c>Beta testing</button><button>Alpha testing</button><button>Acceptance testing</button><button>Release testing</button><div class="ex">Many users, many settings that are hard to replicate.</div></div>
+<div class="q"><p>16. Changing a program so it runs on a new operating system is:</p><button data-c>Adaptive maintenance</button><button>Corrective maintenance</button><button>Perfective maintenance</button><button>Refactoring</button><div class="ex">Adapting to a new environment.</div></div>
+<div class="q"><p>17. Under the LGPL, you may:</p><button data-c>Link to the library from closed-source code, but must publish changes to the library itself</button><button>Never use it in commercial software</button><button>Change the library and keep the changes secret</button><button>Ignore the license entirely</button><div class="ex">That's the LGPL middle ground.</div></div>
+<div class="q"><p>18. <code>int a = 9; double b = a / 4; System.out.println(b);</code> prints:</p><button data-c>2.0</button><button>2.25</button><button>2</button><button>3.0</button><div class="ex">9/4 is int division = 2, then stored as a double.</div></div>
+<div class="q"><p>19. A class with <code>abstract double area();</code>:</p><button data-c>Must be declared abstract and can't be instantiated</button><button>Can be instantiated normally</button><button>Must be an interface</button><button>Must also be final</button><div class="ex">Any abstract method makes the class abstract.</div></div>
+<div class="q"><p>20. In a sequence diagram, an X at the bottom of a lifeline means:</p><button data-c>The object is destroyed</button><button>An error occurred</button><button>The method returns false</button><button>The object is abstract</button><div class="ex">Like the TripEntity being deleted in the midterm review.</div></div>
+
+<h2>Part B: Short answers (5)</h2>
+<p><b>SA1 (pattern).</b> A smart-home app has devices (lights, thermostats, locks). Users can create "rooms" that contain devices and other rooms (a "Home" contains "Upstairs", which contains "Bedroom"). Calling <code>turnOff()</code> on any room should turn off everything inside it. Which pattern? Name the participants, draw a small UML, and give one drawback.</p>
+<details class="sol"><summary>Model answer SA1</summary><div><p><b>Composite</b> (structural). Intent: compose objects into tree structures for part-whole hierarchies and treat single objects and groups uniformly.</p>
+<pre class="jv">        «interface» SmartItem  [Component]
+        + turnOff()
+          △                 △
+   Light, Thermostat,      Room  [Composite]
+   Lock  [Leaves]          - items: List&lt;SmartItem&gt;   Room ◇──▶ SmartItem (0..*)
+   turnOff(): own device   + add(SmartItem), remove(SmartItem)
+                           + turnOff(): for each item: item.turnOff()</pre>
+<p>The client calls <code>turnOff()</code> on a Light or a whole Room the same way; Room loops over its items, and nested rooms recurse. Drawback: it's hard to restrict what a Room can contain (e.g. "no locks in the garage") because everything is just a SmartItem.</p></div></details>
+
+<p><b>SA2 (pattern, choose between two).</b> A game lets players save at any point and later load that exact point. A teammate suggests Command. Another suggests Singleton for the save manager. Explain what each pattern would actually give you here, and which part of the problem each solves (if any).</p>
+<details class="sol"><summary>Model answer SA2</summary><div><p><b>Singleton</b> fits the <b>save manager</b>: there should be exactly one SaveManager the whole game uses, reached with <code>SaveManager.getInstance()</code>, so every part of the game saves to the same place. Drawback: global state, harder to test.</p><p><b>Command</b> would wrap each player action (move, pick up item) as an object with execute()/undo(). That gives you an action history you could replay or undo, which is a different feature from "save a snapshot". It only helps saving if you choose to save the list of commands and replay them on load. So: Singleton for the one save manager; Command only if you want undo/replay. (The pattern built exactly for snapshots is Memento, which wasn't covered in lecture.)</p></div></details>
+
+<p><b>SA3 (architecture).</b> A hospital wants a system where doctors on tablets, nurses at stations and the pharmacy all access the same patient records from anywhere in the building, and records must be protected by several levels of access control. Recommend an architecture (you may combine two), draw it, and give one advantage and one disadvantage.</p>
+<details class="sol"><summary>Model answer SA3</summary><div><p><b>Client-server, with a layered server.</b> Clients (tablets, nurse stations, pharmacy terminals) connect over the hospital network to the server. The server is layered: UI/communication layer → authentication and authorization layer → patient-records logic → database (critical data in the innermost layer).</p>
+<pre class="jv">[Tablet] [Nurse station] [Pharmacy]
+        \       |        /
+        ( hospital network )
+                 |
+   [ Communication / UI layer       ]
+   [ Authentication + authorization ]
+   [ Patient records logic          ]
+   [ Database (patient records)     ]</pre>
+<p>Advantage: data is in one place and accessible from many locations; layers give multi-level security and a layer can be replaced if its interface stays the same. Disadvantage: the server is a single point of failure and performance depends on the network; extra layers add overhead.</p></div></details>
+
+<p><b>SA4 (testing).</b> A method <code>double shippingCost(double weightKg)</code> charges $5 for up to 2 kg, $10 for over 2 kg up to 10 kg, $20 over 10 kg, and throws IllegalArgumentException for weights ≤ 0. Design 6 test cases (input, expected output, what each targets), and say which testing level this is.</p>
+<details class="sol"><summary>Model answer SA4</summary><div><p><b>Unit testing</b> (one method in isolation), using partition testing with boundaries.</p>
+<table><tr><th>Input</th><th>Expected</th><th>Targets</th></tr>
+<tr><td>1.0</td><td>5.0</td><td>middle of the "up to 2 kg" partition</td></tr>
+<tr><td>2.0</td><td>5.0</td><td>boundary: exactly 2 kg is still the cheap rate</td></tr>
+<tr><td>2.01</td><td>10.0</td><td>just over the 2 kg boundary</td></tr>
+<tr><td>10.0</td><td>10.0</td><td>boundary: exactly 10 kg</td></tr>
+<tr><td>10.5</td><td>20.0</td><td>over 10 kg partition</td></tr>
+<tr><td>0 (and -3)</td><td>IllegalArgumentException</td><td>invalid partition / boundary at 0</td></tr></table></div></details>
+
+<p><b>SA5 (Java/OOP).</b> Write an interface <code>Discount</code> with <code>double apply(double price)</code>, and two classes: <code>PercentOff</code> (takes a percent in its constructor) and <code>FlatOff</code> (takes an amount, never goes below 0). Then show a loop applying a list of discounts to a price of 100. Which OOP principle does the loop show?</p>
+<details class="sol"><summary>Model answer SA5</summary><div><pre class="jv">interface Discount { double apply(double price); }
+
+class PercentOff implements Discount {
+    private double percent;
+    PercentOff(double percent) { this.percent = percent; }
+    public double apply(double price) { return price * (1 - percent / 100); }
+}
+
+class FlatOff implements Discount {
+    private double amount;
+    FlatOff(double amount) { this.amount = amount; }
+    public double apply(double price) { return Math.max(0, price - amount); }
+}
+
+// main:
+List&lt;Discount&gt; ds = List.of(new PercentOff(10), new FlatOff(5));
+double price = 100;
+for (Discount d : ds) price = d.apply(price);   // 100 → 90.0 → 85.0
+System.out.println(price);                       // 85.0</pre>
+<p>The loop shows <b>polymorphism</b>: the same call <code>d.apply(price)</code> runs different code depending on the real object. (It's also basically the Strategy pattern: interchangeable algorithms behind one interface.)</p></div></details>
+<button class="done-btn" data-done="me-mock2"></button>
+</section>
+
+<section id="me-mock3" data-course="me3" hidden>
+<h1>Mock final 3 (2 hours)</h1>
+<p class="lead">Third full practice exam. Different scenarios from mocks 1 and 2. Cheat sheet only, short answers on paper first.</p>
+<div class="timer" data-timer="120"><b>2:00:00</b><button>Start 2:00 timer</button><button>Reset</button></div>
+
+<h2>Part A: Multiple choice (20)</h2>
+<div class="q"><p>1. "Separate the construction of a complex object from its representation" is the intent of:</p><button data-c>Builder</button><button>Bridge</button><button>Abstract Factory</button><button>Composite</button><div class="ex">Bridge decouples an abstraction from its implementation, which is a different idea.</div></div>
+<div class="q"><p>2. <code>class LazyVideo implements Video { private RealVideo v; public void play() { if (v == null) v = new RealVideo(file); v.play(); } }</code></p><button data-c>Proxy</button><button>Decorator</button><button>Singleton</button><button>Factory Method</button><div class="ex">A virtual proxy: same interface, creates the expensive object on first use.</div></div>
+<div class="q"><p>3. Which describes Bridge best?</p><button data-c>Two separate hierarchies joined by a reference, so both can vary independently</button><button>Converting one interface into another</button><button>A tree of part-whole objects</button><button>One central object coordinating others</button><div class="ex">Window + WindowImp.</div></div>
+<div class="q"><p>4. Which pattern makes adding a new element class (e.g. a new syntax-tree node) the most painful?</p><button data-c>Visitor</button><button>Composite</button><button>Iterator</button><button>Decorator</button><div class="ex">Every visitor needs a new visit method.</div></div>
+<div class="q"><p>5. <code>createIterator()</code> in a collection that returns the right iterator subclass is an example of which other pattern?</p><button data-c>Factory Method</button><button>Singleton</button><button>Adapter</button><button>Builder</button><div class="ex">Polymorphic iterators use Factory Method.</div></div>
+<div class="q"><p>6. A Java class implements <code>Shape</code> and wraps a third-party <code>SvgPath</code> object, converting each call. Pattern?</p><button data-c>Adapter</button><button>Bridge</button><button>Proxy</button><button>Decorator</button><div class="ex">Holds a different type and translates.</div></div>
+<div class="q"><p>7. Main disadvantage of MVC:</p><button data-c>Extra code and complexity when the data and interactions are simple</button><button>A single point of failure</button><button>Data format must be agreed between stages</button><button>Performance suffers from many layers</button><div class="ex">The others belong to repository, pipe and filter, layered.</div></div>
+<div class="q"><p>8. Availability is the critical requirement. The architecture should:</p><button data-c>Include redundant components and fault tolerance</button><button>Use a few large components</button><button>Put critical assets in inner layers</button><button>Use fine-grain components</button><div class="ex">Redundancy = availability.</div></div>
+<div class="q"><p>9. A library catalogue / patient records / flight timetable type of system is usually:</p><button data-c>An information system with a layered architecture</button><button>Pipe and filter</button><button>Peer-to-peer</button><button>An embedded system</button><div class="ex">UI / communication / information retrieval / database.</div></div>
+<div class="q"><p>10. Requirements elicitation steps, in order:</p><button data-c>Discovery → classification and organization → prioritization and negotiation → specification</button><button>Specification → discovery → validation</button><button>Prioritization → discovery → classification</button><button>Validation → specification → discovery</button><div class="ex">Then specification follows.</div></div>
+<div class="q"><p>11. Which technique best finds requirements people don't think to mention because they're part of how work is actually done?</p><button data-c>Ethnography / observation</button><button>Closed interviews</button><button>Test-case generation</button><button>Requirements reviews</button><div class="ex">Observing real work finds implicit requirements.</div></div>
+<div class="q"><p>12. A requirements error found after delivery can cost up to about how much more to fix than an implementation error?</p><button data-c>100 times</button><button>2 times</button><button>10 percent more</button><button>The same</button><div class="ex">That's why validation matters.</div></div>
+<div class="q"><p>13. In TDD, which is NOT one of the lecture's benefits?</p><button data-c>Removes the need for release testing</button><button>Code coverage</button><button>Regression testing</button><button>Tests document the system</button><div class="ex">You still need release and user testing.</div></div>
+<div class="q"><p>14. A hospital tests a custom system in its own wards to decide whether to pay for it. This is:</p><button data-c>Acceptance testing</button><button>Beta testing</button><button>System testing</button><button>Alpha testing</button><div class="ex">Customer, own environment, accept or reject.</div></div>
+<div class="q"><p>15. Calling a method with arguments in the wrong order is which interface error?</p><button data-c>Interface misuse</button><button>Interface misunderstanding</button><button>Timing error</button><button>Regression</button><div class="ex">Wrong type, order or number = misuse.</div></div>
+<div class="q"><p>16. The code smell where the same three fields (street, city, postal code) appear together everywhere is fixed by:</p><button data-c>Grouping them into an Address object</button><button>Adding a switch statement</button><button>Making the fields static</button><button>Deleting the fields</button><div class="ex">Data clumping.</div></div>
+<div class="q"><p>17. In Scrum, the meeting to improve how the team works (not the product) is the:</p><button data-c>Sprint retrospective</button><button>Sprint review</button><button>Daily standup</button><button>Sprint planning</button><div class="ex">Review = demo the product.</div></div>
+<div class="q"><p>18. <code>String s = "a" + 2 + 3; int n = 2 + 3; System.out.println(s + n);</code> prints:</p><button data-c>a235</button><button>a55</button><button>a2310</button><button>a6</button><div class="ex">"a"+2+3 = "a23" (glued). n = 5. "a23" + 5 = "a235".</div></div>
+<div class="q"><p>19. <code>try { int[] a = new int[3]; a[3] = 1; System.out.println("A"); } catch (ArrayIndexOutOfBoundsException e) { System.out.println("B"); } finally { System.out.println("C"); }</code> prints:</p><button data-c>B then C</button><button>A then C</button><button>A, B, C</button><button>C only</button><div class="ex">a[3] is out of bounds (0 to 2), so A is skipped, catch prints B, finally prints C.</div></div>
+<div class="q"><p>20. In UML, a filled diamond between Order and OrderLine (diamond at Order) means:</p><button data-c>Composition: order lines can't exist without their order</button><button>Aggregation: order lines exist on their own</button><button>OrderLine inherits from Order</button><button>Order depends on OrderLine as a parameter only</button><div class="ex">Filled = composition, at the whole.</div></div>
+
+<h2>Part B: Short answers (5)</h2>
+<p><b>SA1 (pattern from code).</b> Name the pattern, label each class's role, and say what problem it solves:</p>
+<pre class="jv">abstract class Approver {
+    protected Approver next;
+    void setNext(Approver a) { next = a; }
+    abstract void approve(double amount);
+}
+class TeamLead extends Approver {
+    void approve(double amount) {
+        if (amount &lt;= 500) System.out.println("Team lead approved");
+        else if (next != null) next.approve(amount);
+    }
+}
+class Manager extends Approver { ...same idea, up to 5000... }
+class Director extends Approver { ...approves anything... }</pre>
+<details class="sol"><summary>Model answer SA1</summary><div><p><b>Chain of Responsibility</b> (behavioral). Approver = Handler (declares approve and the <code>next</code> successor link). TeamLead, Manager, Director = ConcreteHandlers. The client (whoever submits the expense) calls <code>teamLead.approve(amount)</code> on the first link. It solves: the sender doesn't need to know which approver will handle the request; each one handles it if it can, otherwise passes it on, and the chain can be rearranged at run time with setNext. Drawback: if the chain is set up wrong, a request could reach the end unhandled.</p></div></details>
+
+<p><b>SA2 (pattern scenario).</b> A drawing app must support undo and redo for "add shape", "move shape" and "delete shape". Which pattern? Show the participants and how undo/redo work.</p>
+<details class="sol"><summary>Model answer SA2</summary><div><p><b>Command</b> (behavioral): encapsulate each request as an object so it can be undone.</p>
+<pre class="jv">«interface» Command: execute(), undo()
+   △ AddShapeCmd, MoveShapeCmd(dx, dy), DeleteShapeCmd   [ConcreteCommands]
+      each holds the Canvas [Receiver] and the shape
+Editor [Invoker]: undoStack, redoStack
+   run(c):  c.execute(); undoStack.push(c); redoStack.clear();
+   undo():  c = undoStack.pop(); c.undo(); redoStack.push(c);
+   redo():  c = redoStack.pop(); c.execute(); undoStack.push(c);</pre>
+<p>MoveShapeCmd.undo() moves by (-dx, -dy); DeleteShapeCmd remembers the shape so undo can re-add it. Drawback: one class per action.</p></div></details>
+
+<p><b>SA3 (architecture).</b> A research lab processes satellite images: raw image → cloud removal → colour correction → land classification → report. New steps are added often and steps are reused across projects. Then: the lab also wants a desktop app where scientists view the same results as a map, a table and a chart. Recommend an architecture for each part and justify.</p>
+<details class="sol"><summary>Model answer SA3</summary><div><p>Processing: <b>pipe and filter</b>. Each step is a filter, pipes pass the image along: [raw] → (cloud removal) → (colour correction) → (classification) → [report]. Fits data processing in stages; filters are reusable and new steps are easy to add (modifiability). Con: all filters must agree on the image format, with parsing overhead.</p><p>Viewer app: <b>MVC</b>. Model = the classification results; Views = map, table, chart; Controller = user actions (zoom, filter). Fits multiple views of the same data that stay in sync (modifiability). Con: extra complexity.</p></div></details>
+
+<p><b>SA4 (requirements).</b> For a university parking app: (a) write one user requirement and expand it into two system requirements; (b) give one functional and one non-functional requirement, and name the NFR type; (c) name two techniques to validate the requirements.</p>
+<details class="sol"><summary>Model answer SA4</summary><div><p>(a) User: "Students shall be able to buy a daily parking pass from their phone." System: "The app shall let a signed-in student select a lot and date, show the price, and complete payment by credit card." · "On successful payment, the system shall show a pass with a QR code and email a copy within 1 minute."</p><p>(b) Functional: "Officers shall be able to scan a QR code to check a pass." Non-functional: "Pass purchase shall complete within 5 seconds for 95% of requests" (product, performance). Or "Payment handling shall comply with PCI rules" (external).</p><p>(c) Requirements reviews, prototyping (or test-case generation).</p></div></details>
+
+<p><b>SA5 (evolution).</b> A 20-year-old course registration system is used by every student, but it crashes often, is written in an obsolete language, and every change takes weeks. (a) Classify it on the legacy system quadrant and recommend a strategy. (b) Explain the difference between re-engineering and refactoring and which applies here. (c) Name the three types of maintenance and which is usually the largest.</p>
+<details class="sol"><summary>Model answer SA5</summary><div><p>(a) High business value (everyone depends on it), low quality (crashes, obsolete, slow to change) → <b>re-engineer it</b> (or replace it if a suitable system exists). (b) Re-engineering restructures/rewrites a legacy system without changing its functionality, usually after maintenance costs have risen, often with tools; refactoring is continuous small improvements during development to prevent decay. Here it's <b>re-engineering</b>: it's already a costly legacy system. Both are cheaper and lower risk than a full rewrite. (c) Corrective (bug fixes), adaptive (new environment/platform), perfective (new features), with <b>perfective the largest</b> (about 57%).</p></div></details>
+<button class="done-btn" data-done="me-mock3"></button>
 </section>
 </main>
 </div>
